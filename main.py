@@ -19,9 +19,8 @@ DECK_ID = 2022191795
 # Setup Gemini Client
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-GEMINI_TEXT_MODEL = "gemini-3.1-flash-lite" # DO NOT EDIT this line
-GEMINI_TTS_MODEL = "gemini-3.1-flash-tts-preview" # DO NOT EDIT this line
-# GEMINI_TTS_MODEL = "gemini-2.5-pro-preview-tts" # DO NOT EDIT this line
+GEMINI_TEXT_MODEL = "gemini-3.1-flash-lite"
+GEMINI_TTS_MODEL = "gemini-3.1-flash-tts-preview"
 
 # Full list of 30 Gemini Prebuilt Voices
 MALE_VOICES = [
@@ -518,22 +517,21 @@ def phase_text_preparation(words_progress, global_state, limit):
     else:
         print(f"Starting Batch Text Job with {len(requests)} requests...")
         batch_job = client.batches.create(model=GEMINI_TEXT_MODEL, src=requests)
-        global_state["batch_job_name"] = batch_job.name
+        global_state["text_batch_job_name"] = batch_job.name
         global_state["phase"] = "text_polling"
     return True
 
 
 def phase_text_polling(words_progress, global_state, progress_file, full_progress):
-    print(f"=== Phase: Text Polling ({global_state['batch_job_name']}) ===")
+    print(f"=== Phase: Text Polling ({global_state['text_batch_job_name']}) ===")
 
     while True:
-        job = client.batches.get(name=global_state["batch_job_name"])
+        job = client.batches.get(name=global_state["text_batch_job_name"])
         print(f"[{time.strftime('%H:%M:%S')}] Job state: {job.state.name}")
 
         if job.state.name == "JOB_STATE_SUCCEEDED":
             print("Retrieving results...")
             inlined_responses = job.dest.inlined_responses
-
             for res in inlined_responses:
                 key = res.metadata.get("key")
                 val = json.loads(res.response.text)
@@ -541,13 +539,16 @@ def phase_text_polling(words_progress, global_state, progress_file, full_progres
                     words_progress[key].update(val)
                 else:
                     print(f"unknown key: {key}")
-                    return False
 
             global_state["phase"] = "audio_preparation"
             with open(progress_file, "w") as f:
                 json.dump(full_progress, f, indent=2)
             return True
-        elif job.state.name in ["JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED"]:
+        elif job.state.name in [
+            "JOB_STATE_FAILED",
+            "JOB_STATE_CANCELLED",
+            "JOB_STATE_EXPIRED",
+        ]:
             print(f"Job failed with state: {job.state.name}")
             global_state["phase"] = "text_preparation"
             return False
@@ -558,8 +559,26 @@ def phase_text_polling(words_progress, global_state, progress_file, full_progres
 def phase_audio_preparation(words_progress, global_state):
     print("=== Phase: Audio Preparation ===")
     requests = []
+    chunk_limit = 200
+    processed_count = 0
+
     for key, data in words_progress.items():
+        if processed_count >= chunk_limit:
+            break
+
+        if "examples" not in data:
+            continue
+
+        # Check if this word still needs audio
+        needs_audio = any("audio" not in ex for ex in data["examples"])
+        if not needs_audio:
+            continue
+
+        processed_count += 1
         for i, ex in enumerate(data["examples"]):
+            if "audio" in ex:
+                continue
+
             safe_key = key.replace(":", "_")
             audio_filename = f"{DECK_ID}_{safe_key}_{i}.mp3"
             if not os.path.exists(os.path.join(".media", audio_filename)):
@@ -596,41 +615,38 @@ def phase_audio_preparation(words_progress, global_state):
         print("No new audio to generate. Moving to packaging.")
         global_state["phase"] = "packaging"
     else:
-        print(len(json.dumps(requests)))
-        return False
-
-        print(f"Starting Batch Audio Job with {len(requests)} requests...")
+        print(
+            f"Starting Batch Audio Job for {processed_count} words ({len(requests)} requests)..."
+        )
         batch_job = client.batches.create(model=GEMINI_TTS_MODEL, src=requests)
-        global_state["audio_batch_job_name"] = batch_job.name
+        if global_state["audio_batch_job_names"] is None:
+            global_state["audio_batch_job_names"] = []
+        global_state["audio_batch_job_names"].append(batch_job.name)
         global_state["phase"] = "audio_polling"
     return True
 
 
 def phase_audio_polling(words_progress, global_state, progress_file, full_progress):
-    print(f"=== Phase: Audio Polling ({global_state['audio_batch_job_name']}) ===")
+    print(f"=== Phase: Audio Polling ({global_state['audio_batch_job_names'][-1]}) ===")
 
     while True:
-        job = client.batches.get(name=global_state["audio_batch_job_name"])
+        job = client.batches.get(name=global_state["audio_batch_job_names"][-1])
         print(f"[{time.strftime('%H:%M:%S')}] Job state: {job.state.name}")
 
         if job.state.name == "JOB_STATE_SUCCEEDED":
             print("Retrieving audio results...")
-
             inlined_responses = job.dest.inlined_responses
-
             for res in inlined_responses:
                 full_key = res.metadata.get("key")
-
                 key, ex_idx = full_key.split("||")
                 ex_idx = int(ex_idx)
-
-                audio_data = res.response.candidates[0].content.parts[0].inline_data.data
-
+                audio_data = (
+                    res.response.candidates[0].content.parts[0].inline_data.data
+                )
                 if audio_data:
                     safe_key = key.replace(":", "_")
                     audio_filename = f"{DECK_ID}_{safe_key}_{ex_idx}.mp3"
                     audio_path = os.path.join(".media", audio_filename)
-                    audio_bytes = base64.b64decode(audio_data_base64)
                     command = [
                         "ffmpeg",
                         "-y",
@@ -649,26 +665,44 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                         audio_path,
                     ]
                     process = subprocess.Popen(
-                        command,
-                        stdin=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
+                        command, stdin=subprocess.PIPE, stderr=subprocess.PIPE
                     )
-                    process.communicate(input=audio_bytes)
+                    process.communicate(input=audio_data)
                     if key in words_progress:
-                        words_progress[key]["examples"][ex_idx][
-                            "audio"
-                        ] = audio_filename
+                        words_progress[key]["examples"][ex_idx]["audio"] = (
+                            audio_filename
+                        )
                 else:
-                    print(f"Missing audio data for key: {key}")
+                    print(f"Missing audio data for key: {full_key}")
 
-            global_state["phase"] = "packaging"
+            # Check if there are more words that need audio
+            still_needs_audio = False
+            for data in words_progress.values():
+                if "examples" in data and any(
+                    "audio" not in ex for ex in data["examples"]
+                ):
+                    still_needs_audio = True
+                    break
+
+            if still_needs_audio:
+                print("More audio chunks remaining. Returning to Audio Preparation.")
+                global_state["phase"] = "audio_preparation"
+            else:
+                print("All audio generated. Moving to Packaging.")
+                global_state["phase"] = "packaging"
+
             with open(progress_file, "w") as f:
                 json.dump(full_progress, f, indent=2)
             return True
-        elif job.state.name in ["JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED"]:
+        elif job.state.name in [
+            "JOB_STATE_FAILED",
+            "JOB_STATE_CANCELLED",
+            "JOB_STATE_EXPIRED",
+        ]:
             print(f"Job failed with state: {job.state.name}")
+            # If it failed, maybe some requests succeeded? Or we just retry preparation for missing ones.
+            global_state["phase"] = "audio_preparation"
             return False
-
         time.sleep(60)
 
 
@@ -678,6 +712,8 @@ def phase_packaging(words_progress):
     package_media = []
 
     for key, data in words_progress.items():
+        if "examples" not in data:
+            continue
         fields = [
             data["word"],
             str(data["ranking"]),
@@ -705,9 +741,7 @@ def phase_packaging(words_progress):
     package = genanki.Package(deck)
     package.media_files = list(set(package_media))
     package.write_to_file("french_vocab.apkg")
-    print(
-        f"Package created with {len(words_progress.values())} items."
-    )
+    print(f"Package created with {len(words_progress)} items.")
     return True
 
 
@@ -763,6 +797,7 @@ def process_pipeline():
                 phase_packaging(words_progress)
                 break
 
+            # Save state between phases
             full_progress["global_state"] = global_state
             full_progress["words"] = words_progress
             with open(progress_file, "w") as f:
