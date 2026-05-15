@@ -5,7 +5,8 @@
     "audio_batch_job_names": [
       "batches/chy8m5i66kibrv98sh7qyscqkw37z4p0omhl",
       "batches/xqcgp5twyjk3tntppvydnlhwsl4fufqmuwn2",
-      "batches/jig0br3yy9illjpvuzhi5284c9qog0utyerc"
+      "batches/jig0br3yy9illjpvuzhi5284c9qog0utyerc",
+      "batches/m8biotszau9nsyppfqh9jozyazc6xbhjbikb"
     ]
   },
   "words": {
@@ -7018,17 +7019,17 @@
         {
           "fr": "\u00c7a me d\u00e9sole.",
           "en": "That upsets me.",
-          "gender_context": "m",
+          "gender_context": "m"
         },
         {
           "fr": "Son comportement a d\u00e9sol\u00e9 tout le monde",
           "en": "His behavior upset everyone.",
-          "gender_context": "f",
+          "gender_context": "f"
         },
         {
           "fr": "Cette situation nous d\u00e9sole.",
           "en": "This situation upsets us.",
-          "gender_context": "f",
+          "gender_context": "f"
         }
       ]
     },
@@ -13813,22 +13814,26 @@
         {
           "fr": "C'est la v\u00e9rit\u00e9.",
           "en": "It is the truth.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_v\u00e9rit\u00e9_NOM_0.mp3"
         },
         {
           "fr": "Dis-moi la v\u00e9rit\u00e9.",
           "en": "Tell me the truth.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_v\u00e9rit\u00e9_NOM_1.mp3"
         },
         {
           "fr": "Tu sais la v\u00e9rit\u00e9 ?",
           "en": "Do you know the truth?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_v\u00e9rit\u00e9_NOM_2.mp3"
         },
         {
           "fr": "Il dit la v\u00e9rit\u00e9.",
           "en": "He tells the truth.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_v\u00e9rit\u00e9_NOM_3.mp3"
         }
       ]
     },
@@ -13845,22 +13850,26 @@
         {
           "fr": "Il faut cacher \u00e7a.",
           "en": "We must hide that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cacher_VER_0.mp3"
         },
         {
           "fr": "Elle est bien cach\u00e9e.",
           "en": "She is well hidden.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cacher_VER_1.mp3"
         },
         {
           "fr": "Ne me cache rien.",
           "en": "Do not hide anything from me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cacher_VER_2.mp3"
         },
         {
           "fr": "C'est une v\u00e9rit\u00e9 cach\u00e9e.",
           "en": "It is a hidden truth.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cacher_VER_3.mp3"
         }
       ]
     },
@@ -13877,22 +13886,26 @@
         {
           "fr": "Bonne journ\u00e9e \u00e0 toi.",
           "en": "Have a good day.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_journ\u00e9e_NOM_0.mp3"
         },
         {
           "fr": "Quelle longue journ\u00e9e !",
           "en": "What a long day!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_journ\u00e9e_NOM_1.mp3"
         },
         {
           "fr": "Passe une belle journ\u00e9e.",
           "en": "Spend a beautiful day.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_journ\u00e9e_NOM_2.mp3"
         },
         {
           "fr": "La journ\u00e9e est finie.",
           "en": "The day is finished.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_journ\u00e9e_NOM_3.mp3"
         }
       ]
     },
@@ -13909,17 +13922,20 @@
         {
           "fr": "J'imagine le pire.",
           "en": "I imagine the worst.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_imaginer_VER_0.mp3"
         },
         {
           "fr": "Pouvez-vous imaginer cela ?",
           "en": "Can you imagine that?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_imaginer_VER_1.mp3"
         },
         {
           "fr": "N'imagine rien maintenant.",
           "en": "Don't imagine anything now.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_imaginer_VER_2.mp3"
         }
       ]
     },
@@ -13936,17 +13952,20 @@
         {
           "fr": "Je mange le reste.",
           "en": "I eat the rest.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_reste_NOM_0.mp3"
         },
         {
           "fr": "Il y a un reste.",
           "en": "There is a leftover.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_reste_NOM_1.mp3"
         },
         {
           "fr": "Donne-moi le reste.",
           "en": "Give me the rest.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_reste_NOM_2.mp3"
         }
       ]
     },
@@ -13963,22 +13982,26 @@
         {
           "fr": "Ferme la porte.",
           "en": "Close the door.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_fermer_VER_0.mp3"
         },
         {
           "fr": "Elle est ferm\u00e9e.",
           "en": "It is closed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_fermer_VER_1.mp3"
         },
         {
           "fr": "Fermez les yeux.",
           "en": "Close your eyes.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_fermer_VER_2.mp3"
         },
         {
           "fr": "Le magasin est ferm\u00e9.",
           "en": "The shop is closed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_fermer_VER_3.mp3"
         }
       ]
     },
@@ -13995,22 +14018,26 @@
         {
           "fr": "C'est g\u00e9nial !",
           "en": "That's great!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_g\u00e9nial_ADJ_0.mp3"
         },
         {
           "fr": "Quelle id\u00e9e g\u00e9niale !",
           "en": "What a brilliant idea!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_g\u00e9nial_ADJ_1.mp3"
         },
         {
           "fr": "Tu es g\u00e9nial.",
           "en": "You are great.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_g\u00e9nial_ADJ_2.mp3"
         },
         {
           "fr": "Cette chanson est g\u00e9niale.",
           "en": "This song is great.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_g\u00e9nial_ADJ_3.mp3"
         }
       ]
     },
@@ -14027,17 +14054,20 @@
         {
           "fr": "C'est possible ?",
           "en": "Is it possible?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_possible_ADJ_0.mp3"
         },
         {
           "fr": "Tout est possible.",
           "en": "Everything is possible.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_possible_ADJ_1.mp3"
         },
         {
           "fr": "C'est la seule r\u00e9ponse possible.",
           "en": "It is the only possible answer.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_possible_ADJ_2.mp3"
         }
       ]
     },
@@ -14054,22 +14084,26 @@
         {
           "fr": "Il faut agir vite.",
           "en": "We must act quickly.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_agir_VER_0.mp3"
         },
         {
           "fr": "Agis sans attendre.",
           "en": "Act without waiting.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_agir_VER_1.mp3"
         },
         {
           "fr": "Nous devons agir maintenant.",
           "en": "We need to act now.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_agir_VER_2.mp3"
         },
         {
           "fr": "Comment agir correctement ?",
           "en": "How to act correctly?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_agir_VER_3.mp3"
         }
       ]
     },
@@ -14086,17 +14120,20 @@
         {
           "fr": "Avant, je travaillais ici.",
           "en": "I used to work here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_avant_ADV_0.mp3"
         },
         {
           "fr": "On mange avant midi.",
           "en": "We eat before noon.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_avant_ADV_1.mp3"
         },
         {
           "fr": "Il est arriv\u00e9 avant moi.",
           "en": "He arrived before me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_avant_ADV_2.mp3"
         }
       ]
     },
@@ -14113,22 +14150,26 @@
         {
           "fr": "C'est mon t\u00e9l\u00e9phone.",
           "en": "It is my phone.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_t\u00e9l\u00e9phone_NOM_0.mp3"
         },
         {
           "fr": "O\u00f9 est le t\u00e9l\u00e9phone ?",
           "en": "Where is the phone?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_t\u00e9l\u00e9phone_NOM_1.mp3"
         },
         {
           "fr": "Prends ton t\u00e9l\u00e9phone.",
           "en": "Take your phone.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_t\u00e9l\u00e9phone_NOM_2.mp3"
         },
         {
           "fr": "J'ai perdu mon t\u00e9l\u00e9phone.",
           "en": "I lost my phone.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_t\u00e9l\u00e9phone_NOM_3.mp3"
         }
       ]
     },
@@ -14145,22 +14186,26 @@
         {
           "fr": "Elle est dans l'\u00e9quipe.",
           "en": "She is on the team.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_\u00e9quipe_NOM_0.mp3"
         },
         {
           "fr": "Notre \u00e9quipe est pr\u00eate.",
           "en": "Our team is ready.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_\u00e9quipe_NOM_1.mp3"
         },
         {
           "fr": "J'adore cette \u00e9quipe.",
           "en": "I love this team.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_\u00e9quipe_NOM_2.mp3"
         },
         {
           "fr": "Quelle belle \u00e9quipe !",
           "en": "What a great team!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_\u00e9quipe_NOM_3.mp3"
         }
       ]
     },
@@ -14177,22 +14222,26 @@
         {
           "fr": "Aucun probl\u00e8me, merci.",
           "en": "No problem, thanks.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_aucun_ADJ_ind_0.mp3"
         },
         {
           "fr": "Je n'ai aucune id\u00e9e.",
           "en": "I have no idea.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_aucun_ADJ_ind_1.mp3"
         },
         {
           "fr": "Aucun client n'est l\u00e0.",
           "en": "No customer is here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_aucun_ADJ_ind_2.mp3"
         },
         {
           "fr": "Aucune chance pour demain.",
           "en": "No chance for tomorrow.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_aucun_ADJ_ind_3.mp3"
         }
       ]
     },
@@ -14209,22 +14258,26 @@
         {
           "fr": "Tu peux m'amener ?",
           "en": "Can you bring me?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_amener_VER_0.mp3"
         },
         {
           "fr": "J'ai amen\u00e9 mon chien.",
           "en": "I brought my dog.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_amener_VER_1.mp3"
         },
         {
           "fr": "Il m'a amen\u00e9e ici.",
           "en": "He brought me here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_amener_VER_2.mp3"
         },
         {
           "fr": "Amenez vos amis demain.",
           "en": "Bring your friends tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_amener_VER_3.mp3"
         }
       ]
     },
@@ -14241,22 +14294,26 @@
         {
           "fr": "Ce film est g\u00e9nial.",
           "en": "This film is great.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_film_NOM_0.mp3"
         },
         {
           "fr": "Tu aimes ce film ?",
           "en": "Do you like this film?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_film_NOM_1.mp3"
         },
         {
           "fr": "Quel bon film !",
           "en": "What a good film!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_film_NOM_2.mp3"
         },
         {
           "fr": "Je regarde un film.",
           "en": "I am watching a film.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_film_NOM_3.mp3"
         }
       ]
     },
@@ -14273,22 +14330,26 @@
         {
           "fr": "Il fait un feu.",
           "en": "He is making a fire.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_feu_NOM_0.mp3"
         },
         {
           "fr": "Attention au feu !",
           "en": "Watch out for the fire!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_feu_NOM_1.mp3"
         },
         {
           "fr": "Le feu est rouge.",
           "en": "The traffic light is red.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_feu_NOM_2.mp3"
         },
         {
           "fr": "J'allume un grand feu.",
           "en": "I am lighting a big fire.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_feu_NOM_3.mp3"
         }
       ]
     },
@@ -14305,22 +14366,26 @@
         {
           "fr": "Je monte les escaliers.",
           "en": "I am going up the stairs.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_monter_VER_0.mp3"
         },
         {
           "fr": "Tu montes dans la voiture ?",
           "en": "Are you getting in the car?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_monter_VER_1.mp3"
         },
         {
           "fr": "Elle est mont\u00e9e tout en haut.",
           "en": "She went all the way up.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_monter_VER_2.mp3"
         },
         {
           "fr": "Montez avec nous rapidement.",
           "en": "Get in with us quickly.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_monter_VER_3.mp3"
         }
       ]
     },
@@ -14337,22 +14402,26 @@
         {
           "fr": "C'est tr\u00e8s propre ici.",
           "en": "It is very clean here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_propre_ADJ_0.mp3"
         },
         {
           "fr": "J'ai ma propre voiture.",
           "en": "I have my own car.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_propre_ADJ_1.mp3"
         },
         {
           "fr": "La maison est propre.",
           "en": "The house is clean.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_propre_ADJ_2.mp3"
         },
         {
           "fr": "Il veut son propre bureau.",
           "en": "He wants his own office.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_propre_ADJ_3.mp3"
         }
       ]
     },
@@ -14369,22 +14438,26 @@
         {
           "fr": "Quel est le plan ?",
           "en": "What is the plan?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_plan_NOM_0.mp3"
         },
         {
           "fr": "J'ai un bon plan.",
           "en": "I have a good plan.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_plan_NOM_1.mp3"
         },
         {
           "fr": "Changeons notre plan.",
           "en": "Let's change our plan.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_plan_NOM_2.mp3"
         },
         {
           "fr": "C'est un mauvais plan.",
           "en": "That is a bad plan.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_plan_NOM_3.mp3"
         }
       ]
     },
@@ -14401,22 +14474,26 @@
         {
           "fr": "Je dois d\u00e9cider vite.",
           "en": "I must decide quickly.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9cider_VER_0.mp3"
         },
         {
           "fr": "Elle va d\u00e9cider maintenant.",
           "en": "She is deciding now.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9cider_VER_1.mp3"
         },
         {
           "fr": "Qui peut d\u00e9cider \u00e7a ?",
           "en": "Who can decide that?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9cider_VER_2.mp3"
         },
         {
           "fr": "Nous devons d\u00e9cider ensemble.",
           "en": "We must decide together.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9cider_VER_3.mp3"
         }
       ]
     },
@@ -14433,22 +14510,26 @@
         {
           "fr": "Je vends ma voiture.",
           "en": "I am selling my car.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_vendre_VER_0.mp3"
         },
         {
           "fr": "Ils vendent du pain.",
           "en": "They are selling bread.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_vendre_VER_1.mp3"
         },
         {
           "fr": "Elle a vendu tout.",
           "en": "She sold everything.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_vendre_VER_2.mp3"
         },
         {
           "fr": "Vous vendez des fleurs ?",
           "en": "Are you selling flowers?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_vendre_VER_3.mp3"
         }
       ]
     },
@@ -14465,22 +14546,26 @@
         {
           "fr": "Ne bouge pas.",
           "en": "Don't move.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bouger_VER_0.mp3"
         },
         {
           "fr": "Il ne bouge plus.",
           "en": "He doesn't move anymore.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bouger_VER_1.mp3"
         },
         {
           "fr": "On va bouger ?",
           "en": "Are we going to move?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bouger_VER_2.mp3"
         },
         {
           "fr": "Elle a boug\u00e9.",
           "en": "She moved.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bouger_VER_3.mp3"
         }
       ]
     },
@@ -14497,17 +14582,20 @@
         {
           "fr": "Il a le droit.",
           "en": "He has the right.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_droit_NOM_0.mp3"
         },
         {
           "fr": "C'est mon droit.",
           "en": "It is my right.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_droit_NOM_1.mp3"
         },
         {
           "fr": "Elle \u00e9tudie le droit.",
           "en": "She studies law.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_droit_NOM_2.mp3"
         }
       ]
     },
@@ -14524,22 +14612,26 @@
         {
           "fr": "C'est un beau mariage.",
           "en": "It is a beautiful wedding.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_mariage_NOM_0.mp3"
         },
         {
           "fr": "J'aime ton mariage.",
           "en": "I like your wedding.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_mariage_NOM_1.mp3"
         },
         {
           "fr": "Vive le mariage !",
           "en": "Long live the marriage!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_mariage_NOM_2.mp3"
         },
         {
           "fr": "Quel mariage magnifique !",
           "en": "What a magnificent wedding!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_mariage_NOM_3.mp3"
         }
       ]
     },
@@ -14556,17 +14648,20 @@
         {
           "fr": "Il est un bon agent.",
           "en": "He is a good agent.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_agent_NOM_0.mp3"
         },
         {
           "fr": "Elle est agente immobili\u00e8re.",
           "en": "She is a real estate agent.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_agent_NOM_1.mp3"
         },
         {
           "fr": "L'agente est tr\u00e8s polie.",
           "en": "The agent is very polite.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_agent_NOM_2.mp3"
         }
       ]
     },
@@ -14583,22 +14678,26 @@
         {
           "fr": "Tu dois choisir.",
           "en": "You must choose.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_choisir_VER_0.mp3"
         },
         {
           "fr": "Je choisis ce livre.",
           "en": "I choose this book.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_choisir_VER_1.mp3"
         },
         {
           "fr": "Choisissez votre couleur.",
           "en": "Choose your color.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_choisir_VER_2.mp3"
         },
         {
           "fr": "Il a choisi \u00e7a.",
           "en": "He chose that.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_choisir_VER_3.mp3"
         }
       ]
     },
@@ -14615,17 +14714,20 @@
         {
           "fr": "C'est exactement \u00e7a.",
           "en": "That's exactly it.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_exactement_ADV_0.mp3"
         },
         {
           "fr": "Exactement, tu as raison.",
           "en": "Exactly, you are right.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_exactement_ADV_1.mp3"
         },
         {
           "fr": "Il est exactement midi.",
           "en": "It is exactly noon.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_exactement_ADV_2.mp3"
         }
       ]
     },
@@ -14642,22 +14744,26 @@
         {
           "fr": "Peux-tu expliquer \u00e7a ?",
           "en": "Can you explain that?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_expliquer_VER_0.mp3"
         },
         {
           "fr": "Il faut tout expliquer.",
           "en": "Everything must be explained.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_expliquer_VER_1.mp3"
         },
         {
           "fr": "Je vais vous expliquer.",
           "en": "I am going to explain to you.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_expliquer_VER_2.mp3"
         },
         {
           "fr": "Expliquez-moi votre id\u00e9e.",
           "en": "Explain your idea to me.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_expliquer_VER_3.mp3"
         }
       ]
     },
@@ -14674,22 +14780,26 @@
         {
           "fr": "J'ai re\u00e7u ton message.",
           "en": "I received your message.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_recevoir_VER_0.mp3"
         },
         {
           "fr": "On re\u00e7oit beaucoup d'amis.",
           "en": "We host many friends.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_recevoir_VER_1.mp3"
         },
         {
           "fr": "Vous recevez le colis ?",
           "en": "Are you receiving the package?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_recevoir_VER_2.mp3"
         },
         {
           "fr": "Il re\u00e7oit une lettre.",
           "en": "He receives a letter.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_recevoir_VER_3.mp3"
         }
       ]
     },
@@ -14706,17 +14816,20 @@
         {
           "fr": "Je suppose que oui.",
           "en": "I suppose so.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_supposer_VER_0.mp3"
         },
         {
           "fr": "C'est une cause suppos\u00e9e.",
           "en": "It is a supposed cause.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_supposer_VER_1.mp3"
         },
         {
           "fr": "Supposons que c'est vrai.",
           "en": "Let's suppose it's true.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_supposer_VER_2.mp3"
         }
       ]
     },
@@ -14733,22 +14846,26 @@
         {
           "fr": "La s\u00e9curit\u00e9 avant tout.",
           "en": "Safety first.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_s\u00e9curit\u00e9_NOM_0.mp3"
         },
         {
           "fr": "C'est une question de s\u00e9curit\u00e9.",
           "en": "It is a security issue.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_s\u00e9curit\u00e9_NOM_1.mp3"
         },
         {
           "fr": "La s\u00e9curit\u00e9 est n\u00e9cessaire.",
           "en": "Security is necessary.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_s\u00e9curit\u00e9_NOM_2.mp3"
         },
         {
           "fr": "Pensez \u00e0 votre s\u00e9curit\u00e9.",
           "en": "Think about your safety.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_s\u00e9curit\u00e9_NOM_3.mp3"
         }
       ]
     },
@@ -14765,22 +14882,26 @@
         {
           "fr": "J'ai un chien gentil.",
           "en": "I have a nice dog.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_chien_NOM_0.mp3"
         },
         {
           "fr": "Ta chienne est mignonne.",
           "en": "Your dog is cute.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_chien_NOM_1.mp3"
         },
         {
           "fr": "C'est un gros chien.",
           "en": "It is a big dog.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_chien_NOM_2.mp3"
         },
         {
           "fr": "Elle prom\u00e8ne sa chienne.",
           "en": "She is walking her dog.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_chien_NOM_3.mp3"
         }
       ]
     },
@@ -14797,22 +14918,26 @@
         {
           "fr": "Je te le promets.",
           "en": "I promise you.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_promettre_VER_0.mp3"
         },
         {
           "fr": "Promets-moi de revenir.",
           "en": "Promise me to come back.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_promettre_VER_1.mp3"
         },
         {
           "fr": "Elle a promis \u00e7a.",
           "en": "She promised that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_promettre_VER_2.mp3"
         },
         {
           "fr": "On promet de venir.",
           "en": "We promise to come.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_promettre_VER_3.mp3"
         }
       ]
     },
@@ -14829,22 +14954,26 @@
         {
           "fr": "Je te ram\u00e8ne demain.",
           "en": "I'll bring you back tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ramener_VER_0.mp3"
         },
         {
           "fr": "Il ram\u00e8ne des amis.",
           "en": "He is bringing friends back.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ramener_VER_1.mp3"
         },
         {
           "fr": "Elle est ramen\u00e9e ici.",
           "en": "She is brought back here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ramener_VER_2.mp3"
         },
         {
           "fr": "Ramenez le livre demain.",
           "en": "Bring the book back tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ramener_VER_3.mp3"
         }
       ]
     },
@@ -14861,22 +14990,26 @@
         {
           "fr": "Il est mon parent.",
           "en": "He is my parent.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_parent_NOM_0.mp3"
         },
         {
           "fr": "Elle est ma parente.",
           "en": "She is my relative.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_parent_NOM_1.mp3"
         },
         {
           "fr": "Mes parents sont gentils.",
           "en": "My parents are nice.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_parent_NOM_2.mp3"
         },
         {
           "fr": "Tu es un bon parent.",
           "en": "You are a good parent.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_parent_NOM_3.mp3"
         }
       ]
     },
@@ -14893,22 +15026,26 @@
         {
           "fr": "\u00c7a vaut le coup.",
           "en": "It is worth it.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_valoir_VER_0.mp3"
         },
         {
           "fr": "\u00c7a ne vaut rien.",
           "en": "It is worthless.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_valoir_VER_1.mp3"
         },
         {
           "fr": "Combien \u00e7a vaut ?",
           "en": "How much is it worth?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_valoir_VER_2.mp3"
         },
         {
           "fr": "\u00c7a vaut mieux.",
           "en": "It is better that way.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_valoir_VER_3.mp3"
         }
       ]
     },
@@ -14925,22 +15062,26 @@
         {
           "fr": "Pardon, je passe.",
           "en": "Excuse me, I'm passing.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pardon_ONO_0.mp3"
         },
         {
           "fr": "Oh, pardon monsieur.",
           "en": "Oh, sorry sir.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pardon_ONO_1.mp3"
         },
         {
           "fr": "Pardon, vous avez l'heure ?",
           "en": "Sorry, do you have the time?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pardon_ONO_2.mp3"
         },
         {
           "fr": "Pardon, je suis en retard.",
           "en": "Sorry, I am late.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pardon_ONO_3.mp3"
         }
       ]
     },
@@ -14957,22 +15098,26 @@
         {
           "fr": "C'est une belle f\u00eate.",
           "en": "It's a beautiful party.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_f\u00eate_NOM_0.mp3"
         },
         {
           "fr": "J'adore les f\u00eates.",
           "en": "I love parties.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_f\u00eate_NOM_1.mp3"
         },
         {
           "fr": "Quelle f\u00eate g\u00e9niale !",
           "en": "What a great party!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_f\u00eate_NOM_2.mp3"
         },
         {
           "fr": "C'est jour de f\u00eate.",
           "en": "It is a holiday.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_f\u00eate_NOM_3.mp3"
         }
       ]
     },
@@ -14989,22 +15134,26 @@
         {
           "fr": "Je pr\u00e9pare le d\u00eener.",
           "en": "I am preparing dinner.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9parer_VER_0.mp3"
         },
         {
           "fr": "Pr\u00e9parez votre sac.",
           "en": "Prepare your bag.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9parer_VER_1.mp3"
         },
         {
           "fr": "La valise est pr\u00e9par\u00e9e.",
           "en": "The suitcase is packed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9parer_VER_2.mp3"
         },
         {
           "fr": "Ils pr\u00e9parent tout.",
           "en": "They are preparing everything.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9parer_VER_3.mp3"
         }
       ]
     },
@@ -15021,22 +15170,26 @@
         {
           "fr": "Ne jette pas \u00e7a.",
           "en": "Don't throw that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_jeter_VER_0.mp3"
         },
         {
           "fr": "Jetez vos vieux papiers.",
           "en": "Throw away your old papers.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_jeter_VER_1.mp3"
         },
         {
           "fr": "Il a tout jet\u00e9.",
           "en": "He threw everything away.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_jeter_VER_2.mp3"
         },
         {
           "fr": "Elle a jet\u00e9 la lettre.",
           "en": "She threw the letter away.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_jeter_VER_3.mp3"
         }
       ]
     },
@@ -15053,22 +15206,26 @@
         {
           "fr": "C'est un joli cadeau.",
           "en": "It is a nice gift.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_joli_ADJ_0.mp3"
         },
         {
           "fr": "Tu es tr\u00e8s jolie.",
           "en": "You look very pretty.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_joli_ADJ_1.mp3"
         },
         {
           "fr": "Quelle jolie robe !",
           "en": "What a pretty dress!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_joli_ADJ_2.mp3"
         },
         {
           "fr": "Il a un joli chien.",
           "en": "He has a pretty dog.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_joli_ADJ_3.mp3"
         }
       ]
     },
@@ -15085,22 +15242,26 @@
         {
           "fr": "C'est presque fini.",
           "en": "It is almost finished.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_presque_ADV_0.mp3"
         },
         {
           "fr": "J'ai presque mang\u00e9.",
           "en": "I have almost eaten.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_presque_ADV_1.mp3"
         },
         {
           "fr": "C'est presque gratuit.",
           "en": "It is almost free.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_presque_ADV_2.mp3"
         },
         {
           "fr": "Presque tout le monde.",
           "en": "Almost everyone.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_presque_ADV_3.mp3"
         }
       ]
     },
@@ -15117,17 +15278,20 @@
         {
           "fr": "Je veux me marier.",
           "en": "I want to get married.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_marier_VER_0.mp3"
         },
         {
           "fr": "Elle est mari\u00e9e aujourd'hui.",
           "en": "She is married today.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_marier_VER_1.mp3"
         },
         {
           "fr": "Ils vont se marier.",
           "en": "They are getting married.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_marier_VER_2.mp3"
         }
       ]
     },
@@ -15144,22 +15308,26 @@
         {
           "fr": "Quel est ton num\u00e9ro ?",
           "en": "What is your number?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_num\u00e9ro_NOM_0.mp3"
         },
         {
           "fr": "C'est le bon num\u00e9ro.",
           "en": "It is the right number.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_num\u00e9ro_NOM_1.mp3"
         },
         {
           "fr": "J'ai ton nouveau num\u00e9ro.",
           "en": "I have your new number.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_num\u00e9ro_NOM_2.mp3"
         },
         {
           "fr": "Donne-moi ton num\u00e9ro.",
           "en": "Give me your number.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_num\u00e9ro_NOM_3.mp3"
         }
       ]
     },
@@ -15176,22 +15344,26 @@
         {
           "fr": "Il est le capitaine.",
           "en": "He is the captain.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_capitaine_NOM_0.mp3"
         },
         {
           "fr": "Elle est notre capitaine.",
           "en": "She is our captain.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_capitaine_NOM_1.mp3"
         },
         {
           "fr": "Bonjour, monsieur le capitaine.",
           "en": "Hello, Captain.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_capitaine_NOM_2.mp3"
         },
         {
           "fr": "La capitaine est pr\u00eate.",
           "en": "The captain is ready.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_capitaine_NOM_3.mp3"
         }
       ]
     },
@@ -15208,22 +15380,26 @@
         {
           "fr": "\u00c0 la semaine prochaine.",
           "en": "See you next week.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_prochain_ADJ_0.mp3"
         },
         {
           "fr": "Le mois prochain, je pars.",
           "en": "I am leaving next month.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_prochain_ADJ_1.mp3"
         },
         {
           "fr": "Quel est le prochain arr\u00eat ?",
           "en": "What is the next stop?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_prochain_ADJ_2.mp3"
         },
         {
           "fr": "C'est la prochaine \u00e9tape.",
           "en": "It is the next step.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_prochain_ADJ_3.mp3"
         }
       ]
     },
@@ -15240,22 +15416,26 @@
         {
           "fr": "Raconte-moi ton week-end.",
           "en": "Tell me about your weekend.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_raconter_VER_0.mp3"
         },
         {
           "fr": "Il nous a tout racont\u00e9.",
           "en": "He told us everything.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_raconter_VER_1.mp3"
         },
         {
           "fr": "Tu peux raconter cette histoire ?",
           "en": "Can you tell this story?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_raconter_VER_2.mp3"
         },
         {
           "fr": "Elle va tout nous raconter.",
           "en": "She is going to tell us everything.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_raconter_VER_3.mp3"
         }
       ]
     },
@@ -15272,17 +15452,20 @@
         {
           "fr": "J'accepte ton invitation.",
           "en": "I accept your invitation.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_accepter_VER_0.mp3"
         },
         {
           "fr": "Acceptez-vous ce cadeau ?",
           "en": "Do you accept this gift?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_accepter_VER_1.mp3"
         },
         {
           "fr": "Il a accept\u00e9 l'offre.",
           "en": "He accepted the offer.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_accepter_VER_2.mp3"
         }
       ]
     },
@@ -15299,17 +15482,20 @@
         {
           "fr": "Le service est excellent.",
           "en": "The service is excellent.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_service_NOM_0.mp3"
         },
         {
           "fr": "Quel est ce service ?",
           "en": "What is this service?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_service_NOM_1.mp3"
         },
         {
           "fr": "Un service tr\u00e8s rapide.",
           "en": "A very fast service.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_service_NOM_2.mp3"
         }
       ]
     },
@@ -15326,22 +15512,26 @@
         {
           "fr": "Tournez \u00e0 droite ici.",
           "en": "Turn right here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tourner_VER_0.mp3"
         },
         {
           "fr": "Elle a tourn\u00e9 la page.",
           "en": "She turned the page.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tourner_VER_1.mp3"
         },
         {
           "fr": "Ne tourne pas l\u00e0.",
           "en": "Don't turn there.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tourner_VER_2.mp3"
         },
         {
           "fr": "La page est tourn\u00e9e.",
           "en": "The page is turned.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tourner_VER_3.mp3"
         }
       ]
     },
@@ -15358,22 +15548,26 @@
         {
           "fr": "Tu ressembles \u00e0 ton p\u00e8re.",
           "en": "You look like your father.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ressembler_VER_0.mp3"
         },
         {
           "fr": "Elle ressemble \u00e0 sa m\u00e8re.",
           "en": "She looks like her mother.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ressembler_VER_1.mp3"
         },
         {
           "fr": "Ils se ressemblent beaucoup.",
           "en": "They look a lot alike.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ressembler_VER_2.mp3"
         },
         {
           "fr": "Il ne me ressemble pas.",
           "en": "He does not look like me.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ressembler_VER_3.mp3"
         }
       ]
     },
@@ -15390,17 +15584,20 @@
         {
           "fr": "La guerre est finie.",
           "en": "The war is over.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_guerre_NOM_0.mp3"
         },
         {
           "fr": "Il d\u00e9teste la guerre.",
           "en": "He hates war.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_guerre_NOM_1.mp3"
         },
         {
           "fr": "C'est une guerre longue.",
           "en": "It is a long war.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_guerre_NOM_2.mp3"
         }
       ]
     },
@@ -15417,22 +15614,26 @@
         {
           "fr": "Le verre est plein.",
           "en": "The glass is full.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_plein_ADJ_0.mp3"
         },
         {
           "fr": "La bouteille est pleine.",
           "en": "The bottle is full.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_plein_ADJ_1.mp3"
         },
         {
           "fr": "Il est plein d'\u00e9nergie.",
           "en": "He is full of energy.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_plein_ADJ_2.mp3"
         },
         {
           "fr": "La salle est pleine.",
           "en": "The room is full.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_plein_ADJ_3.mp3"
         }
       ]
     },
@@ -15449,22 +15650,26 @@
         {
           "fr": "J'aime ce livre.",
           "en": "I like this book.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_livre_NOM_0.mp3"
         },
         {
           "fr": "C'est un bon livre.",
           "en": "It is a good book.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_livre_NOM_1.mp3"
         },
         {
           "fr": "O\u00f9 est ton livre ?",
           "en": "Where is your book?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_livre_NOM_2.mp3"
         },
         {
           "fr": "Ce livre est g\u00e9nial.",
           "en": "This book is great.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_livre_NOM_3.mp3"
         }
       ]
     },
@@ -15481,22 +15686,26 @@
         {
           "fr": "Apporte ton sac.",
           "en": "Bring your bag.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_apporter_VER_0.mp3"
         },
         {
           "fr": "J'ai apport\u00e9 du vin.",
           "en": "I brought some wine.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_apporter_VER_1.mp3"
         },
         {
           "fr": "Apportez le caf\u00e9, s'il-vous-pla\u00eet.",
           "en": "Please bring the coffee.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_apporter_VER_2.mp3"
         },
         {
           "fr": "Il apporte une solution.",
           "en": "He brings a solution.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_apporter_VER_3.mp3"
         }
       ]
     },
@@ -15513,17 +15722,20 @@
         {
           "fr": "Mettez en ordre.",
           "en": "Put it in order.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ordre_NOM_0.mp3"
         },
         {
           "fr": "Tout est en ordre.",
           "en": "Everything is in order.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ordre_NOM_1.mp3"
         },
         {
           "fr": "C'est un bon ordre.",
           "en": "It is a good order.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ordre_NOM_2.mp3"
         }
       ]
     },
@@ -15540,17 +15752,20 @@
         {
           "fr": "Il fait froid dehors.",
           "en": "It is cold outside.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dehors_ADV_0.mp3"
         },
         {
           "fr": "Je joue dehors.",
           "en": "I am playing outside.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dehors_ADV_1.mp3"
         },
         {
           "fr": "Allons dehors maintenant.",
           "en": "Let's go outside now.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dehors_ADV_2.mp3"
         }
       ]
     },
@@ -15567,17 +15782,20 @@
         {
           "fr": "Oh, quelle merde !",
           "en": "Oh, what shit!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_merde_NOM_0.mp3"
         },
         {
           "fr": "Quelle merde alors.",
           "en": "What a pain then.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_merde_NOM_1.mp3"
         },
         {
           "fr": "C'est de la merde.",
           "en": "This is shit.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_merde_NOM_2.mp3"
         }
       ]
     },
@@ -15594,17 +15812,20 @@
         {
           "fr": "Quel est ce lieu ?",
           "en": "What is this place?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lieu_NOM_0.mp3"
         },
         {
           "fr": "C'est un beau lieu.",
           "en": "It is a beautiful place.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lieu_NOM_1.mp3"
         },
         {
           "fr": "Ils aiment ce lieu.",
           "en": "They like this place.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lieu_NOM_2.mp3"
         }
       ]
     },
@@ -15621,22 +15842,26 @@
         {
           "fr": "J'ai mal au pied.",
           "en": "My foot hurts.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pied_NOM_0.mp3"
         },
         {
           "fr": "Il va \u00e0 pied.",
           "en": "He is going on foot.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pied_NOM_1.mp3"
         },
         {
           "fr": "L\u00e8ve ton pied gauche.",
           "en": "Lift your left foot.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pied_NOM_2.mp3"
         },
         {
           "fr": "Je marche pied nu.",
           "en": "I am walking barefoot.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pied_NOM_3.mp3"
         }
       ]
     },
@@ -15653,22 +15878,26 @@
         {
           "fr": "Il faut me prot\u00e9ger.",
           "en": "You must protect me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_prot\u00e9ger_VER_0.mp3"
         },
         {
           "fr": "Elle est bien prot\u00e9g\u00e9e.",
           "en": "She is well protected.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_prot\u00e9ger_VER_1.mp3"
         },
         {
           "fr": "Je prot\u00e8ge ma famille.",
           "en": "I protect my family.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_prot\u00e9ger_VER_2.mp3"
         },
         {
           "fr": "Prot\u00e9gez vos enfants ici.",
           "en": "Protect your children here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_prot\u00e9ger_VER_3.mp3"
         }
       ]
     },
@@ -15685,27 +15914,32 @@
         {
           "fr": "Il est tr\u00e8s gentil.",
           "en": "He is very kind.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_gentil_ADJ_0.mp3"
         },
         {
           "fr": "Elle est vraiment gentille.",
           "en": "She is really kind.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_gentil_ADJ_1.mp3"
         },
         {
           "fr": "C'est un enfant gentil.",
           "en": "He is a kind child.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_gentil_ADJ_2.mp3"
         },
         {
           "fr": "Merci, c'est gentil.",
           "en": "Thanks, that is kind.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_gentil_ADJ_3.mp3"
         },
         {
           "fr": "Ma s\u0153ur est gentille.",
           "en": "My sister is kind.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_gentil_ADJ_4.mp3"
         }
       ]
     },
@@ -15722,17 +15956,20 @@
         {
           "fr": "Enl\u00e8ve ton manteau.",
           "en": "Take off your coat.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_enlever_VER_0.mp3"
         },
         {
           "fr": "Il a enlev\u00e9 ses chaussures.",
           "en": "He took off his shoes.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_enlever_VER_1.mp3"
         },
         {
           "fr": "La tache est enlev\u00e9e.",
           "en": "The stain is removed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_enlever_VER_2.mp3"
         }
       ]
     },
@@ -15749,17 +15986,20 @@
         {
           "fr": "Il est devant moi.",
           "en": "He is in front of me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_devant_PRE_0.mp3"
         },
         {
           "fr": "Je t'attends devant.",
           "en": "I'm waiting for you out front.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_devant_PRE_1.mp3"
         },
         {
           "fr": "Gar\u00e9 devant la maison.",
           "en": "Parked in front of the house.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_devant_PRE_2.mp3"
         }
       ]
     },
@@ -15776,17 +16016,20 @@
         {
           "fr": "J'aime mon pays.",
           "en": "I love my country.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pays_NOM_0.mp3"
         },
         {
           "fr": "Quel est ton pays ?",
           "en": "What is your country?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pays_NOM_1.mp3"
         },
         {
           "fr": "C'est un beau pays.",
           "en": "It is a beautiful country.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pays_NOM_2.mp3"
         }
       ]
     },
@@ -15803,22 +16046,26 @@
         {
           "fr": "Le retour est rapide.",
           "en": "The return is fast.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_retour_NOM_0.mp3"
         },
         {
           "fr": "J'attends son retour.",
           "en": "I am waiting for his return.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_retour_NOM_1.mp3"
         },
         {
           "fr": "Bon retour parmi nous.",
           "en": "Welcome back among us.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_retour_NOM_2.mp3"
         },
         {
           "fr": "C'est un beau retour.",
           "en": "It is a nice comeback.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_retour_NOM_3.mp3"
         }
       ]
     },
@@ -15835,22 +16082,26 @@
         {
           "fr": "\u00c7a suffit !",
           "en": "That is enough!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_suffire_VER_0.mp3"
         },
         {
           "fr": "Un mot suffit.",
           "en": "One word is enough.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_suffire_VER_1.mp3"
         },
         {
           "fr": "Cela nous suffira.",
           "en": "That will be enough for us.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_suffire_VER_2.mp3"
         },
         {
           "fr": "\u00c7a me suffit.",
           "en": "That is enough for me.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_suffire_VER_3.mp3"
         }
       ]
     },
@@ -15867,22 +16118,26 @@
         {
           "fr": "Je d\u00e9couvre Paris.",
           "en": "I am discovering Paris.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9couvrir_VER_0.mp3"
         },
         {
           "fr": "D\u00e9couvrez notre nouveau magasin.",
           "en": "Discover our new store.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9couvrir_VER_1.mp3"
         },
         {
           "fr": "Il faut le d\u00e9couvrir.",
           "en": "You have to discover it.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9couvrir_VER_2.mp3"
         },
         {
           "fr": "J'ai fait une d\u00e9couverte.",
           "en": "I made a discovery.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9couvrir_VER_3.mp3"
         }
       ]
     },
@@ -15899,17 +16154,20 @@
         {
           "fr": "Il est en prison.",
           "en": "He is in prison.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_prison_NOM_0.mp3"
         },
         {
           "fr": "La prison est loin.",
           "en": "The prison is far.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_prison_NOM_1.mp3"
         },
         {
           "fr": "Sortir de prison bient\u00f4t.",
           "en": "Leaving prison soon.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_prison_NOM_2.mp3"
         }
       ]
     },
@@ -15926,22 +16184,26 @@
         {
           "fr": "\u00c0 bient\u00f4t !",
           "en": "See you soon!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bient\u00f4t_ADV_0.mp3"
         },
         {
           "fr": "On se voit bient\u00f4t.",
           "en": "We will see each other soon.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bient\u00f4t_ADV_1.mp3"
         },
         {
           "fr": "Je pars bient\u00f4t.",
           "en": "I am leaving soon.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bient\u00f4t_ADV_2.mp3"
         },
         {
           "fr": "Reviens bient\u00f4t !",
           "en": "Come back soon!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bient\u00f4t_ADV_3.mp3"
         }
       ]
     },
@@ -15958,22 +16220,26 @@
         {
           "fr": "J'ai envie de dormir.",
           "en": "I feel like sleeping.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_envie_NOM_0.mp3"
         },
         {
           "fr": "Tu as envie d'une glace ?",
           "en": "Do you want an ice cream?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_envie_NOM_1.mp3"
         },
         {
           "fr": "Elle n'a aucune envie.",
           "en": "She has no desire.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_envie_NOM_2.mp3"
         },
         {
           "fr": "On a envie de sortir.",
           "en": "We want to go out.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_envie_NOM_3.mp3"
         }
       ]
     },
@@ -15990,22 +16256,26 @@
         {
           "fr": "La tour est haute.",
           "en": "The tower is tall.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tour_NOM_0.mp3"
         },
         {
           "fr": "C'est mon tour.",
           "en": "It is my turn.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tour_NOM_1.mp3"
         },
         {
           "fr": "Je visite la tour.",
           "en": "I am visiting the tower.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tour_NOM_2.mp3"
         },
         {
           "fr": "Faisons le tour.",
           "en": "Let's go around.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tour_NOM_3.mp3"
         }
       ]
     },
@@ -16022,22 +16292,26 @@
         {
           "fr": "Fais comme \u00e7a, ainsi.",
           "en": "Do it like that, this way.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ainsi_ADV_0.mp3"
         },
         {
           "fr": "Ainsi, tout est clair.",
           "en": "Thus, everything is clear.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ainsi_ADV_1.mp3"
         },
         {
           "fr": "Il parle ainsi parfois.",
           "en": "He speaks like that sometimes.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ainsi_ADV_2.mp3"
         },
         {
           "fr": "C'est ainsi, ma ch\u00e8re.",
           "en": "That's how it is, my dear.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ainsi_ADV_3.mp3"
         }
       ]
     },
@@ -16054,22 +16328,26 @@
         {
           "fr": "Je suis tr\u00e8s content.",
           "en": "I am very happy.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_content_ADJ_0.mp3"
         },
         {
           "fr": "Elle est vraiment contente.",
           "en": "She is really happy.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_content_ADJ_1.mp3"
         },
         {
           "fr": "Es-tu content de \u00e7a ?",
           "en": "Are you happy with that?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_content_ADJ_2.mp3"
         },
         {
           "fr": "Nous sommes tr\u00e8s contentes.",
           "en": "We are very happy.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_content_ADJ_3.mp3"
         }
       ]
     },
@@ -16086,22 +16364,26 @@
         {
           "fr": "J'ai de la peine.",
           "en": "I am feeling sad.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_peine_NOM_0.mp3"
         },
         {
           "fr": "Quelle peine immense !",
           "en": "What immense sorrow!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_peine_NOM_1.mp3"
         },
         {
           "fr": "\u00c7a en vaut la peine.",
           "en": "It is worth the effort.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_peine_NOM_2.mp3"
         },
         {
           "fr": "Il a eu de la peine.",
           "en": "He felt some sorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_peine_NOM_3.mp3"
         }
       ]
     },
@@ -16118,22 +16400,26 @@
         {
           "fr": "Je d\u00e9teste le lundi.",
           "en": "I hate Mondays.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9tester_VER_0.mp3"
         },
         {
           "fr": "Elle d\u00e9teste ce film.",
           "en": "She hates this movie.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9tester_VER_1.mp3"
         },
         {
           "fr": "Nous d\u00e9testons la pluie.",
           "en": "We hate the rain.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9tester_VER_2.mp3"
         },
         {
           "fr": "Ils d\u00e9testent attendre ici.",
           "en": "They hate waiting here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9tester_VER_3.mp3"
         }
       ]
     },
@@ -16150,17 +16436,20 @@
         {
           "fr": "C'est la lettre h.",
           "en": "It is the letter h.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_h_NOM_0.mp3"
         },
         {
           "fr": "H est muet ici.",
           "en": "H is silent here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_h_NOM_1.mp3"
         },
         {
           "fr": "\u00c9crivez un h, s'il-vous-pla\u00eet.",
           "en": "Write an h, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_h_NOM_2.mp3"
         }
       ]
     },
@@ -16177,17 +16466,20 @@
         {
           "fr": "Elle a disparu soudainement.",
           "en": "She disappeared suddenly.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dispara\u00eetre_VER_0.mp3"
         },
         {
           "fr": "La ville a disparu.",
           "en": "The city has disappeared.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dispara\u00eetre_VER_1.mp3"
         },
         {
           "fr": "Ils vont dispara\u00eetre bient\u00f4t.",
           "en": "They will disappear soon.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dispara\u00eetre_VER_2.mp3"
         }
       ]
     },
@@ -16204,17 +16496,20 @@
         {
           "fr": "J'ignore tout \u00e7a.",
           "en": "I am unaware of all that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ignorer_VER_0.mp3"
         },
         {
           "fr": "Ne m'ignore pas.",
           "en": "Do not ignore me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ignorer_VER_1.mp3"
         },
         {
           "fr": "Elle a \u00e9t\u00e9 ignor\u00e9e.",
           "en": "She was ignored.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ignorer_VER_2.mp3"
         }
       ]
     },
@@ -16231,22 +16526,26 @@
         {
           "fr": "J'en veux autant.",
           "en": "I want as much.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_autant_ADV_0.mp3"
         },
         {
           "fr": "Il mange autant qu'elle.",
           "en": "He eats as much as her.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_autant_ADV_1.mp3"
         },
         {
           "fr": "Merci, autant pour vous.",
           "en": "Thanks, same to you.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_autant_ADV_2.mp3"
         },
         {
           "fr": "Elle travaille autant aujourd'hui.",
           "en": "She works as much today.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_autant_ADV_3.mp3"
         }
       ]
     },
@@ -16263,22 +16562,26 @@
         {
           "fr": "Je vais me coucher.",
           "en": "I am going to bed.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_coucher_VER_0.mp3"
         },
         {
           "fr": "Elle est d\u00e9j\u00e0 couch\u00e9e.",
           "en": "She is already in bed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_coucher_VER_1.mp3"
         },
         {
           "fr": "Il faut se coucher.",
           "en": "We must go to bed.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_coucher_VER_2.mp3"
         },
         {
           "fr": "Je suis fatigu\u00e9e, couch\u00e9e.",
           "en": "I'm tired, lying down.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_coucher_VER_3.mp3"
         }
       ]
     },
@@ -16295,17 +16598,20 @@
         {
           "fr": "J'ai une carte bleue.",
           "en": "I have a credit card.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_carte_NOM_0.mp3"
         },
         {
           "fr": "Regarde la carte, s'il-te-pla\u00eet.",
           "en": "Look at the map, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_carte_NOM_1.mp3"
         },
         {
           "fr": "La carte est tr\u00e8s vari\u00e9e.",
           "en": "The menu is very varied.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_carte_NOM_2.mp3"
         }
       ]
     },
@@ -16322,22 +16628,26 @@
         {
           "fr": "J'ai termin\u00e9 mon travail.",
           "en": "I finished my work.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_terminer_VER_0.mp3"
         },
         {
           "fr": "Elle a termin\u00e9 vite.",
           "en": "She finished quickly.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_terminer_VER_1.mp3"
         },
         {
           "fr": "On termine le d\u00eener ?",
           "en": "Shall we finish dinner?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_terminer_VER_2.mp3"
         },
         {
           "fr": "La r\u00e9union est termin\u00e9e.",
           "en": "The meeting is over.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_terminer_VER_3.mp3"
         }
       ]
     },
@@ -16354,17 +16664,20 @@
         {
           "fr": "Un instant, s'il vous pla\u00eet.",
           "en": "One moment, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_instant_NOM_0.mp3"
         },
         {
           "fr": "Je reviens dans un instant.",
           "en": "I'll be back in a moment.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_instant_NOM_1.mp3"
         },
         {
           "fr": "Attendez un petit instant.",
           "en": "Wait for a brief moment.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_instant_NOM_2.mp3"
         }
       ]
     },
@@ -16381,22 +16694,26 @@
         {
           "fr": "Viens ici, mon ch\u00e9ri.",
           "en": "Come here, my dear.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ch\u00e9ri_NOM_0.mp3"
         },
         {
           "fr": "Tu es pr\u00eate, ma ch\u00e9rie ?",
           "en": "Are you ready, darling?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ch\u00e9ri_NOM_1.mp3"
         },
         {
           "fr": "Merci beaucoup, mon ch\u00e9ri.",
           "en": "Thank you very much, dear.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ch\u00e9ri_NOM_2.mp3"
         },
         {
           "fr": "\u00c0 demain, ma ch\u00e9rie.",
           "en": "See you tomorrow, darling.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ch\u00e9ri_NOM_3.mp3"
         }
       ]
     },
@@ -16413,22 +16730,26 @@
         {
           "fr": "C'est tr\u00e8s facile.",
           "en": "It is very easy.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_facile_ADJ_0.mp3"
         },
         {
           "fr": "La le\u00e7on est facile.",
           "en": "The lesson is easy.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_facile_ADJ_1.mp3"
         },
         {
           "fr": "Ce travail est facile.",
           "en": "This work is easy.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_facile_ADJ_2.mp3"
         },
         {
           "fr": "Une t\u00e2che facile, merci.",
           "en": "An easy task, thanks.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_facile_ADJ_3.mp3"
         }
       ]
     },
@@ -16445,17 +16766,20 @@
         {
           "fr": "C'est tr\u00e8s difficile.",
           "en": "It is very difficult.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_difficile_ADJ_0.mp3"
         },
         {
           "fr": "La question est difficile.",
           "en": "The question is difficult.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_difficile_ADJ_1.mp3"
         },
         {
           "fr": "Rien n'est difficile.",
           "en": "Nothing is difficult.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_difficile_ADJ_2.mp3"
         }
       ]
     },
@@ -16472,22 +16796,26 @@
         {
           "fr": "Fais attention, s'il te pla\u00eet.",
           "en": "Pay attention, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_attention_NOM_0.mp3"
         },
         {
           "fr": "Attention \u00e0 la marche.",
           "en": "Watch the step.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_attention_NOM_1.mp3"
         },
         {
           "fr": "Merci de votre attention.",
           "en": "Thank you for your attention.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_attention_NOM_2.mp3"
         },
         {
           "fr": "Il faut faire attention.",
           "en": "One must be careful.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_attention_NOM_3.mp3"
         }
       ]
     },
@@ -16504,22 +16832,26 @@
         {
           "fr": "C'est un long film.",
           "en": "It is a long movie.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_long_ADJ_0.mp3"
         },
         {
           "fr": "La route est longue.",
           "en": "The road is long.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_long_ADJ_1.mp3"
         },
         {
           "fr": "Il a les cheveux longs.",
           "en": "He has long hair.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_long_ADJ_2.mp3"
         },
         {
           "fr": "C'est une longue journ\u00e9e.",
           "en": "It is a long day.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_long_ADJ_3.mp3"
         }
       ]
     },
@@ -16536,17 +16868,20 @@
         {
           "fr": "C'est un affreux meurtre.",
           "en": "It is a horrible murder.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_meurtre_NOM_0.mp3"
         },
         {
           "fr": "Il a commis un meurtre.",
           "en": "He committed a murder.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_meurtre_NOM_1.mp3"
         },
         {
           "fr": "Je crains un meurtre.",
           "en": "I fear a murder.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_meurtre_NOM_2.mp3"
         }
       ]
     },
@@ -16563,17 +16898,20 @@
         {
           "fr": "Je vous pr\u00e9sente Marc.",
           "en": "I introduce you to Marc.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9senter_VER_0.mp3"
         },
         {
           "fr": "Voici ma s\u0153ur pr\u00e9sent\u00e9e.",
           "en": "Here is my introduced sister.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9senter_VER_1.mp3"
         },
         {
           "fr": "Il faut pr\u00e9senter son passeport.",
           "en": "You must show your passport.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9senter_VER_2.mp3"
         }
       ]
     },
@@ -16590,22 +16928,26 @@
         {
           "fr": "Je descends ici.",
           "en": "I am getting off here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_descendre_VER_0.mp3"
         },
         {
           "fr": "Elle est descendue vite.",
           "en": "She went down quickly.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_descendre_VER_1.mp3"
         },
         {
           "fr": "Descendez \u00e0 cet arr\u00eat.",
           "en": "Get off at this stop.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_descendre_VER_2.mp3"
         },
         {
           "fr": "Nous descendons le bus.",
           "en": "We are getting off the bus.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_descendre_VER_3.mp3"
         }
       ]
     },
@@ -16622,17 +16964,20 @@
         {
           "fr": "La route est longue.",
           "en": "The road is long.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_route_NOM_0.mp3"
         },
         {
           "fr": "Quelle route prendre ?",
           "en": "Which road to take?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_route_NOM_1.mp3"
         },
         {
           "fr": "On change de route.",
           "en": "We are changing roads.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_route_NOM_2.mp3"
         }
       ]
     },
@@ -16649,17 +16994,20 @@
         {
           "fr": "Frappez \u00e0 la porte.",
           "en": "Knock on the door.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_frapper_VER_0.mp3"
         },
         {
           "fr": "Il a frapp\u00e9 fort.",
           "en": "He hit hard.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_frapper_VER_1.mp3"
         },
         {
           "fr": "La porte est frapp\u00e9e.",
           "en": "The door is knocked.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_frapper_VER_2.mp3"
         }
       ]
     },
@@ -16676,17 +17024,20 @@
         {
           "fr": "J'ai un compte bancaire.",
           "en": "I have a bank account.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_compte_NOM_0.mp3"
         },
         {
           "fr": "Veuillez r\u00e9gler le compte.",
           "en": "Please pay the bill.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_compte_NOM_1.mp3"
         },
         {
           "fr": "Il faut faire les comptes.",
           "en": "We must do the accounts.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_compte_NOM_2.mp3"
         }
       ]
     },
@@ -16703,22 +17054,26 @@
         {
           "fr": "C'est une grande pi\u00e8ce.",
           "en": "It is a big room.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pi\u00e8ce_NOM_0.mp3"
         },
         {
           "fr": "J'ai une pi\u00e8ce ici.",
           "en": "I have a coin here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pi\u00e8ce_NOM_1.mp3"
         },
         {
           "fr": "La pi\u00e8ce est sombre.",
           "en": "The room is dark.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pi\u00e8ce_NOM_2.mp3"
         },
         {
           "fr": "Cherchez une autre pi\u00e8ce.",
           "en": "Look for another room.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pi\u00e8ce_NOM_3.mp3"
         }
       ]
     },
@@ -16735,22 +17090,26 @@
         {
           "fr": "Je t'offre ce cadeau.",
           "en": "I offer you this gift.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_offrir_VER_0.mp3"
         },
         {
           "fr": "On m'a offert ceci.",
           "en": "I was given this.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_offrir_VER_1.mp3"
         },
         {
           "fr": "Tu veux offrir quoi ?",
           "en": "What do you want to give?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_offrir_VER_2.mp3"
         },
         {
           "fr": "La fleur est offerte.",
           "en": "The flower is a gift.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_offrir_VER_3.mp3"
         }
       ]
     },
@@ -16760,24 +17119,27 @@
       "gender": "f",
       "pos": "NOM",
       "ipa": "fot",
-      "meaning": "mistake ? fault",
+      "meaning": "mistake / fault",
       "feminine_form": null,
       "feminine_ipa": null,
       "examples": [
         {
           "fr": "C'est ma faute.",
           "en": "It is my fault.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_faute_NOM_0.mp3"
         },
         {
           "fr": "J'ai fait une faute.",
           "en": "I made a mistake.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_faute_NOM_1.mp3"
         },
         {
           "fr": "Ce n'est pas ta faute.",
           "en": "It's not your fault.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_faute_NOM_2.mp3"
         },
         {
           "fr": "Sans aucune faute.",
@@ -16799,17 +17161,20 @@
         {
           "fr": "Je sais conduire.",
           "en": "I know how to drive.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_conduire_VER_0.mp3"
         },
         {
           "fr": "Tu conduis prudemment.",
           "en": "You drive carefully.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_conduire_VER_1.mp3"
         },
         {
           "fr": "Conduisez-vous demain ?",
           "en": "Are you driving tomorrow?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_conduire_VER_2.mp3"
         }
       ]
     },
@@ -16826,22 +17191,26 @@
         {
           "fr": "C'est mon choix.",
           "en": "It is my choice.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_choix_NOM_0.mp3"
         },
         {
           "fr": "J'ai peu de choix.",
           "en": "I have few choices.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_choix_NOM_1.mp3"
         },
         {
           "fr": "Un bon choix, bravo.",
           "en": "A good choice, congrats.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_choix_NOM_2.mp3"
         },
         {
           "fr": "Quel est ton choix ?",
           "en": "What is your choice?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_choix_NOM_3.mp3"
         }
       ]
     },
@@ -16858,17 +17227,20 @@
         {
           "fr": "Il a de l'esprit.",
           "en": "He is witty.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_esprit_NOM_0.mp3"
         },
         {
           "fr": "C'est un bel esprit.",
           "en": "He/she is a brilliant mind.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_esprit_NOM_1.mp3"
         },
         {
           "fr": "J'ai l'esprit tranquille.",
           "en": "My mind is at ease.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_esprit_NOM_2.mp3"
         }
       ]
     },
@@ -16885,22 +17257,26 @@
         {
           "fr": "C'est vraiment tr\u00e8s bizarre.",
           "en": "That is really very weird.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bizarre_ADJ_0.mp3"
         },
         {
           "fr": "Elle est un peu bizarre.",
           "en": "She is a bit weird.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bizarre_ADJ_1.mp3"
         },
         {
           "fr": "Quelle histoire bizarre !",
           "en": "What a strange story!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bizarre_ADJ_2.mp3"
         },
         {
           "fr": "C'est une situation bizarre.",
           "en": "It is a weird situation.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bizarre_ADJ_3.mp3"
         }
       ]
     },
@@ -16917,22 +17293,26 @@
         {
           "fr": "Je dois v\u00e9rifier \u00e7a.",
           "en": "I must check that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_v\u00e9rifier_VER_0.mp3"
         },
         {
           "fr": "V\u00e9rifiez vos emails.",
           "en": "Check your emails.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_v\u00e9rifier_VER_1.mp3"
         },
         {
           "fr": "C'est d\u00e9j\u00e0 v\u00e9rifi\u00e9.",
           "en": "It is already verified.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_v\u00e9rifier_VER_2.mp3"
         },
         {
           "fr": "Il faut tout v\u00e9rifier.",
           "en": "Everything must be checked.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_v\u00e9rifier_VER_3.mp3"
         }
       ]
     },
@@ -16949,22 +17329,26 @@
         {
           "fr": "C'est un dollar.",
           "en": "It is one dollar.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dollar_NOM_0.mp3"
         },
         {
           "fr": "J'ai dix dollars.",
           "en": "I have ten dollars.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dollar_NOM_1.mp3"
         },
         {
           "fr": "\u00c7a co\u00fbte un dollar.",
           "en": "It costs one dollar.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dollar_NOM_2.mp3"
         },
         {
           "fr": "Gardez les dollars.",
           "en": "Keep the dollars.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dollar_NOM_3.mp3"
         }
       ]
     },
@@ -16981,22 +17365,26 @@
         {
           "fr": "Je sors parfois.",
           "en": "I go out sometimes.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_parfois_ADV_0.mp3"
         },
         {
           "fr": "C'est parfois difficile.",
           "en": "It is sometimes difficult.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_parfois_ADV_1.mp3"
         },
         {
           "fr": "Parfois, je travaille.",
           "en": "Sometimes, I work.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_parfois_ADV_2.mp3"
         },
         {
           "fr": "Il est parfois triste.",
           "en": "He is sometimes sad.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_parfois_ADV_3.mp3"
         }
       ]
     },
@@ -17013,22 +17401,26 @@
         {
           "fr": "C'est un flic sympa.",
           "en": "He is a nice cop.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_flic_NOM_0.mp3"
         },
         {
           "fr": "Elle est bonne flic.",
           "en": "She is a good cop.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_flic_NOM_1.mp3"
         },
         {
           "fr": "Attention, voil\u00e0 les flics !",
           "en": "Watch out, here come the cops!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_flic_NOM_2.mp3"
         },
         {
           "fr": "Il ne veut pas flic.",
           "en": "He does not want to be a cop.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_flic_NOM_3.mp3"
         }
       ]
     },
@@ -17045,17 +17437,20 @@
         {
           "fr": "On mange ensuite.",
           "en": "We eat afterwards.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ensuite_ADV_0.mp3"
         },
         {
           "fr": "Dors, ensuite travaille.",
           "en": "Sleep, then work.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ensuite_ADV_1.mp3"
         },
         {
           "fr": "Que faisons-nous ensuite ?",
           "en": "What do we do next?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ensuite_ADV_2.mp3"
         }
       ]
     },
@@ -17072,22 +17467,26 @@
         {
           "fr": "Un verre de vin.",
           "en": "A glass of wine.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_verre_NOM_0.mp3"
         },
         {
           "fr": "C'est mon verre vide.",
           "en": "This is my empty glass.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_verre_NOM_1.mp3"
         },
         {
           "fr": "Lavez ce verre sale.",
           "en": "Wash this dirty glass.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_verre_NOM_2.mp3"
         },
         {
           "fr": "Je veux un verre.",
           "en": "I want a glass.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_verre_NOM_3.mp3"
         }
       ]
     },
@@ -17104,17 +17503,20 @@
         {
           "fr": "Attends une petite seconde.",
           "en": "Wait a little second.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_seconde_NOM_0.mp3"
         },
         {
           "fr": "Juste une seconde, merci.",
           "en": "Just a second, thanks.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_seconde_NOM_1.mp3"
         },
         {
           "fr": "Il arrive dans une seconde.",
           "en": "He arrives in a second.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_seconde_NOM_2.mp3"
         }
       ]
     },
@@ -17131,22 +17533,26 @@
         {
           "fr": "Quel plaisir !",
           "en": "What a pleasure!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_plaisir_NOM_0.mp3"
         },
         {
           "fr": "C'est un grand plaisir.",
           "en": "It is a great pleasure.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_plaisir_NOM_1.mp3"
         },
         {
           "fr": "Avec grand plaisir.",
           "en": "With great pleasure.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_plaisir_NOM_2.mp3"
         },
         {
           "fr": "Prenez-vous du plaisir ?",
           "en": "Are you enjoying yourself?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_plaisir_NOM_3.mp3"
         }
       ]
     },
@@ -17163,17 +17569,20 @@
         {
           "fr": "Quel est le sujet ?",
           "en": "What is the subject?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sujet_NOM_0.mp3"
         },
         {
           "fr": "Changeons de sujet.",
           "en": "Let's change the subject.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sujet_NOM_1.mp3"
         },
         {
           "fr": "C'est un sujet complexe.",
           "en": "It is a complex subject.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sujet_NOM_2.mp3"
         }
       ]
     },
@@ -17190,22 +17599,26 @@
         {
           "fr": "J'attends depuis dix minutes.",
           "en": "I have been waiting ten minutes.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_depuis_ADV_0.mp3"
         },
         {
           "fr": "Il habite ici depuis peu.",
           "en": "He has lived here recently.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_depuis_ADV_1.mp3"
         },
         {
           "fr": "Elle travaille ici depuis hier.",
           "en": "She has worked here since yesterday.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_depuis_ADV_2.mp3"
         },
         {
           "fr": "Je vis ici depuis longtemps.",
           "en": "I have lived here a long time.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_depuis_ADV_3.mp3"
         }
       ]
     },
@@ -17222,17 +17635,20 @@
         {
           "fr": "C'est ma petite soeur.",
           "en": "That is my little sister.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_soeur_NOM_0.mp3"
         },
         {
           "fr": "J'ai deux soeurs.",
           "en": "I have two sisters.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_soeur_NOM_1.mp3"
         },
         {
           "fr": "Ta soeur est gentille.",
           "en": "Your sister is kind.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_soeur_NOM_2.mp3"
         }
       ]
     },
@@ -17249,22 +17665,26 @@
         {
           "fr": "Quel est son \u00e9tat ?",
           "en": "What is his state?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_\u00e9tat_NOM_0.mp3"
         },
         {
           "fr": "Il est en mauvais \u00e9tat.",
           "en": "It is in bad condition.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_\u00e9tat_NOM_1.mp3"
         },
         {
           "fr": "L'\u00e9tat est stable.",
           "en": "The state is stable.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_\u00e9tat_NOM_2.mp3"
         },
         {
           "fr": "C'est un \u00e9tat critique.",
           "en": "It is a critical state.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_\u00e9tat_NOM_3.mp3"
         }
       ]
     },
@@ -17281,22 +17701,26 @@
         {
           "fr": "Il faut me r\u00e9veiller.",
           "en": "You must wake me up.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00e9veiller_VER_0.mp3"
         },
         {
           "fr": "Elle est d\u00e9j\u00e0 r\u00e9veill\u00e9e.",
           "en": "She is already awake.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_r\u00e9veiller_VER_1.mp3"
         },
         {
           "fr": "Ne me r\u00e9veillez pas.",
           "en": "Do not wake me up.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00e9veiller_VER_2.mp3"
         },
         {
           "fr": "Je vais me r\u00e9veiller.",
           "en": "I am going to wake up.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_r\u00e9veiller_VER_3.mp3"
         }
       ]
     },
@@ -17313,22 +17737,26 @@
         {
           "fr": "C'est tr\u00e8s diff\u00e9rent.",
           "en": "It is very different.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_diff\u00e9rent_ADJ_0.mp3"
         },
         {
           "fr": "Elle est diff\u00e9rente.",
           "en": "She is different.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_diff\u00e9rent_ADJ_1.mp3"
         },
         {
           "fr": "Nous sommes diff\u00e9rents.",
           "en": "We are different.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_diff\u00e9rent_ADJ_2.mp3"
         },
         {
           "fr": "Une autre opinion diff\u00e9rente.",
           "en": "Another different opinion.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_diff\u00e9rent_ADJ_3.mp3"
         }
       ]
     },
@@ -17345,22 +17773,26 @@
         {
           "fr": "Il l\u00e2che le ballon.",
           "en": "He drops the ball.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_l\u00e2cher_VER_0.mp3"
         },
         {
           "fr": "L\u00e2che ma main, s'il-te-pla\u00eet.",
           "en": "Let go of my hand, please.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_l\u00e2cher_VER_1.mp3"
         },
         {
           "fr": "Elle a l\u00e2ch\u00e9 le sac.",
           "en": "She dropped the bag.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_l\u00e2cher_VER_2.mp3"
         },
         {
           "fr": "Ne l\u00e2chez pas maintenant !",
           "en": "Don't give up now!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_l\u00e2cher_VER_3.mp3"
         }
       ]
     },
@@ -17377,22 +17809,26 @@
         {
           "fr": "Vous me permettez ?",
           "en": "May I?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_permettre_VER_0.mp3"
         },
         {
           "fr": "Cela permet de sortir.",
           "en": "That allows going out.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_permettre_VER_1.mp3"
         },
         {
           "fr": "La sortie est permise.",
           "en": "Leaving is allowed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_permettre_VER_2.mp3"
         },
         {
           "fr": "Il permet tout.",
           "en": "He allows everything.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_permettre_VER_3.mp3"
         }
       ]
     },
@@ -17409,17 +17845,20 @@
         {
           "fr": "Il est une victime.",
           "en": "He is a victim.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_victime_NOM_0.mp3"
         },
         {
           "fr": "Je suis sa victime.",
           "en": "I am his victim.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_victime_NOM_1.mp3"
         },
         {
           "fr": "C'est une pauvre victime.",
           "en": "That is a poor victim.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_victime_NOM_2.mp3"
         }
       ]
     },
@@ -17436,17 +17875,20 @@
         {
           "fr": "Il fait un rapport.",
           "en": "He is writing a report.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_rapport_NOM_0.mp3"
         },
         {
           "fr": "J'ai lu le rapport.",
           "en": "I read the report.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_rapport_NOM_1.mp3"
         },
         {
           "fr": "C'est un bon rapport.",
           "en": "It is a good report.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_rapport_NOM_2.mp3"
         }
       ]
     },
@@ -17463,22 +17905,26 @@
         {
           "fr": "J'attends un appel.",
           "en": "I'm waiting for a call.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_appel_NOM_0.mp3"
         },
         {
           "fr": "C'est un appel important.",
           "en": "It's an important call.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_appel_NOM_1.mp3"
         },
         {
           "fr": "J'ai manqu\u00e9 ton appel.",
           "en": "I missed your call.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_appel_NOM_2.mp3"
         },
         {
           "fr": "Merci pour ton appel.",
           "en": "Thanks for your call.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_appel_NOM_3.mp3"
         }
       ]
     },
@@ -17495,22 +17941,26 @@
         {
           "fr": "Je pr\u00e9f\u00e8re le caf\u00e9.",
           "en": "I prefer coffee.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9f\u00e9rer_VER_0.mp3"
         },
         {
           "fr": "Tu pr\u00e9f\u00e8res quel film ?",
           "en": "Which movie do you prefer?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9f\u00e9rer_VER_1.mp3"
         },
         {
           "fr": "Elle est ma pr\u00e9f\u00e9r\u00e9e.",
           "en": "She is my favorite.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9f\u00e9rer_VER_2.mp3"
         },
         {
           "fr": "Nous pr\u00e9f\u00e9rons rester ici.",
           "en": "We prefer to stay here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9f\u00e9rer_VER_3.mp3"
         }
       ]
     },
@@ -17527,22 +17977,26 @@
         {
           "fr": "C'est une erreur.",
           "en": "It is a mistake.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_erreur_NOM_0.mp3"
         },
         {
           "fr": "Pardon, mon erreur.",
           "en": "Sorry, my mistake.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_erreur_NOM_1.mp3"
         },
         {
           "fr": "Quelle grosse erreur !",
           "en": "What a big mistake!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_erreur_NOM_2.mp3"
         },
         {
           "fr": "Ne fais pas d'erreur.",
           "en": "Do not make a mistake.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_erreur_NOM_3.mp3"
         }
       ]
     },
@@ -17559,22 +18013,26 @@
         {
           "fr": "C'est un beau r\u00eave.",
           "en": "It is a beautiful dream.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00eave_NOM_0.mp3"
         },
         {
           "fr": "Je fais un r\u00eave.",
           "en": "I am having a dream.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_r\u00eave_NOM_1.mp3"
         },
         {
           "fr": "Quel est ton r\u00eave ?",
           "en": "What is your dream?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00eave_NOM_2.mp3"
         },
         {
           "fr": "C'est un r\u00eave fou.",
           "en": "It is a crazy dream.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_r\u00eave_NOM_3.mp3"
         }
       ]
     },
@@ -17591,22 +18049,26 @@
         {
           "fr": "Il est au lit.",
           "en": "He is in bed.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lit_NOM_0.mp3"
         },
         {
           "fr": "J'aime mon grand lit.",
           "en": "I love my big bed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lit_NOM_1.mp3"
         },
         {
           "fr": "Le lit est confortable.",
           "en": "The bed is comfortable.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lit_NOM_2.mp3"
         },
         {
           "fr": "Range ton lit, vite.",
           "en": "Make your bed, quickly.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lit_NOM_3.mp3"
         }
       ]
     },
@@ -17623,22 +18085,26 @@
         {
           "fr": "J'ai la preuve.",
           "en": "I have the proof.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_preuve_NOM_0.mp3"
         },
         {
           "fr": "C'est une preuve solide.",
           "en": "It is solid proof.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_preuve_NOM_1.mp3"
         },
         {
           "fr": "Tu as une preuve ?",
           "en": "Do you have proof?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_preuve_NOM_2.mp3"
         },
         {
           "fr": "Voici ma preuve \u00e9crite.",
           "en": "Here is my written proof.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_preuve_NOM_3.mp3"
         }
       ]
     },
@@ -17655,22 +18121,26 @@
         {
           "fr": "J'ai un message.",
           "en": "I have a message.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_message_NOM_0.mp3"
         },
         {
           "fr": "C'est un long message.",
           "en": "It is a long message.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_message_NOM_1.mp3"
         },
         {
           "fr": "Tu as re\u00e7u mon message ?",
           "en": "Did you get my message?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_message_NOM_2.mp3"
         },
         {
           "fr": "Laissez un message ici.",
           "en": "Leave a message here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_message_NOM_3.mp3"
         }
       ]
     },
@@ -17687,22 +18157,26 @@
         {
           "fr": "Ceci est pour toi.",
           "en": "This is for you.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ceci_PRO_dem_0.mp3"
         },
         {
           "fr": "Qu'est-ce que ceci ?",
           "en": "What is this?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ceci_PRO_dem_1.mp3"
         },
         {
           "fr": "Ceci est tr\u00e8s beau.",
           "en": "This is very beautiful.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_ceci_PRO_dem_2.mp3"
         },
         {
           "fr": "Ceci semble bien.",
           "en": "This seems good.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_ceci_PRO_dem_3.mp3"
         }
       ]
     },
@@ -17719,17 +18193,20 @@
         {
           "fr": "Tu vas r\u00e9ussir.",
           "en": "You will succeed.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00e9ussir_VER_0.mp3"
         },
         {
           "fr": "J'ai r\u00e9ussi mon examen.",
           "en": "I passed my exam.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00e9ussir_VER_1.mp3"
         },
         {
           "fr": "Elle a r\u00e9ussi sa mission.",
           "en": "She succeeded in her mission.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_r\u00e9ussir_VER_2.mp3"
         }
       ]
     },
@@ -17746,22 +18223,26 @@
         {
           "fr": "Mon fr\u00e8re est avocat.",
           "en": "My brother is a lawyer.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_avocat_NOM_0.mp3"
         },
         {
           "fr": "Elle est une bonne avocate.",
           "en": "She is a good lawyer.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_avocat_NOM_1.mp3"
         },
         {
           "fr": "J'aime manger cet avocat.",
           "en": "I like eating this avocado.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_avocat_NOM_2.mp3"
         },
         {
           "fr": "Tu es avocate, toi ?",
           "en": "Are you a lawyer?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_avocat_NOM_3.mp3"
         }
       ]
     },
@@ -17778,22 +18259,26 @@
         {
           "fr": "Je peux vous assurer.",
           "en": "I can assure you.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_assurer_VER_0.mp3"
         },
         {
           "fr": "C'est une chose assur\u00e9e.",
           "en": "It is a sure thing.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_assurer_VER_1.mp3"
         },
         {
           "fr": "Assurez votre voiture.",
           "en": "Insure your car.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_assurer_VER_2.mp3"
         },
         {
           "fr": "Il faut assurer demain.",
           "en": "We must perform well tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_assurer_VER_3.mp3"
         }
       ]
     },
@@ -17810,22 +18295,26 @@
         {
           "fr": "Quelle sorte de vin ?",
           "en": "What kind of wine?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sorte_NOM_0.mp3"
         },
         {
           "fr": "C'est une dr\u00f4le de sorte.",
           "en": "It is a weird type.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sorte_NOM_1.mp3"
         },
         {
           "fr": "J'aime cette sorte-l\u00e0.",
           "en": "I like that kind.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sorte_NOM_2.mp3"
         },
         {
           "fr": "De toute sorte.",
           "en": "Of every kind.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sorte_NOM_3.mp3"
         }
       ]
     },
@@ -17842,22 +18331,26 @@
         {
           "fr": "Je me l\u00e8ve t\u00f4t.",
           "en": "I get up early.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lever_VER_0.mp3"
         },
         {
           "fr": "L\u00e8ve la main, s'il te pla\u00eet.",
           "en": "Raise your hand, please.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lever_VER_1.mp3"
         },
         {
           "fr": "La s\u00e9ance est lev\u00e9e.",
           "en": "The meeting is adjourned.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lever_VER_2.mp3"
         },
         {
           "fr": "Ils se l\u00e8vent maintenant.",
           "en": "They are getting up now.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lever_VER_3.mp3"
         }
       ]
     },
@@ -17874,17 +18367,20 @@
         {
           "fr": "Qui est l\u00e0 ?",
           "en": "Who is there?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_qui_PRO_int_0.mp3"
         },
         {
           "fr": "Tu vois qui ?",
           "en": "Who do you see?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_qui_PRO_int_1.mp3"
         },
         {
           "fr": "Qui appelle ?",
           "en": "Who is calling?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_qui_PRO_int_2.mp3"
         }
       ]
     },
@@ -17901,22 +18397,26 @@
         {
           "fr": "\u00c0 apr\u00e8s !",
           "en": "See you later!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_apr\u00e8s_ADV_0.mp3"
         },
         {
           "fr": "Je pars apr\u00e8s.",
           "en": "I am leaving after.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_apr\u00e8s_ADV_1.mp3"
         },
         {
           "fr": "Apr\u00e8s le film ?",
           "en": "After the movie?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_apr\u00e8s_ADV_2.mp3"
         },
         {
           "fr": "On mange apr\u00e8s.",
           "en": "We eat after.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_apr\u00e8s_ADV_3.mp3"
         }
       ]
     },
@@ -17933,22 +18433,26 @@
         {
           "fr": "Comment \u00e7a va ?",
           "en": "How is it going?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_comment_ONO_0.mp3"
         },
         {
           "fr": "Comment t'appelles-tu ?",
           "en": "What is your name?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_comment_ONO_1.mp3"
         },
         {
           "fr": "Comment faire \u00e7a ?",
           "en": "How to do that?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_comment_ONO_2.mp3"
         },
         {
           "fr": "Comment est-il ?",
           "en": "What is he like?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_comment_ONO_3.mp3"
         }
       ]
     },
@@ -17965,17 +18469,20 @@
         {
           "fr": "Il gagne un million.",
           "en": "He earns a million.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_million_NOM_0.mp3"
         },
         {
           "fr": "C'est un million d'euros.",
           "en": "It is a million euros.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_million_NOM_1.mp3"
         },
         {
           "fr": "Des millions de gens.",
           "en": "Millions of people.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_million_NOM_2.mp3"
         }
       ]
     },
@@ -17992,22 +18499,26 @@
         {
           "fr": "J'ai cinq euros.",
           "en": "I have five euros.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cinq_ADJ_num_0.mp3"
         },
         {
           "fr": "Il est cinq heures.",
           "en": "It is five o'clock.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cinq_ADJ_num_1.mp3"
         },
         {
           "fr": "J'ai cinq s\u0153urs.",
           "en": "I have five sisters.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cinq_ADJ_num_2.mp3"
         },
         {
           "fr": "Cinq personnes arrivent.",
           "en": "Five people are arriving.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cinq_ADJ_num_3.mp3"
         }
       ]
     },
@@ -18024,22 +18535,26 @@
         {
           "fr": "Il est un bon client.",
           "en": "He is a good client.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_client_NOM_0.mp3"
         },
         {
           "fr": "Elle est ma meilleure cliente.",
           "en": "She is my best client.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_client_NOM_1.mp3"
         },
         {
           "fr": "Nous avons un client s\u00e9rieux.",
           "en": "We have a serious client.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_client_NOM_2.mp3"
         },
         {
           "fr": "Cette cliente est tr\u00e8s contente.",
           "en": "This client is very happy.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_client_NOM_3.mp3"
         }
       ]
     },
@@ -18056,17 +18571,20 @@
         {
           "fr": "Je veux obtenir \u00e7a.",
           "en": "I want to get that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_obtenir_VER_0.mp3"
         },
         {
           "fr": "Il a obtenu gain.",
           "en": "He got his way.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_obtenir_VER_1.mp3"
         },
         {
           "fr": "Vous obtenez de l'aide.",
           "en": "You are getting help.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_obtenir_VER_2.mp3"
         }
       ]
     },
@@ -18083,17 +18601,20 @@
         {
           "fr": "Il pleut fort.",
           "en": "It is raining hard.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_fort_ADV_0.mp3"
         },
         {
           "fr": "Elle parle trop fort.",
           "en": "She speaks too loudly.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_fort_ADV_1.mp3"
         },
         {
           "fr": "Il tape tr\u00e8s fort.",
           "en": "He hits very hard.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_fort_ADV_2.mp3"
         }
       ]
     },
@@ -18110,22 +18631,26 @@
         {
           "fr": "Tiens, c'est pour toi.",
           "en": "Here, this is for you.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tiens_ONO_0.mp3"
         },
         {
           "fr": "Tiens, prends ton caf\u00e9.",
           "en": "Here, take your coffee.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tiens_ONO_1.mp3"
         },
         {
           "fr": "Tiens, voil\u00e0 ton sac.",
           "en": "Here, there is your bag.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tiens_ONO_2.mp3"
         },
         {
           "fr": "Tiens, regarde \u00e7a !",
           "en": "Hey, look at that!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tiens_ONO_3.mp3"
         }
       ]
     },
@@ -18142,17 +18667,20 @@
         {
           "fr": "Il arrive tr\u00e8s t\u00f4t.",
           "en": "He arrives very early.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_t\u00f4t_ADV_0.mp3"
         },
         {
           "fr": "Je pars t\u00f4t demain.",
           "en": "I am leaving early tomorrow.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_t\u00f4t_ADV_1.mp3"
         },
         {
           "fr": "Rentrez t\u00f4t ce soir.",
           "en": "Come home early tonight.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_t\u00f4t_ADV_2.mp3"
         }
       ]
     },
@@ -18169,22 +18697,26 @@
         {
           "fr": "Quel est le bon chemin ?",
           "en": "Which is the right path?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_chemin_NOM_0.mp3"
         },
         {
           "fr": "Ce chemin est tr\u00e8s long.",
           "en": "This path is very long.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_chemin_NOM_1.mp3"
         },
         {
           "fr": "Il montre le chemin.",
           "en": "He shows the way.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_chemin_NOM_2.mp3"
         },
         {
           "fr": "C'est un chemin \u00e9troit.",
           "en": "It is a narrow path.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_chemin_NOM_3.mp3"
         }
       ]
     },
@@ -18201,22 +18733,26 @@
         {
           "fr": "Il est tr\u00e8s dr\u00f4le.",
           "en": "He is very funny.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dr\u00f4le_ADJ_0.mp3"
         },
         {
           "fr": "Elle est dr\u00f4le, cette fille.",
           "en": "She is funny, that girl.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dr\u00f4le_ADJ_1.mp3"
         },
         {
           "fr": "C'est un film dr\u00f4le.",
           "en": "It is a funny movie.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dr\u00f4le_ADJ_2.mp3"
         },
         {
           "fr": "Tu es dr\u00f4le aujourd'hui.",
           "en": "You are funny today.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dr\u00f4le_ADJ_3.mp3"
         }
       ]
     },
@@ -18233,22 +18769,26 @@
         {
           "fr": "Il a un beau visage.",
           "en": "He has a beautiful face.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_visage_NOM_0.mp3"
         },
         {
           "fr": "Ton visage est p\u00e2le.",
           "en": "Your face is pale.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_visage_NOM_1.mp3"
         },
         {
           "fr": "Elle cache son visage.",
           "en": "She is hiding her face.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_visage_NOM_2.mp3"
         },
         {
           "fr": "Son visage est souriant.",
           "en": "His face is smiling.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_visage_NOM_3.mp3"
         }
       ]
     },
@@ -18265,22 +18805,26 @@
         {
           "fr": "C'est un faux ami.",
           "en": "He is a fake friend.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_faux_ADJ_0.mp3"
         },
         {
           "fr": "Cette info est fausse.",
           "en": "This information is false.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_faux_ADJ_1.mp3"
         },
         {
           "fr": "C'est un faux num\u00e9ro.",
           "en": "It is a wrong number.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_faux_ADJ_2.mp3"
         },
         {
           "fr": "La piste est fausse.",
           "en": "The lead is false.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_faux_ADJ_3.mp3"
         }
       ]
     },
@@ -18297,17 +18841,20 @@
         {
           "fr": "Il faut couper \u00e7a.",
           "en": "We must cut this.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_couper_VER_0.mp3"
         },
         {
           "fr": "Coupez le pain, s'il vous pla\u00eet.",
           "en": "Cut the bread, please.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_couper_VER_1.mp3"
         },
         {
           "fr": "La viande est coup\u00e9e.",
           "en": "The meat is cut.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_couper_VER_2.mp3"
         }
       ]
     },
@@ -18324,22 +18871,26 @@
         {
           "fr": "Je remets les cl\u00e9s.",
           "en": "I am putting the keys back.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_remettre_VER_0.mp3"
         },
         {
           "fr": "Il remet le dossier.",
           "en": "He hands in the file.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_remettre_VER_1.mp3"
         },
         {
           "fr": "On remet \u00e7a demain ?",
           "en": "Shall we reschedule for tomorrow?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_remettre_VER_2.mp3"
         },
         {
           "fr": "Tu remets ton manteau ?",
           "en": "Are you putting your coat back on?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_remettre_VER_3.mp3"
         }
       ]
     },
@@ -18356,17 +18907,20 @@
         {
           "fr": "Ne d\u00e9truis pas \u00e7a.",
           "en": "Don't destroy that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9truire_VER_0.mp3"
         },
         {
           "fr": "Elle est d\u00e9j\u00e0 d\u00e9truite.",
           "en": "It is already destroyed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e9truire_VER_1.mp3"
         },
         {
           "fr": "Il va tout d\u00e9truire.",
           "en": "He is going to destroy everything.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e9truire_VER_2.mp3"
         }
       ]
     },
@@ -18383,22 +18937,26 @@
         {
           "fr": "D\u00e8s demain, je travaille.",
           "en": "I start working tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e8s_PRE_0.mp3"
         },
         {
           "fr": "D\u00e8s lundi, c'est fini.",
           "en": "It's over starting Monday.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e8s_PRE_1.mp3"
         },
         {
           "fr": "Je pars d\u00e8s huit heures.",
           "en": "I'm leaving from eight o'clock.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_d\u00e8s_PRE_2.mp3"
         },
         {
           "fr": "D\u00e8s maintenant, on y va.",
           "en": "Let's go right now.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_d\u00e8s_PRE_3.mp3"
         }
       ]
     },
@@ -18415,22 +18973,26 @@
         {
           "fr": "La salle est grande.",
           "en": "The room is big.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_salle_NOM_0.mp3"
         },
         {
           "fr": "O\u00f9 est la salle ?",
           "en": "Where is the room?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_salle_NOM_1.mp3"
         },
         {
           "fr": "C'est une belle salle.",
           "en": "It is a beautiful room.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_salle_NOM_2.mp3"
         },
         {
           "fr": "Entrez dans la salle.",
           "en": "Enter the room.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_salle_NOM_3.mp3"
         }
       ]
     },
@@ -18447,22 +19009,26 @@
         {
           "fr": "Il est le pr\u00e9sident.",
           "en": "He is the president.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9sident_NOM_0.mp3"
         },
         {
           "fr": "Elle devient pr\u00e9sidente.",
           "en": "She becomes president.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9sident_NOM_1.mp3"
         },
         {
           "fr": "Le pr\u00e9sident est absent.",
           "en": "The president is absent.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pr\u00e9sident_NOM_2.mp3"
         },
         {
           "fr": "La pr\u00e9sidente est l\u00e0.",
           "en": "The president is here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pr\u00e9sident_NOM_3.mp3"
         }
       ]
     },
@@ -18479,17 +19045,20 @@
         {
           "fr": "On va se revoir.",
           "en": "We will see each other again.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_revoir_VER_0.mp3"
         },
         {
           "fr": "Je veux te revoir.",
           "en": "I want to see you again.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_revoir_VER_1.mp3"
         },
         {
           "fr": "\u00c0 bient\u00f4t pour se revoir.",
           "en": "See you soon to meet again.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_revoir_VER_2.mp3"
         }
       ]
     },
@@ -18506,22 +19075,26 @@
         {
           "fr": "\u00c7a m'amuse beaucoup.",
           "en": "It amuses me a lot.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_amuser_VER_0.mp3"
         },
         {
           "fr": "Amusez-vous bien !",
           "en": "Have a good time!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_amuser_VER_1.mp3"
         },
         {
           "fr": "Elle est tr\u00e8s amus\u00e9e.",
           "en": "She is very amused.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_amuser_VER_2.mp3"
         },
         {
           "fr": "Tu t'amuses bien ?",
           "en": "Are you having fun?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_amuser_VER_3.mp3"
         }
       ]
     },
@@ -18538,22 +19111,26 @@
         {
           "fr": "Il est \u00e0 l'h\u00f4pital.",
           "en": "He is at the hospital.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_h\u00f4pital_NOM_0.mp3"
         },
         {
           "fr": "Je vais \u00e0 l'h\u00f4pital.",
           "en": "I am going to the hospital.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_h\u00f4pital_NOM_1.mp3"
         },
         {
           "fr": "Quel est cet h\u00f4pital ?",
           "en": "Which hospital is this?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_h\u00f4pital_NOM_2.mp3"
         },
         {
           "fr": "L'h\u00f4pital est tr\u00e8s grand.",
           "en": "The hospital is very big.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_h\u00f4pital_NOM_3.mp3"
         }
       ]
     },
@@ -18570,17 +19147,20 @@
         {
           "fr": "Ne m'abandonne pas.",
           "en": "Do not abandon me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_abandonner_VER_0.mp3"
         },
         {
           "fr": "Il a abandonn\u00e9 vite.",
           "en": "He quit quickly.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_abandonner_VER_1.mp3"
         },
         {
           "fr": "Elle est abandonn\u00e9e ici.",
           "en": "She is abandoned here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_abandonner_VER_2.mp3"
         }
       ]
     },
@@ -18597,22 +19177,26 @@
         {
           "fr": "C'est un petit chien.",
           "en": "It is a small dog.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_petit_NOM_0.mp3"
         },
         {
           "fr": "Elle est tr\u00e8s petite.",
           "en": "She is very small.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_petit_NOM_1.mp3"
         },
         {
           "fr": "J'ai un petit caf\u00e9.",
           "en": "I have a small coffee.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_petit_NOM_2.mp3"
         },
         {
           "fr": "C'est une petite maison.",
           "en": "It is a small house.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_petit_NOM_3.mp3"
         }
       ]
     },
@@ -18629,22 +19213,26 @@
         {
           "fr": "C'est mon premier jour.",
           "en": "It is my first day.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_premier_NOM_0.mp3"
         },
         {
           "fr": "C'est ma premi\u00e8re fois.",
           "en": "It is my first time.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_premier_NOM_1.mp3"
         },
         {
           "fr": "Tu es le premier.",
           "en": "You are the first.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_premier_NOM_2.mp3"
         },
         {
           "fr": "Elle est la premi\u00e8re.",
           "en": "She is the first.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_premier_NOM_3.mp3"
         }
       ]
     },
@@ -18661,22 +19249,26 @@
         {
           "fr": "C'est trop cher.",
           "en": "It is too expensive.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cher_ADJ_0.mp3"
         },
         {
           "fr": "Elle est tr\u00e8s ch\u00e8re.",
           "en": "She is very dear.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cher_ADJ_1.mp3"
         },
         {
           "fr": "Mon cher ami.",
           "en": "My dear friend.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cher_ADJ_2.mp3"
         },
         {
           "fr": "Ma ch\u00e8re amie.",
           "en": "My dear friend.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cher_ADJ_3.mp3"
         }
       ]
     },
@@ -18693,22 +19285,26 @@
         {
           "fr": "J'aime cette musique.",
           "en": "I like this music.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_musique_NOM_0.mp3"
         },
         {
           "fr": "C'est une belle musique.",
           "en": "It is beautiful music.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_musique_NOM_1.mp3"
         },
         {
           "fr": "Quelle musique \u00e9coutes-tu ?",
           "en": "What music are you listening to?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_musique_NOM_2.mp3"
         },
         {
           "fr": "Il adore la musique.",
           "en": "He loves music.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_musique_NOM_3.mp3"
         }
       ]
     },
@@ -18725,17 +19321,20 @@
         {
           "fr": "Quelle est cette rue ?",
           "en": "Which street is this?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_rue_NOM_0.mp3"
         },
         {
           "fr": "La rue est ferm\u00e9e.",
           "en": "The street is closed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_rue_NOM_1.mp3"
         },
         {
           "fr": "C'est une rue calme.",
           "en": "It is a quiet street.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_rue_NOM_2.mp3"
         }
       ]
     },
@@ -18752,17 +19351,20 @@
         {
           "fr": "Il a de la force.",
           "en": "He has strength.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_force_NOM_0.mp3"
         },
         {
           "fr": "Elle manque de force.",
           "en": "She lacks strength.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_force_NOM_1.mp3"
         },
         {
           "fr": "C'est une force tranquille.",
           "en": "It is a quiet strength.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_force_NOM_2.mp3"
         }
       ]
     },
@@ -18779,17 +19381,20 @@
         {
           "fr": "Il viendra s\u00fbrement demain.",
           "en": "He will surely come tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_s\u00fbrement_ADV_0.mp3"
         },
         {
           "fr": "S\u00fbrement, pas de probl\u00e8me.",
           "en": "Surely, no problem.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_s\u00fbrement_ADV_1.mp3"
         },
         {
           "fr": "C'est s\u00fbrement vrai.",
           "en": "That is surely true.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_s\u00fbrement_ADV_2.mp3"
         }
       ]
     },
@@ -18806,22 +19411,26 @@
         {
           "fr": "J'ai une balle.",
           "en": "I have a ball.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_balle_NOM_0.mp3"
         },
         {
           "fr": "La balle est bleue.",
           "en": "The ball is blue.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_balle_NOM_1.mp3"
         },
         {
           "fr": "Attrape cette balle !",
           "en": "Catch this ball!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_balle_NOM_2.mp3"
         },
         {
           "fr": "O\u00f9 est la balle ?",
           "en": "Where is the ball?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_balle_NOM_3.mp3"
         }
       ]
     },
@@ -18838,17 +19447,20 @@
         {
           "fr": "Oui, mon seigneur.",
           "en": "Yes, my lord.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_seigneur_NOM_0.mp3"
         },
         {
           "fr": "Le seigneur est l\u00e0.",
           "en": "The lord is here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_seigneur_NOM_1.mp3"
         },
         {
           "fr": "Merci, grand seigneur.",
           "en": "Thank you, great lord.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_seigneur_NOM_2.mp3"
         }
       ]
     },
@@ -18865,22 +19477,26 @@
         {
           "fr": "J'ai un sac rouge.",
           "en": "I have a red bag.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sac_NOM_0.mp3"
         },
         {
           "fr": "O\u00f9 est mon sac ?",
           "en": "Where is my bag?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sac_NOM_1.mp3"
         },
         {
           "fr": "Ce sac est lourd.",
           "en": "This bag is heavy.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sac_NOM_2.mp3"
         },
         {
           "fr": "Ouvre le sac bleu.",
           "en": "Open the blue bag.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sac_NOM_3.mp3"
         }
       ]
     },
@@ -18897,17 +19513,20 @@
         {
           "fr": "Il est tomb\u00e9 sur le cul.",
           "en": "He fell on his butt.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cul_NOM_0.mp3"
         },
         {
           "fr": "Elle a un gros cul.",
           "en": "She has a big butt.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cul_NOM_1.mp3"
         },
         {
           "fr": "L\u00e8ve ton cul de l\u00e0.",
           "en": "Get your ass off there.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cul_NOM_2.mp3"
         }
       ]
     },
@@ -18924,17 +19543,20 @@
         {
           "fr": "Quelle belle soir\u00e9e !",
           "en": "What a lovely evening!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_soir\u00e9e_NOM_0.mp3"
         },
         {
           "fr": "J'adore les soir\u00e9es.",
           "en": "I love parties.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_soir\u00e9e_NOM_1.mp3"
         },
         {
           "fr": "C'\u00e9tait une super soir\u00e9e.",
           "en": "It was a great party.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_soir\u00e9e_NOM_2.mp3"
         }
       ]
     },
@@ -18951,22 +19573,26 @@
         {
           "fr": "C'est tr\u00e8s simple.",
           "en": "It is very simple.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_simple_ADJ_0.mp3"
         },
         {
           "fr": "Elle est simple.",
           "en": "She is simple.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_simple_ADJ_1.mp3"
         },
         {
           "fr": "Un simple bonjour.",
           "en": "A simple hello.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_simple_ADJ_2.mp3"
         },
         {
           "fr": "Une id\u00e9e simple.",
           "en": "A simple idea.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_simple_ADJ_3.mp3"
         }
       ]
     },
@@ -18983,17 +19609,20 @@
         {
           "fr": "Je refuse cette offre.",
           "en": "I refuse this offer.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_refuser_VER_0.mp3"
         },
         {
           "fr": "Elle refuse de partir.",
           "en": "She refuses to leave.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_refuser_VER_1.mp3"
         },
         {
           "fr": "Ne refusez pas \u00e7a.",
           "en": "Do not refuse that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_refuser_VER_2.mp3"
         }
       ]
     },
@@ -19010,22 +19639,26 @@
         {
           "fr": "Quel est ton avis ?",
           "en": "What is your opinion?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_avis_NOM_0.mp3"
         },
         {
           "fr": "\u00c0 mon avis, oui.",
           "en": "In my opinion, yes.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_avis_NOM_1.mp3"
         },
         {
           "fr": "Je demande ton avis.",
           "en": "I am asking for your opinion.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_avis_NOM_2.mp3"
         },
         {
           "fr": "C'est un bon avis.",
           "en": "That is a good opinion.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_avis_NOM_3.mp3"
         }
       ]
     },
@@ -19042,22 +19675,26 @@
         {
           "fr": "J'ai quatre chats.",
           "en": "I have four cats.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_quatre_ADJ_num_0.mp3"
         },
         {
           "fr": "Il est quatre heures.",
           "en": "It is four o'clock.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_quatre_ADJ_num_1.mp3"
         },
         {
           "fr": "Elle ach\u00e8te quatre pommes.",
           "en": "She is buying four apples.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_quatre_ADJ_num_2.mp3"
         },
         {
           "fr": "Il y a quatre personnes.",
           "en": "There are four people.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_quatre_ADJ_num_3.mp3"
         }
       ]
     },
@@ -19074,22 +19711,26 @@
         {
           "fr": "J'ai un cours demain.",
           "en": "I have a class tomorrow.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cours_NOM_0.mp3"
         },
         {
           "fr": "Le cours est fini.",
           "en": "The class is over.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cours_NOM_1.mp3"
         },
         {
           "fr": "Il adore ce cours.",
           "en": "He loves this course.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_cours_NOM_2.mp3"
         },
         {
           "fr": "Quel est ton cours ?",
           "en": "Which class is yours?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_cours_NOM_3.mp3"
         }
       ]
     },
@@ -19106,22 +19747,26 @@
         {
           "fr": "Quel est cet effet ?",
           "en": "What is this effect?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_effet_NOM_0.mp3"
         },
         {
           "fr": "C'est un bel effet.",
           "en": "It's a nice effect.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_effet_NOM_1.mp3"
         },
         {
           "fr": "\u00c7a fait quel effet ?",
           "en": "What does it feel like?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_effet_NOM_2.mp3"
         },
         {
           "fr": "J'aime cet effet sp\u00e9cial.",
           "en": "I like this special effect.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_effet_NOM_3.mp3"
         }
       ]
     },
@@ -19138,22 +19783,26 @@
         {
           "fr": "Je cours chaque matin.",
           "en": "I run every morning.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_courir_VER_0.mp3"
         },
         {
           "fr": "Il faut courir vite.",
           "en": "You have to run fast.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_courir_VER_1.mp3"
         },
         {
           "fr": "Nous courons au parc.",
           "en": "We are running at the park.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_courir_VER_2.mp3"
         },
         {
           "fr": "Pourquoi courez-vous ici ?",
           "en": "Why are you running here?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_courir_VER_3.mp3"
         }
       ]
     },
@@ -19170,22 +19819,26 @@
         {
           "fr": "Un caf\u00e9, s'il vous pla\u00eet.",
           "en": "A coffee, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_caf\u00e9_NOM_0.mp3"
         },
         {
           "fr": "Tu veux un caf\u00e9 ?",
           "en": "Do you want a coffee?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_caf\u00e9_NOM_1.mp3"
         },
         {
           "fr": "Il boit un caf\u00e9 noir.",
           "en": "He is drinking a black coffee.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_caf\u00e9_NOM_2.mp3"
         },
         {
           "fr": "On va au caf\u00e9 ?",
           "en": "Shall we go to the cafe?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_caf\u00e9_NOM_3.mp3"
         }
       ]
     },
@@ -19202,22 +19855,26 @@
         {
           "fr": "Pose-le dessus.",
           "en": "Put it on top.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dessus_ADV_0.mp3"
         },
         {
           "fr": "Il y a quoi dessus ?",
           "en": "What is on top of it?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dessus_ADV_1.mp3"
         },
         {
           "fr": "C'est \u00e9crit dessus.",
           "en": "It is written on it.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_dessus_ADV_2.mp3"
         },
         {
           "fr": "Regarde juste dessus.",
           "en": "Look just above.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_dessus_ADV_3.mp3"
         }
       ]
     },
@@ -19234,22 +19891,26 @@
         {
           "fr": "Il est dans le groupe.",
           "en": "He is in the group.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_groupe_NOM_0.mp3"
         },
         {
           "fr": "Je rejoins mon groupe.",
           "en": "I am joining my group.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_groupe_NOM_1.mp3"
         },
         {
           "fr": "C'est un groupe sympa.",
           "en": "It is a nice group.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_groupe_NOM_2.mp3"
         },
         {
           "fr": "Ce groupe est petit.",
           "en": "This group is small.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_groupe_NOM_3.mp3"
         }
       ]
     },
@@ -19266,17 +19927,20 @@
         {
           "fr": "Il est le roi.",
           "en": "He is the king.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_roi_NOM_0.mp3"
         },
         {
           "fr": "C'est un bon roi.",
           "en": "He is a good king.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_roi_NOM_1.mp3"
         },
         {
           "fr": "Le roi arrive bient\u00f4t.",
           "en": "The king is arriving soon.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_roi_NOM_2.mp3"
         }
       ]
     },
@@ -19293,22 +19957,26 @@
         {
           "fr": "Attrape le ballon !",
           "en": "Catch the ball!",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_attraper_VER_0.mp3"
         },
         {
           "fr": "J'attrape le bus.",
           "en": "I am catching the bus.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_attraper_VER_1.mp3"
         },
         {
           "fr": "Il a attrap\u00e9 froid.",
           "en": "He caught a cold.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_attraper_VER_2.mp3"
         },
         {
           "fr": "Attrapez ce sac !",
           "en": "Catch this bag!",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_attraper_VER_3.mp3"
         }
       ]
     },
@@ -19325,17 +19993,20 @@
         {
           "fr": "Quel est le sens ?",
           "en": "What is the meaning?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sens_NOM_0.mp3"
         },
         {
           "fr": "C'est dans ce sens.",
           "en": "It is in this direction.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sens_NOM_1.mp3"
         },
         {
           "fr": "Il a du bon sens.",
           "en": "He has common sense.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sens_NOM_2.mp3"
         }
       ]
     },
@@ -19352,17 +20023,20 @@
         {
           "fr": "J'aime chanter ici.",
           "en": "I like to sing here.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_chanter_VER_0.mp3"
         },
         {
           "fr": "Elle chante tr\u00e8s bien.",
           "en": "She sings very well.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_chanter_VER_1.mp3"
         },
         {
           "fr": "Vous voulez chanter ?",
           "en": "Do you want to sing?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_chanter_VER_2.mp3"
         }
       ]
     },
@@ -19379,22 +20053,26 @@
         {
           "fr": "Je maintiens ma d\u00e9cision.",
           "en": "I stand by my decision.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_maintenir_VER_0.mp3"
         },
         {
           "fr": "Il maintient le cap.",
           "en": "He stays on course.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_maintenir_VER_1.mp3"
         },
         {
           "fr": "Elle est maintenue ici.",
           "en": "She is being kept here.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_maintenir_VER_2.mp3"
         },
         {
           "fr": "Maintenez le contact visuel.",
           "en": "Maintain eye contact.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_maintenir_VER_3.mp3"
         }
       ]
     },
@@ -19411,17 +20089,20 @@
         {
           "fr": "Il a une belle face.",
           "en": "He has a beautiful face.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_face_NOM_0.mp3"
         },
         {
           "fr": "Lave-toi la face.",
           "en": "Wash your face.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_face_NOM_1.mp3"
         },
         {
           "fr": "Elle a la face ronde.",
           "en": "She has a round face.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_face_NOM_2.mp3"
         }
       ]
     },
@@ -19438,22 +20119,26 @@
         {
           "fr": "Ne pleure pas.",
           "en": "Don't cry.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pleurer_VER_0.mp3"
         },
         {
           "fr": "Pourquoi pleures-tu ?",
           "en": "Why are you crying?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pleurer_VER_1.mp3"
         },
         {
           "fr": "Elle pleure souvent.",
           "en": "She often cries.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pleurer_VER_2.mp3"
         },
         {
           "fr": "Arr\u00eate de pleurer.",
           "en": "Stop crying.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pleurer_VER_3.mp3"
         }
       ]
     },
@@ -19470,17 +20155,20 @@
         {
           "fr": "Laissez-moi r\u00e9fl\u00e9chir.",
           "en": "Let me think.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00e9fl\u00e9chir_VER_0.mp3"
         },
         {
           "fr": "Il faut bien r\u00e9fl\u00e9chir.",
           "en": "One must think carefully.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_r\u00e9fl\u00e9chir_VER_1.mp3"
         },
         {
           "fr": "R\u00e9fl\u00e9chissez avant d'agir.",
           "en": "Think before acting.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_r\u00e9fl\u00e9chir_VER_2.mp3"
         }
       ]
     },
@@ -19497,22 +20185,26 @@
         {
           "fr": "Il est tr\u00e8s s\u00e9rieux.",
           "en": "He is very serious.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_s\u00e9rieux_ADJ_0.mp3"
         },
         {
           "fr": "Elle est tr\u00e8s s\u00e9rieuse.",
           "en": "She is very serious.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_s\u00e9rieux_ADJ_1.mp3"
         },
         {
           "fr": "Soyez s\u00e9rieux, s'il vous pla\u00eet.",
           "en": "Be serious, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_s\u00e9rieux_ADJ_2.mp3"
         },
         {
           "fr": "C'est une \u00e9quipe s\u00e9rieuse.",
           "en": "It is a serious team.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_s\u00e9rieux_ADJ_3.mp3"
         }
       ]
     },
@@ -19529,22 +20221,26 @@
         {
           "fr": "Il a ce pouvoir.",
           "en": "He has this power.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pouvoir_NOM_0.mp3"
         },
         {
           "fr": "C'est un grand pouvoir.",
           "en": "It is a great power.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pouvoir_NOM_1.mp3"
         },
         {
           "fr": "Elle veut le pouvoir.",
           "en": "She wants the power.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_pouvoir_NOM_2.mp3"
         },
         {
           "fr": "Le pouvoir est limit\u00e9.",
           "en": "The power is limited.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_pouvoir_NOM_3.mp3"
         }
       ]
     },
@@ -19561,17 +20257,20 @@
         {
           "fr": "Il y en a partout.",
           "en": "There is some everywhere.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_partout_ADV_0.mp3"
         },
         {
           "fr": "Je te cherche partout.",
           "en": "I am looking for you everywhere.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_partout_ADV_1.mp3"
         },
         {
           "fr": "C'est partout pareil.",
           "en": "It is the same everywhere.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_partout_ADV_2.mp3"
         }
       ]
     },
@@ -19588,17 +20287,20 @@
         {
           "fr": "J'ai mal au bras.",
           "en": "My arm hurts.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bras_NOM_0.mp3"
         },
         {
           "fr": "L\u00e8ve ton bras droit.",
           "en": "Raise your right arm.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_bras_NOM_1.mp3"
         },
         {
           "fr": "Il est fort des bras.",
           "en": "He is strong-armed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_bras_NOM_2.mp3"
         }
       ]
     },
@@ -19615,22 +20317,26 @@
         {
           "fr": "Il a du retard.",
           "en": "He is running late.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_retard_NOM_0.mp3"
         },
         {
           "fr": "D\u00e9sol\u00e9 pour le retard.",
           "en": "Sorry for the delay.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_retard_NOM_1.mp3"
         },
         {
           "fr": "Le train a retard.",
           "en": "The train is delayed.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_retard_NOM_2.mp3"
         },
         {
           "fr": "Je crains le retard.",
           "en": "I fear the delay.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_retard_NOM_3.mp3"
         }
       ]
     },
@@ -19647,22 +20353,26 @@
         {
           "fr": "C'est un crime grave.",
           "en": "It is a serious crime.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_crime_NOM_0.mp3"
         },
         {
           "fr": "Il a commis un crime.",
           "en": "He committed a crime.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_crime_NOM_1.mp3"
         },
         {
           "fr": "Ce crime est horrible.",
           "en": "This crime is horrible.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_crime_NOM_2.mp3"
         },
         {
           "fr": "C'est un crime affreux.",
           "en": "It is a dreadful crime.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_crime_NOM_3.mp3"
         }
       ]
     },
@@ -19679,22 +20389,26 @@
         {
           "fr": "J'aime le caf\u00e9 noir.",
           "en": "I like black coffee.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_noir_ADJ_0.mp3"
         },
         {
           "fr": "Elle porte une robe noire.",
           "en": "She is wearing a black dress.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_noir_ADJ_1.mp3"
         },
         {
           "fr": "Le chat est noir.",
           "en": "The cat is black.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_noir_ADJ_2.mp3"
         },
         {
           "fr": "La voiture est noire.",
           "en": "The car is black.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_noir_ADJ_3.mp3"
         }
       ]
     },
@@ -19711,17 +20425,20 @@
         {
           "fr": "Il faut se calmer.",
           "en": "We must calm down.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_calmer_VER_0.mp3"
         },
         {
           "fr": "Calmez-vous, s'il vous pla\u00eet.",
           "en": "Calm down, please.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_calmer_VER_1.mp3"
         },
         {
           "fr": "Elle est bien calm\u00e9e.",
           "en": "She is well calmed.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_calmer_VER_2.mp3"
         }
       ]
     },
@@ -19738,22 +20455,26 @@
         {
           "fr": "J'\u00e9cris une lettre.",
           "en": "I am writing a letter.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lettre_NOM_0.mp3"
         },
         {
           "fr": "Tu as une lettre ?",
           "en": "Do you have a letter?",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lettre_NOM_1.mp3"
         },
         {
           "fr": "Voici ta petite lettre.",
           "en": "Here is your little letter.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_lettre_NOM_2.mp3"
         },
         {
           "fr": "La lettre est longue.",
           "en": "The letter is long.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_lettre_NOM_3.mp3"
         }
       ]
     },
@@ -19770,22 +20491,26 @@
         {
           "fr": "Tout, sauf \u00e7a.",
           "en": "Everything, except that.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sauf_PRE_0.mp3"
         },
         {
           "fr": "Tous sont l\u00e0, sauf lui.",
           "en": "Everyone is here, except him.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sauf_PRE_1.mp3"
         },
         {
           "fr": "Sauf erreur de ma part.",
           "en": "Unless I am mistaken.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_sauf_PRE_2.mp3"
         },
         {
           "fr": "Rien, sauf le caf\u00e9.",
           "en": "Nothing, except the coffee.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_sauf_PRE_3.mp3"
         }
       ]
     },
@@ -19802,17 +20527,20 @@
         {
           "fr": "J'appr\u00e9cie beaucoup ton aide.",
           "en": "I really appreciate your help.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_appr\u00e9cier_VER_0.mp3"
         },
         {
           "fr": "Tu appr\u00e9cies ce caf\u00e9 ?",
           "en": "Do you enjoy this coffee?",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_appr\u00e9cier_VER_1.mp3"
         },
         {
           "fr": "Nous appr\u00e9cions ce moment.",
           "en": "We enjoy this moment.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_appr\u00e9cier_VER_2.mp3"
         }
       ]
     },
@@ -19829,22 +20557,26 @@
         {
           "fr": "Ne te trompe pas.",
           "en": "Don't make a mistake.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tromper_VER_0.mp3"
         },
         {
           "fr": "Je me suis tromp\u00e9e.",
           "en": "I made a mistake.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tromper_VER_1.mp3"
         },
         {
           "fr": "Elle m'a tromp\u00e9.",
           "en": "She cheated on me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_tromper_VER_2.mp3"
         },
         {
           "fr": "Tu te trompes souvent.",
           "en": "You are often wrong.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_tromper_VER_3.mp3"
         }
       ]
     },
@@ -19861,17 +20593,20 @@
         {
           "fr": "Il s'est bless\u00e9.",
           "en": "He got hurt.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_blesser_VER_0.mp3"
         },
         {
           "fr": "Elle est bless\u00e9e.",
           "en": "She is injured.",
-          "gender_context": "f"
+          "gender_context": "f",
+          "audio": "2022191795_blesser_VER_1.mp3"
         },
         {
           "fr": "Ne me blesse pas.",
           "en": "Don't hurt me.",
-          "gender_context": "m"
+          "gender_context": "m",
+          "audio": "2022191795_blesser_VER_2.mp3"
         }
       ]
     },

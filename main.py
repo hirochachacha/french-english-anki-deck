@@ -67,7 +67,7 @@ class ExampleSentence(BaseModel):
 
 class WordContent(BaseModel):
     meaning: str = Field(
-        description="Minimal English translation. e.g. manger: to eat, je: I, ...etc"
+        description="""Minimal English translation of the target word. "manger" => "to eat", "de" => "of / from", ...etc"""
     )
     feminine_form: Optional[str] = Field(description="Feminine singular form")
     feminine_ipa: Optional[str] = Field(description="IPA of Feminine singular form")
@@ -497,7 +497,7 @@ def phase_text_preparation(words_progress, global_state, limit):
                 "contents": [{"parts": [{"text": prompt}]}],
                 "config": {
                     "response_mime_type": "application/json",
-                    "response_schema": WordContent.model_json_schema(),
+                    "response_schema": WordContent,
                 },
                 "metadata": {"key": key},
             }
@@ -640,11 +640,11 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                 full_key = res.metadata.get("key")
                 key, ex_idx = full_key.split("||")
                 ex_idx = int(ex_idx)
-                audio_data = (
-                    res.response.candidates[0].content.parts[0].inline_data.data
-                )
-                if audio_data:
-                    try:
+                try:
+                    audio_data = (
+                        res.response.candidates[0].content.parts[0].inline_data.data
+                    )
+                    if audio_data:
                         safe_key = key.replace(":", "_")
                         audio_filename = f"{DECK_ID}_{safe_key}_{ex_idx}.mp3"
                         audio_path = os.path.join(".media", audio_filename)
@@ -673,10 +673,10 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                             words_progress[key]["examples"][ex_idx]["audio"] = (
                                 audio_filename
                             )
-                    except Exception as e:
-                        print(f"unexpected error for key: ${full_key}: {e}")
-                else:
-                    print(f"Missing audio data for key: {full_key}")
+                    else:
+                        print(f"Missing audio data for key: {full_key}")
+                except Exception as e:
+                    print(f"unexpected error for key: ${full_key}: {e}")
 
             # Check if there are more words that need audio
             still_needs_audio = False
