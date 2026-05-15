@@ -644,34 +644,37 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                     res.response.candidates[0].content.parts[0].inline_data.data
                 )
                 if audio_data:
-                    safe_key = key.replace(":", "_")
-                    audio_filename = f"{DECK_ID}_{safe_key}_{ex_idx}.mp3"
-                    audio_path = os.path.join(".media", audio_filename)
-                    command = [
-                        "ffmpeg",
-                        "-y",
-                        "-f",
-                        "s16le",
-                        "-ar",
-                        "24000",
-                        "-ac",
-                        "1",
-                        "-i",
-                        "pipe:0",
-                        "-codec:a",
-                        "libmp3lame",
-                        "-b:a",
-                        "32k",
-                        audio_path,
-                    ]
-                    process = subprocess.Popen(
-                        command, stdin=subprocess.PIPE, stderr=subprocess.PIPE
-                    )
-                    process.communicate(input=audio_data)
-                    if key in words_progress:
-                        words_progress[key]["examples"][ex_idx]["audio"] = (
-                            audio_filename
+                    try:
+                        safe_key = key.replace(":", "_")
+                        audio_filename = f"{DECK_ID}_{safe_key}_{ex_idx}.mp3"
+                        audio_path = os.path.join(".media", audio_filename)
+                        command = [
+                            "ffmpeg",
+                            "-y",
+                            "-f",
+                            "s16le",
+                            "-ar",
+                            "24000",
+                            "-ac",
+                            "1",
+                            "-i",
+                            "pipe:0",
+                            "-codec:a",
+                            "libmp3lame",
+                            "-b:a",
+                            "32k",
+                            audio_path,
+                        ]
+                        process = subprocess.Popen(
+                            command, stdin=subprocess.PIPE, stderr=subprocess.PIPE
                         )
+                        process.communicate(input=audio_data)
+                        if key in words_progress:
+                            words_progress[key]["examples"][ex_idx]["audio"] = (
+                                audio_filename
+                            )
+                    except Exception as e:
+                        print(f"unexpected error for key: ${full_key}: {e}")
                 else:
                     print(f"Missing audio data for key: {full_key}")
 
