@@ -676,7 +676,8 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                     else:
                         print(f"Missing audio data for key: {full_key}")
                 except Exception as e:
-                    print(f"unexpected error for key: ${full_key}: {e}")
+                    print(f"unexpected error for key: {full_key}: {e}")
+                    print(res.response)
 
             # Check if there are more words that need audio
             still_needs_audio = False
@@ -684,7 +685,7 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                 if "examples" in data and any(
                     "audio" not in ex for ex in data["examples"]
                 ):
-                    still_needs_audio = True
+                    # still_needs_audio = True
                     break
 
             if still_needs_audio:
