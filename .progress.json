@@ -549,12 +549,12 @@
     "faire_VER": {
       "word": "faire",
       "ranking": 16,
-      "gender": "m",
+      "gender": "",
       "pos": "VER",
       "ipa": "f\u025b\u0281",
       "meaning": "to do / to make",
-      "feminine_form": "faite",
-      "feminine_ipa": "f\u025bt",
+      "feminine_form": null,
+      "feminine_ipa": null,
       "examples": [
         {
           "fr": "Je fais mes devoirs.",
@@ -1350,7 +1350,7 @@
       "gender": "",
       "pos": "VER",
       "ipa": "d\u0259vwa\u0281",
-      "meaning": "must / to have to / duty",
+      "meaning": "must / to have to",
       "feminine_form": null,
       "feminine_ipa": null,
       "examples": [
@@ -9927,12 +9927,12 @@
     "porter_VER": {
       "word": "porter",
       "ranking": 288,
-      "gender": "m",
+      "gender": "",
       "pos": "VER",
       "ipa": "po\u0281te",
       "meaning": "to carry / to wear",
-      "feminine_form": "port\u00e9e",
-      "feminine_ipa": "p\u0254\u0281te",
+      "feminine_form": null,
+      "feminine_ipa": null,
       "examples": [
         {
           "fr": "Je porte un manteau.",
@@ -17874,7 +17874,7 @@
       "gender": "m",
       "pos": "NOM",
       "ipa": "\u0281ap\u0254\u0281",
-      "meaning": "report ? connection",
+      "meaning": "report / connection",
       "feminine_form": null,
       "feminine_ipa": null,
       "examples": [
@@ -24402,7 +24402,7 @@
       "gender": "",
       "pos": "VER",
       "ipa": "epuze",
-      "meaning": "\u00e9pouser: to marry",
+      "meaning": "to marry",
       "feminine_form": null,
       "feminine_ipa": null,
       "examples": [
