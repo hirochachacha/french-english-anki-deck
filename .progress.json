@@ -1907,10 +1907,10 @@
       "feminine_ipa": "tut",
       "examples": [
         {
-          "fr": "Il mange tout.",
-          "en": "He eats everything.",
-          "gender_context": "m",
-          "audio": "2022191795_tout_ADJ_0.mp3"
+          "fr": "Toute la maison est propre.",
+          "en": "The whole house is clean.",
+          "gender_context": "f",
+          "audio": ""
         },
         {
           "fr": "J'ai toute la journ\u00e9e.",
@@ -2772,7 +2772,7 @@
       "gender": "",
       "pos": "CON",
       "ipa": "si",
-      "meaning": "if / yes (in response to a negative question)",
+      "meaning": "if",
       "feminine_form": null,
       "feminine_ipa": null,
       "examples": [
@@ -2783,10 +2783,10 @@
           "audio": "2022191795_si_CON_0.mp3"
         },
         {
-          "fr": "Si, j'aime \u00e7a.",
-          "en": "Yes, I like that.",
+          "fr": "S'il vous pla\u00eet.",
+          "en": "If you please.",
           "gender_context": "f",
-          "audio": "2022191795_si_CON_1.mp3"
+          "audio": ""
         },
         {
           "fr": "Si elle arrive, appelle.",
@@ -2795,10 +2795,10 @@
           "audio": "2022191795_si_CON_2.mp3"
         },
         {
-          "fr": "Si, je suis l\u00e0.",
-          "en": "Yes, I am here.",
+          "fr": "Si on part maintenant.",
+          "en": "If we leave now.",
           "gender_context": "f",
-          "audio": "2022191795_si_CON_3.mp3"
+          "audio": ""
         }
       ]
     },
@@ -3179,10 +3179,10 @@
           "audio": "2022191795_tout_PRO_ind_1.mp3"
         },
         {
-          "fr": "Toute la journ\u00e9e.",
-          "en": "The whole day.",
-          "gender_context": "f",
-          "audio": "2022191795_tout_PRO_ind_2.mp3"
+          "fr": "C'est tout pour moi.",
+          "en": "That's all for me.",
+          "gender_context": "m",
+          "audio": ""
         },
         {
           "fr": "Il mange tout.",
@@ -6713,10 +6713,10 @@
           "audio": "2022191795_comme_ADV_0.mp3"
         },
         {
-          "fr": "Fais comme moi.",
-          "en": "Do like I do.",
+          "fr": "Comme c'est beau !",
+          "en": "How beautiful it is!",
           "gender_context": "f",
-          "audio": "2022191795_comme_ADV_1.mp3"
+          "audio": ""
         },
         {
           "fr": "Il est comme son p\u00e8re.",
@@ -8105,34 +8105,34 @@
       "feminine_ipa": "b\u0254n",
       "examples": [
         {
-          "fr": "C'est bon !",
-          "en": "That's good!",
+          "fr": "Bon !",
+          "en": "Okay!",
           "gender_context": "m",
-          "audio": "2022191795_bon_ONO_0.mp3"
+          "audio": ""
         },
         {
-          "fr": "La tarte est bonne.",
-          "en": "The pie is good.",
+          "fr": "Ah, bon ?",
+          "en": "Oh, really?",
           "gender_context": "f",
-          "audio": "2022191795_bon_ONO_1.mp3"
+          "audio": ""
         },
         {
-          "fr": "Bon app\u00e9tit !",
-          "en": "Enjoy your meal!",
+          "fr": "Bon, on y va.",
+          "en": "Okay, let's go.",
           "gender_context": "m",
-          "audio": "2022191795_bon_ONO_2.mp3"
+          "audio": ""
         },
         {
-          "fr": "Une bonne id\u00e9e.",
-          "en": "A good idea.",
+          "fr": "Bon, \u00e7a suffit.",
+          "en": "Alright, that's enough.",
           "gender_context": "f",
-          "audio": "2022191795_bon_ONO_3.mp3"
+          "audio": ""
         },
         {
-          "fr": "C'est un bon film.",
-          "en": "It's a good movie.",
+          "fr": "Bon alors ?",
+          "en": "Well then ?",
           "gender_context": "m",
-          "audio": "2022191795_bon_ONO_4.mp3"
+          "audio": ""
         }
       ]
     },
@@ -30210,33 +30210,27 @@
       "gender": "m",
       "pos": "ADJ",
       "ipa": "sy\u0281",
-      "meaning": "sure / certain",
+      "meaning": "sour / acidic",
       "feminine_form": "sure",
       "feminine_ipa": "sy\u0281",
       "examples": [
         {
-          "fr": "Je suis s\u00fbr.",
-          "en": "I am sure.",
+          "fr": "Ce lait est sur.",
+          "en": "This milk is sour.",
           "gender_context": "m",
-          "audio": "2022191795_sur_ADJ_0.mp3"
+          "audio": ""
         },
         {
-          "fr": "Tu es s\u00fbre ?",
-          "en": "Are you sure?",
+          "fr": "Ces pommes sont sures.",
+          "en": "These apples are sour.",
           "gender_context": "f",
-          "audio": "2022191795_sur_ADJ_1.mp3"
+          "audio": ""
         },
         {
-          "fr": "Nous sommes s\u00fbrs.",
-          "en": "We are sure.",
+          "fr": "Un go\u00fbt un peu sur.",
+          "en": "A slightly sour taste.",
           "gender_context": "m",
-          "audio": "2022191795_sur_ADJ_2.mp3"
-        },
-        {
-          "fr": "Elle est bien s\u00fbre.",
-          "en": "She is quite sure.",
-          "gender_context": "f",
-          "audio": "2022191795_sur_ADJ_3.mp3"
+          "audio": ""
         }
       ]
     },
@@ -34001,22 +33995,22 @@
       "feminine_ipa": "b\u0254n",
       "examples": [
         {
-          "fr": "C'est bon.",
-          "en": "That's good.",
+          "fr": "Il sent bon.",
+          "en": "It smells good.",
           "gender_context": "m",
-          "audio": "2022191795_bon_ADV_0.mp3"
+          "audio": ""
         },
         {
-          "fr": "Bon app\u00e9tit !",
-          "en": "Enjoy your meal!",
-          "gender_context": "m",
-          "audio": "2022191795_bon_ADV_1.mp3"
-        },
-        {
-          "fr": "C'est une bonne id\u00e9e.",
-          "en": "It is a good idea.",
+          "fr": "Tiens bon !",
+          "en": "Hold on!",
           "gender_context": "f",
-          "audio": "2022191795_bon_ADV_2.mp3"
+          "audio": ""
+        },
+        {
+          "fr": "Il fait bon ici.",
+          "en": "The weather is nice here.",
+          "gender_context": "m",
+          "audio": ""
         }
       ]
     }
