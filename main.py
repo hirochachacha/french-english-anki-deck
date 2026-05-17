@@ -2,6 +2,7 @@ import csv
 import json
 import os
 import time
+import inspect
 import genanki
 import subprocess
 import random
@@ -67,12 +68,24 @@ class ExampleSentence(BaseModel):
 
 class WordContent(BaseModel):
     meaning: str = Field(
-        description="""Minimal English translation of the target word. "manger" => "to eat", "de" => "of / from", ...etc"""
+        description=inspect.clean_doc("""
+            Minimal English translation formatted EXACTLY as: "[Target Word]" => "[English translation]".
+            The English translation MUST correspond strictly to the specified Part of Speech.
+            Examples:
+            - If Target Word is "manger" (VERB): "manger" => "to eat"
+            - If Target Word is "de" (PRE): "de" => "of / from"
+            - If Target Word is "bon" (ADV): "bon" => "well / good (as an adverb)"
+            Do not include meanings of other parts of speech.
+        """)
     )
-    feminine_form: Optional[str] = Field(description="Feminine singular form")
-    feminine_ipa: Optional[str] = Field(description="IPA of Feminine singular form")
+    feminine_form: Optional[str] = Field(
+        None, description="Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it."
+    )
+    feminine_ipa: Optional[str] = Field(
+        None, description="IPA of Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it."
+    )
     examples: List[ExampleSentence] = Field(
-        description="3-5 ultra-short conversational sentences"
+        description="3-5 ultra-short (2-6 words) conversational sentences. The target word MUST function ONLY as the specified Part of Speech."
     )
 
 
@@ -113,296 +126,296 @@ FRENCH_CHUNK_MODEL = genanki.Model(
     templates=[
         {
             "name": "Listening Randomizer",
-            "qfmt": """
-<main class="card-content">
-  <section class="front">
-    <div class="word-container">
-      <span id="word">{{Word}}</span>
-      <span id="ipa">[{{IPA}}]</span>
-      {{#Word_Feminine}}
-        <span class="separator">/</span>
-        <span id="word-feminine">{{Word_Feminine}}</span>
-        <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
-      {{/Word_Feminine}}
-    </div>
-    <div class="sentence-container" onclick="handleSentenceClick()">
-      <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
-    </div>
-    <div class="audio-container">
-      <audio id="current-audio" controls="" src="{{Audio_1}}" />
-    </div>
-  </section>
-</main>
-
-<script>
-{
-  const currentAudio = document.getElementById('current-audio')
-  const currentSentence = document.getElementById('current-sentence')
-  
-  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "")
-  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "")
-  
-  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length
-  
-  currentAudio.src = audioList[randomIdx]
-  currentSentence.innerText = sentenceList[randomIdx]
-
-  currentAudio.play()
-  
-  const word = "{{Word}}"
-  const pos = "{{POS}}"
-  const gender = "{{Gender}}"
-  
-  if (pos.indexOf('NOM') !== -1) {
-    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-      displayWord = "l'" + word;
-    }
-    document.getElementById('word').innerText = displayWord
-  }
-
-  function handleSentenceClick() {
-    currentSentence.classList.toggle("hidden")
-  }
-}
-</script>
-""",
-            "afmt": """
-<main class="card-content">
-  <section class="front">
-    <div class="word-container">
-      <span id="word">{{Word}}</span>
-      <span id="ipa">[{{IPA}}]</span>
-      {{#Word_Feminine}}
-        <span class="separator">/</span>
-        <span id="word-feminine">{{Word_Feminine}}</span>
-        <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
-      {{/Word_Feminine}}
-    </div>
-    <div class="sentence-container">
-      <span id="current-sentence">{{Sentence_1}}</span>
-    </div>
-    <div class="audio-container">
-      <audio id="current-audio" controls="" src="{{Audio_1}}" />
-    </div>
-  </section>
-  <hr>
-  <section class="back">
-    <div class="meaning-container">
-      <span id="meaning">{{Meaning}}</span>
-    </div>
-    <div class="translation-container">
-      <span id="current-translation">{{Translation_1}}</span>
-    </div>
-    <hr>
-    <div class="radio-container">
-      <input type="radio" id="idx1" name="idx" value="0" onchange="handleRadioChange(this)">
-      <label for="idx1" onclick="">1</label>
-      <input type="radio" id="idx2" name="idx" value="1" onchange="handleRadioChange(this)">
-      <label for="idx2" onclick="">2</label>
-      <input type="radio" id="idx3" name="idx" value="2" onchange="handleRadioChange(this)">
-      <label for="idx3" onclick="">3</label>
-      {{#Sentence_4}}
-        <input type="radio" id="idx4" name="idx" value="3" onchange="handleRadioChange(this)">
-        <label for="idx4" onclick="">4</label>
-      {{/Sentence_4}}
-      {{#Sentence_5}}
-        <input type="radio" id="idx5" name="idx" value="4" onchange="handleRadioChange(this)">
-        <label for="idx5" onclick="">5</label>
-      {{/Sentence_5}}
-    </div>
-  </section>
-</main>
-
-<script>
-{
-  const currentAudio = document.getElementById('current-audio')
-  const currentSentence = document.getElementById('current-sentence')
-  const currentTranslation = document.getElementById('current-translation')
-  
-  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "")
-  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "")
-  const translationList = ["{{Translation_1}}", "{{Translation_2}}", "{{Translation_3}}", "{{Translation_4}}", "{{Translation_5}}"].filter((a) => a !== "")
-  
-  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length
-  
-  currentAudio.src = audioList[randomIdx]
-  currentSentence.innerText = sentenceList[randomIdx]
-  currentTranslation.innerText = translationList[randomIdx]
-  
-  document.getElementById(`idx${randomIdx+1}`).checked = true
-  
-  const word = "{{Word}}"
-  const pos = "{{POS}}"
-  const gender = "{{Gender}}"
-  
-  if (pos.indexOf('NOM') !== -1) {
-    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-      displayWord = "l'" + word;
-    }
-    document.getElementById('word').innerText = displayWord
-  }
-  
-  function handleRadioChange(src) {
-    currentAudio.src = audioList[src.value]
-    currentSentence.innerText = sentenceList[src.value]
-    currentTranslation.innerText = translationList[src.value]
-
-    currentAudio.play()
-  }
-}
-</script>
-""",
+            "qfmt": inspect.clean_doc("""
+                <main class="card-content">
+                  <section class="front">
+                    <div class="word-container">
+                      <span id="word">{{Word}}</span>
+                      <span id="ipa">[{{IPA}}]</span>
+                      {{#Word_Feminine}}
+                        <span class="separator">/</span>
+                        <span id="word-feminine">{{Word_Feminine}}</span>
+                        <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
+                      {{/Word_Feminine}}
+                    </div>
+                    <div class="sentence-container" onclick="handleSentenceClick()">
+                      <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
+                    </div>
+                    <div class="audio-container">
+                      <audio id="current-audio" controls="" src="{{Audio_1}}" />
+                    </div>
+                  </section>
+                </main>
+                
+                <script>
+                {
+                  const currentAudio = document.getElementById('current-audio')
+                  const currentSentence = document.getElementById('current-sentence')
+                  
+                  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "")
+                  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "")
+                  
+                  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length
+                  
+                  currentAudio.src = audioList[randomIdx]
+                  currentSentence.innerText = sentenceList[randomIdx]
+                
+                  currentAudio.play()
+                  
+                  const word = "{{Word}}"
+                  const pos = "{{POS}}"
+                  const gender = "{{Gender}}"
+                  
+                  if (pos.indexOf('NOM') !== -1) {
+                    let displayWord = (gender === 'm' ? "le " : "la ") + word;
+                    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+                    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
+                      displayWord = "l'" + word;
+                    }
+                    document.getElementById('word').innerText = displayWord
+                  }
+                
+                  function handleSentenceClick() {
+                    currentSentence.classList.toggle("hidden")
+                  }
+                }
+                </script>
+            """),
+            "afmt": inspect.clean_doc("""
+                <main class="card-content">
+                  <section class="front">
+                    <div class="word-container">
+                      <span id="word">{{Word}}</span>
+                      <span id="ipa">[{{IPA}}]</span>
+                      {{#Word_Feminine}}
+                        <span class="separator">/</span>
+                        <span id="word-feminine">{{Word_Feminine}}</span>
+                        <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
+                      {{/Word_Feminine}}
+                    </div>
+                    <div class="sentence-container">
+                      <span id="current-sentence">{{Sentence_1}}</span>
+                    </div>
+                    <div class="audio-container">
+                      <audio id="current-audio" controls="" src="{{Audio_1}}" />
+                    </div>
+                  </section>
+                  <hr>
+                  <section class="back">
+                    <div class="meaning-container">
+                      <span id="meaning">{{Meaning}}</span>
+                    </div>
+                    <div class="translation-container">
+                      <span id="current-translation">{{Translation_1}}</span>
+                    </div>
+                    <hr>
+                    <div class="radio-container">
+                      <input type="radio" id="idx1" name="idx" value="0" onchange="handleRadioChange(this)">
+                      <label for="idx1" onclick="">1</label>
+                      <input type="radio" id="idx2" name="idx" value="1" onchange="handleRadioChange(this)">
+                      <label for="idx2" onclick="">2</label>
+                      <input type="radio" id="idx3" name="idx" value="2" onchange="handleRadioChange(this)">
+                      <label for="idx3" onclick="">3</label>
+                      {{#Sentence_4}}
+                        <input type="radio" id="idx4" name="idx" value="3" onchange="handleRadioChange(this)">
+                        <label for="idx4" onclick="">4</label>
+                      {{/Sentence_4}}
+                      {{#Sentence_5}}
+                        <input type="radio" id="idx5" name="idx" value="4" onchange="handleRadioChange(this)">
+                        <label for="idx5" onclick="">5</label>
+                      {{/Sentence_5}}
+                    </div>
+                  </section>
+                </main>
+                
+                <script>
+                {
+                  const currentAudio = document.getElementById('current-audio')
+                  const currentSentence = document.getElementById('current-sentence')
+                  const currentTranslation = document.getElementById('current-translation')
+                  
+                  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "")
+                  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "")
+                  const translationList = ["{{Translation_1}}", "{{Translation_2}}", "{{Translation_3}}", "{{Translation_4}}", "{{Translation_5}}"].filter((a) => a !== "")
+                  
+                  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length
+                  
+                  currentAudio.src = audioList[randomIdx]
+                  currentSentence.innerText = sentenceList[randomIdx]
+                  currentTranslation.innerText = translationList[randomIdx]
+                  
+                  document.getElementById(`idx${randomIdx+1}`).checked = true
+                  
+                  const word = "{{Word}}"
+                  const pos = "{{POS}}"
+                  const gender = "{{Gender}}"
+                  
+                  if (pos.indexOf('NOM') !== -1) {
+                    let displayWord = (gender === 'm' ? "le " : "la ") + word;
+                    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+                    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
+                      displayWord = "l'" + word;
+                    }
+                    document.getElementById('word').innerText = displayWord
+                  }
+                  
+                  function handleRadioChange(src) {
+                    currentAudio.src = audioList[src.value]
+                    currentSentence.innerText = sentenceList[src.value]
+                    currentTranslation.innerText = translationList[src.value]
+                
+                    currentAudio.play()
+                  }
+                }
+                </script>
+            """),
         },
     ],
-    css="""
-:root {
-  --card-bg: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --accent-color: #007aff;
-  --divider: #eeeeee;
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.night_mode {
-  --card-bg: #2c2c2e;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  --accent-color: #0a84ff;
-  --divider: #3e3e40;
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.card {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 18px;
-  text-align: center;
-  color: var(--text-primary);
-  background-color: #f2f2f7; /* iOS-like background */
-  margin: 0;
-  padding: 20px;
-}
-
-.night_mode.card {
-  background-color: #1c1c1e;
-}
-
-.card-content {
-  background-color: var(--card-bg);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  padding: 24px;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-/* Header / Word section */
-.word-container {
-  margin-bottom: 20px;
-}
-
-#word {
-  font-size: 48px;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 4px;
-}
-
-#ipa {
-  font-size: 24px;
-  color: var(--text-secondary);
-  font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-}
-
-.separator {
-  margin: 0 8px;
-  color: var(--divider);
-}
-
-/* Audio section */
-.audio-container {
-  margin: 16px 0;
-}
-
-audio {
-  width: 100%;
-  height: 40px;
-}
-
-/* Meaning & Examples */
-.meaning-container {
-  margin: 20px 0;
-  font-size: 48px;
-  font-weight: 700;
-}
-
-.sentence-container {
-  margin: 16px 0 8px 0;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-#current-sentence.hidden {
-  filter: blur(12px);
-  opacity: 0.3;
-}
-
-.translation-container {
-  margin-bottom: 24px;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--divider);
-  margin: 20px 0;
-}
-
-/* Pill Selectors */
-.radio-container {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.radio-container input[type="radio"] {
-  display: none;
-}
-
-.radio-container label {
-  padding: 8px 16px;
-  font-size: 20px;
-  font-weight: 600;
-  border-radius: 20px;
-  background-color: var(--card-bg);
-  border: 1px solid var(--divider);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  color: var(--text-secondary);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.radio-container input[type="radio"]:checked + label {
-  background-color: var(--accent-color);
-  color: white;
-  border-color: var(--accent-color);
-  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
-}
-
-.radio-container label:hover {
-  background-color: var(--divider);
-}
-""",
+    css=inspect.clean_doc("""
+        :root {
+          --card-bg: #ffffff;
+          --text-primary: #1a1a1a;
+          --text-secondary: #666666;
+          --accent-color: #007aff;
+          --divider: #eeeeee;
+          --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .night_mode {
+          --card-bg: #2c2c2e;
+          --text-primary: #ffffff;
+          --text-secondary: #a0a0a0;
+          --accent-color: #0a84ff;
+          --divider: #3e3e40;
+          --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          font-size: 18px;
+          text-align: center;
+          color: var(--text-primary);
+          background-color: #f2f2f7; /* iOS-like background */
+          margin: 0;
+          padding: 20px;
+        }
+        
+        .night_mode.card {
+          background-color: #1c1c1e;
+        }
+        
+        .card-content {
+          background-color: var(--card-bg);
+          border-radius: 16px;
+          box-shadow: var(--shadow);
+          padding: 24px;
+          max-width: 500px;
+          margin: 0 auto;
+        }
+        
+        /* Header / Word section */
+        .word-container {
+          margin-bottom: 20px;
+        }
+        
+        #word {
+          font-size: 48px;
+          font-weight: 700;
+          display: block;
+          margin-bottom: 4px;
+        }
+        
+        #ipa {
+          font-size: 24px;
+          color: var(--text-secondary);
+          font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+        }
+        
+        .separator {
+          margin: 0 8px;
+          color: var(--divider);
+        }
+        
+        /* Audio section */
+        .audio-container {
+          margin: 16px 0;
+        }
+        
+        audio {
+          width: 100%;
+          height: 40px;
+        }
+        
+        /* Meaning & Examples */
+        .meaning-container {
+          margin: 20px 0;
+          font-size: 48px;
+          font-weight: 700;
+        }
+        
+        .sentence-container {
+          margin: 16px 0 8px 0;
+          font-size: 24px;
+          font-weight: 600;
+          color: var(--text-secondary);
+          cursor: pointer;
+        }
+        
+        #current-sentence.hidden {
+          filter: blur(12px);
+          opacity: 0.3;
+        }
+        
+        .translation-container {
+          margin-bottom: 24px;
+          font-size: 24px;
+          font-weight: 600;
+          color: var(--text-secondary);
+        }
+        
+        hr {
+          border: 0;
+          border-top: 1px solid var(--divider);
+          margin: 20px 0;
+        }
+        
+        /* Pill Selectors */
+        .radio-container {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 20px;
+        }
+        
+        .radio-container input[type="radio"] {
+          display: none;
+        }
+        
+        .radio-container label {
+          padding: 8px 16px;
+          font-size: 20px;
+          font-weight: 600;
+          border-radius: 20px;
+          background-color: var(--card-bg);
+          border: 1px solid var(--divider);
+          cursor: pointer;
+          transition: all 0.2s ease;
+          color: var(--text-secondary);
+          -webkit-tap-highlight-color: transparent;
+        }
+        
+        .radio-container input[type="radio"]:checked + label {
+          background-color: var(--accent-color);
+          color: white;
+          border-color: var(--accent-color);
+          box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+        }
+        
+        .radio-container label:hover {
+          background-color: var(--divider);
+        }
+     """),
 )
 
 
@@ -475,22 +488,20 @@ def phase_text_preparation(words_progress, global_state, limit):
                         fem_ipa_hint = d["Lexique4__Phono_IPA"]
                         break
 
-        prompt = f"""
-        Target Word: {word_info["ortho"]}
-        Part of Speech: {word_info["Lexique4__Cgram"]}
-        Word variants: {derivatives_info}
-        Feminine form hint: {fem_form_hint}
-        Feminine IPA hint: {fem_ipa_hint}
-        
-        Task: Generate content for a language learning card.
-        
-        Instructions:
-        - Sentences MUST be ultra-short (2-6 words).
-        - Natural A1 conversational French.
-        - Variety: Use diverse structures.
-        - Respect a part of speech.
-        - Adjectives: Use both masculine and feminine forms accurately.
-        """
+        prompt = inspect.clean_doc(f"""
+            Target Word: {word_info["ortho"]}
+            Part of Speech: {word_info["Lexique4__Cgram"]}
+            Word variants: {derivatives_info}
+            Feminine form hint: {fem_form_hint}
+            Feminine IPA hint: {fem_ipa_hint}
+
+            Task: Generate content for a language learning card.
+
+            General Instructions:
+            - Target audience: A1 French learners.
+            - Tone: Natural and conversational.
+            - Variety: Use diverse grammatical structures in examples.
+        """)
 
         requests.append(
             {
@@ -533,12 +544,15 @@ def phase_text_polling(words_progress, global_state, progress_file, full_progres
             print("Retrieving results...")
             inlined_responses = job.dest.inlined_responses
             for res in inlined_responses:
-                key = res.metadata.get("key")
-                val = json.loads(res.response.text)
-                if key in words_progress:
-                    words_progress[key].update(val)
-                else:
-                    print(f"unknown key: {key}")
+                try:
+                    key = res.metadata.get("key")
+                    val = json.loads(res.response.text)
+                    if key in words_progress:
+                        words_progress[key].update(val)
+                    else:
+                        print(f"unknown key: {key}")
+                except Exception as e:
+                    print(f"unexpected error for res: {res}: {e}")
 
             global_state["phase"] = "audio_preparation"
             with open(progress_file, "w") as f:
@@ -582,17 +596,17 @@ def phase_audio_preparation(words_progress, global_state):
             safe_key = key.replace(":", "_")
             audio_filename = f"{DECK_ID}_{safe_key}_{i}.mp3"
             if not os.path.exists(os.path.join(".media", audio_filename)):
-                prompt = f"""
-                # AUDIO PROFILE
-                Character: A native French speaker.
-                ## THE SCENE
-                Context: A natural daily conversation.
-                ### DIRECTOR'S NOTES
-                Pacing: Natural conversational speed. 
-                Tone: Vibrant and friendly.
-                #### TRANSCRIPT
-                {ex["fr"]}
-                """
+                prompt = inspect.clean_doc(f"""
+                    # AUDIO PROFILE
+                    Character: A native French speaker.
+                    ## THE SCENE
+                    Context: A natural daily conversation.
+                    ### DIRECTOR'S NOTES
+                    Pacing: Natural conversational speed. 
+                    Tone: Vibrant and friendly.
+                    #### TRANSCRIPT
+                    {ex["fr"]}
+                """)
                 voice_name = random.choice(
                     FEMALE_VOICES if ex.get("gender_context") == "f" else MALE_VOICES
                 )
@@ -637,10 +651,10 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
             print("Retrieving audio results...")
             inlined_responses = job.dest.inlined_responses
             for res in inlined_responses:
-                full_key = res.metadata.get("key")
-                key, ex_idx = full_key.split("||")
-                ex_idx = int(ex_idx)
                 try:
+                    full_key = res.metadata.get("key")
+                    key, ex_idx = full_key.split("||")
+                    ex_idx = int(ex_idx)
                     audio_data = (
                         res.response.candidates[0].content.parts[0].inline_data.data
                     )
@@ -676,8 +690,7 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                     else:
                         print(f"Missing audio data for key: {full_key}")
                 except Exception as e:
-                    print(f"unexpected error for key: {full_key}: {e}")
-                    print(res.response)
+                    print(f"unexpected error for res: {res}: {e}")
 
             # Check if there are more words that need audio
             still_needs_audio = False
