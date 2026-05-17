@@ -4274,7 +4274,7 @@
       "ipa": "tu",
       "meaning": "very / quite / entirely",
       "feminine_form": "toute",
-      "feminine_ipa": "/tut/",
+      "feminine_ipa": "tut",
       "examples": [
         {
           "fr": "C'est tout petit.",
@@ -7142,13 +7142,13 @@
       "ipa": "tu",
       "meaning": "all / every / whole",
       "feminine_form": "toute",
-      "feminine_ipa": "/tut/",
+      "feminine_ipa": "tut",
       "examples": [
         {
-          "fr": "J'ai tout mang\u00e9.",
-          "en": "I ate everything.",
+          "fr": "Tout homme est mortel.",
+          "en": "Every man is mortal.",
           "gender_context": "m",
-          "audio": "2022191795_tout_ADJ_ind_0.mp3"
+          "audio": ""
         },
         {
           "fr": "Toute la journ\u00e9e.",
@@ -7157,16 +7157,16 @@
           "audio": "2022191795_tout_ADJ_ind_1.mp3"
         },
         {
-          "fr": "Il sait tout.",
-          "en": "He knows everything.",
+          "fr": "Tout enfant aime jouer.",
+          "en": "Every child likes to play.",
           "gender_context": "m",
-          "audio": "2022191795_tout_ADJ_ind_2.mp3"
+          "audio": ""
         },
         {
-          "fr": "Toute est pr\u00eate.",
-          "en": "Everything is ready.",
+          "fr": "Toute personne peut venir.",
+          "en": "Every person can come.",
           "gender_context": "f",
-          "audio": "2022191795_tout_ADJ_ind_3.mp3"
+          "audio": ""
         }
       ]
     },
@@ -7626,7 +7626,7 @@
       "gender": "f",
       "pos": "NOM",
       "ipa": "p\u025b\u0281s\u0254n",
-      "meaning": "person / nobody",
+      "meaning": "person",
       "feminine_form": "personne",
       "feminine_ipa": "p\u025b\u0281.s\u0254n",
       "examples": [
@@ -7637,10 +7637,10 @@
           "audio": "2022191795_personne_NOM_0.mp3"
         },
         {
-          "fr": "Je ne vois personne.",
-          "en": "I see nobody.",
+          "fr": "C'est une personne importante.",
+          "en": "It is an important person.",
           "gender_context": "f",
-          "audio": "2022191795_personne_NOM_1.mp3"
+          "audio": ""
         },
         {
           "fr": "Quelle personne est l\u00e0 ?",
@@ -7769,10 +7769,10 @@
       "feminine_ipa": null,
       "examples": [
         {
-          "fr": "Merci beaucoup pour tout.",
-          "en": "Thanks a lot for everything.",
+          "fr": "Dites-lui un grand merci.",
+          "en": "Tell him a big thank you.",
           "gender_context": "m",
-          "audio": "2022191795_merci_NOM_0.mp3"
+          "audio": ""
         },
         {
           "fr": "Un grand merci \u00e0 toi.",
@@ -7781,10 +7781,10 @@
           "audio": "2022191795_merci_NOM_1.mp3"
         },
         {
-          "fr": "Merci pour le cadeau.",
-          "en": "Thanks for the gift.",
+          "fr": "Il a re\u00e7u mille mercis.",
+          "en": "He received a thousand thanks.",
           "gender_context": "m",
-          "audio": "2022191795_merci_NOM_2.mp3"
+          "audio": ""
         }
       ]
     },
@@ -10620,33 +10620,33 @@
       "gender": "m",
       "pos": "NOM",
       "ipa": "tu",
-      "meaning": "everything / all",
+      "meaning": "the whole",
       "feminine_form": "toute",
       "feminine_ipa": "tut",
       "examples": [
         {
-          "fr": "Il sait tout.",
-          "en": "He knows everything.",
+          "fr": "Le tout est pr\u00eat.",
+          "en": "The whole is ready.",
           "gender_context": "m",
-          "audio": "2022191795_tout_NOM_0.mp3"
+          "audio": ""
         },
         {
-          "fr": "Tout va bien.",
-          "en": "Everything is fine.",
+          "fr": "Ils forment un tout.",
+          "en": "They form a whole.",
           "gender_context": "f",
-          "audio": "2022191795_tout_NOM_1.mp3"
+          "audio": ""
         },
         {
-          "fr": "C'est tout pour aujourd'hui.",
-          "en": "That's all for today.",
+          "fr": "Le grand tout nous entoure.",
+          "en": "The great whole surrounds us.",
           "gender_context": "m",
-          "audio": "2022191795_tout_NOM_2.mp3"
+          "audio": ""
         },
         {
-          "fr": "J'ai tout compris.",
-          "en": "I understood everything.",
+          "fr": "Diviser le tout en deux.",
+          "en": "Divide the whole in two.",
           "gender_context": "f",
-          "audio": "2022191795_tout_NOM_3.mp3"
+          "audio": ""
         }
       ]
     },
