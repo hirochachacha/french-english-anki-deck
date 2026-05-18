@@ -8101,9 +8101,9 @@
       "gender": "",
       "pos": "ONO",
       "ipa": "b\u0254\u0303",
-      "meaning": "good / okay",
-      "feminine_form": "bonne",
-      "feminine_ipa": "b\u0254n",
+      "meaning": "okay / alright",
+      "feminine_form": null,
+      "feminine_ipa": null,
       "examples": [
         {
           "fr": "Bon !",
@@ -33992,8 +33992,8 @@
       "pos": "ADV",
       "ipa": "b\u0254\u0303",
       "meaning": "good / well",
-      "feminine_form": "bonne",
-      "feminine_ipa": "b\u0254n",
+      "feminine_form": null,
+      "feminine_ipa": null,
       "examples": [
         {
           "fr": "Il sent bon.",

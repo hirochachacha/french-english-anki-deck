@@ -79,11 +79,11 @@ class WordContent(BaseModel):
     )
     feminine_form: Optional[str] = Field(
         None,
-        description="Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it.",
+        description="Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has a natural feminine equivalent.",
     )
     feminine_ipa: Optional[str] = Field(
         None,
-        description="IPA of Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it.",
+        description="IPA of Feminine singular form. REQUIRED if feminine_form is not empty.",
     )
     examples: List[ExampleSentence] = Field(
         description="3-5 ultra-short (2-6 words) conversational sentences. The target word MUST function ONLY as the specified Part of Speech."
