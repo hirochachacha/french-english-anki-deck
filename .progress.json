@@ -8,7 +8,8 @@
       "batches/jig0br3yy9illjpvuzhi5284c9qog0utyerc",
       "batches/m8biotszau9nsyppfqh9jozyazc6xbhjbikb",
       "batches/6uno2igy7u1nipqr7ha8wfoy3uj86sof22e8",
-      "batches/0yebv8j44cwx998vdbfvrgfgaizhgnldi7kl"
+      "batches/0yebv8j44cwx998vdbfvrgfgaizhgnldi7kl",
+      "batches/bowlboe66xfqkv6xv7wl1x7phxqjlzci3kbi"
     ]
   },
   "words": {
@@ -1910,7 +1911,7 @@
           "fr": "Toute la maison est propre.",
           "en": "The whole house is clean.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_tout_ADJ_0.mp3"
         },
         {
           "fr": "J'ai toute la journ\u00e9e.",
@@ -2786,7 +2787,7 @@
           "fr": "S'il vous pla\u00eet.",
           "en": "If you please.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_si_CON_1.mp3"
         },
         {
           "fr": "Si elle arrive, appelle.",
@@ -2798,7 +2799,7 @@
           "fr": "Si on part maintenant.",
           "en": "If we leave now.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_si_CON_3.mp3"
         }
       ]
     },
@@ -3182,7 +3183,7 @@
           "fr": "C'est tout pour moi.",
           "en": "That's all for me.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_tout_PRO_ind_2.mp3"
         },
         {
           "fr": "Il mange tout.",
@@ -6716,7 +6717,7 @@
           "fr": "Comme c'est beau !",
           "en": "How beautiful it is!",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_comme_ADV_1.mp3"
         },
         {
           "fr": "Il est comme son p\u00e8re.",
@@ -7148,7 +7149,7 @@
           "fr": "Tout homme est mortel.",
           "en": "Every man is mortal.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_tout_ADJ_ind_0.mp3"
         },
         {
           "fr": "Toute la journ\u00e9e.",
@@ -7160,13 +7161,13 @@
           "fr": "Tout enfant aime jouer.",
           "en": "Every child likes to play.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_tout_ADJ_ind_2.mp3"
         },
         {
           "fr": "Toute personne peut venir.",
           "en": "Every person can come.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_tout_ADJ_ind_3.mp3"
         }
       ]
     },
@@ -7640,7 +7641,7 @@
           "fr": "C'est une personne importante.",
           "en": "It is an important person.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_personne_NOM_1.mp3"
         },
         {
           "fr": "Quelle personne est l\u00e0 ?",
@@ -7772,7 +7773,7 @@
           "fr": "Dites-lui un grand merci.",
           "en": "Tell him a big thank you.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_merci_NOM_0.mp3"
         },
         {
           "fr": "Un grand merci \u00e0 toi.",
@@ -7784,7 +7785,7 @@
           "fr": "Il a re\u00e7u mille mercis.",
           "en": "He received a thousand thanks.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_merci_NOM_2.mp3"
         }
       ]
     },
@@ -8108,31 +8109,31 @@
           "fr": "Bon !",
           "en": "Okay!",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_bon_ONO_0.mp3"
         },
         {
           "fr": "Ah, bon ?",
           "en": "Oh, really?",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_bon_ONO_1.mp3"
         },
         {
           "fr": "Bon, on y va.",
           "en": "Okay, let's go.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_bon_ONO_2.mp3"
         },
         {
           "fr": "Bon, \u00e7a suffit.",
           "en": "Alright, that's enough.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_bon_ONO_3.mp3"
         },
         {
           "fr": "Bon alors ?",
           "en": "Well then ?",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_bon_ONO_4.mp3"
         }
       ]
     },
@@ -10628,25 +10629,25 @@
           "fr": "Le tout est pr\u00eat.",
           "en": "The whole is ready.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_tout_NOM_0.mp3"
         },
         {
           "fr": "Ils forment un tout.",
           "en": "They form a whole.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_tout_NOM_1.mp3"
         },
         {
           "fr": "Le grand tout nous entoure.",
           "en": "The great whole surrounds us.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_tout_NOM_2.mp3"
         },
         {
           "fr": "Diviser le tout en deux.",
           "en": "Divide the whole in two.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_tout_NOM_3.mp3"
         }
       ]
     },
@@ -30218,19 +30219,19 @@
           "fr": "Ce lait est sur.",
           "en": "This milk is sour.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_sur_ADJ_0.mp3"
         },
         {
           "fr": "Ces pommes sont sures.",
           "en": "These apples are sour.",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_sur_ADJ_1.mp3"
         },
         {
           "fr": "Un go\u00fbt un peu sur.",
           "en": "A slightly sour taste.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_sur_ADJ_2.mp3"
         }
       ]
     },
@@ -33998,19 +33999,19 @@
           "fr": "Il sent bon.",
           "en": "It smells good.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_bon_ADV_0.mp3"
         },
         {
           "fr": "Tiens bon !",
           "en": "Hold on!",
           "gender_context": "f",
-          "audio": ""
+          "audio": "2022191795_bon_ADV_1.mp3"
         },
         {
           "fr": "Il fait bon ici.",
           "en": "The weather is nice here.",
           "gender_context": "m",
-          "audio": ""
+          "audio": "2022191795_bon_ADV_2.mp3"
         }
       ]
     }

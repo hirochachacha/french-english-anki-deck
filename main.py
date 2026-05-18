@@ -68,7 +68,7 @@ class ExampleSentence(BaseModel):
 
 class WordContent(BaseModel):
     meaning: str = Field(
-        description=inspect.clean_doc("""
+        description=inspect.cleandoc("""
             Minimal English translation formatted EXACTLY as: "[Target Word]" => "[English translation]".
             The English translation MUST correspond strictly to the specified Part of Speech.
             Examples:
@@ -126,7 +126,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
     templates=[
         {
             "name": "Listening Randomizer",
-            "qfmt": inspect.clean_doc("""
+            "qfmt": inspect.cleandoc("""
                 <main class="card-content">
                   <section class="front">
                     <div class="word-container">
@@ -181,7 +181,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                 }
                 </script>
             """),
-            "afmt": inspect.clean_doc("""
+            "afmt": inspect.cleandoc("""
                 <main class="card-content">
                   <section class="front">
                     <div class="word-container">
@@ -271,7 +271,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
             """),
         },
     ],
-    css=inspect.clean_doc("""
+    css=inspect.cleandoc("""
         :root {
           --card-bg: #ffffff;
           --text-primary: #1a1a1a;
@@ -488,7 +488,7 @@ def phase_text_preparation(words_progress, global_state, limit):
                         fem_ipa_hint = d["Lexique4__Phono_IPA"]
                         break
 
-        prompt = inspect.clean_doc(f"""
+        prompt = inspect.cleandoc(f"""
             Target Word: {word_info["ortho"]}
             Part of Speech: {word_info["Lexique4__Cgram"]}
             Word variants: {derivatives_info}
@@ -584,46 +584,43 @@ def phase_audio_preparation(words_progress, global_state):
             continue
 
         # Check if this word still needs audio
-        needs_audio = any("audio" not in ex for ex in data["examples"])
+        needs_audio = any(ex["audio"] is None for ex in data["examples"])
         if not needs_audio:
             continue
 
         processed_count += 1
         for i, ex in enumerate(data["examples"]):
-            if "audio" in ex:
+            if ex["audio"] is not None:
                 continue
 
-            safe_key = key.replace(":", "_")
-            audio_filename = f"{DECK_ID}_{safe_key}_{i}.mp3"
-            if not os.path.exists(os.path.join(".media", audio_filename)):
-                prompt = inspect.clean_doc(f"""
-                    # AUDIO PROFILE
-                    Character: A native French speaker.
-                    ## THE SCENE
-                    Context: A natural daily conversation.
-                    ### DIRECTOR'S NOTES
-                    Pacing: Natural conversational speed. 
-                    Tone: Vibrant and friendly.
-                    #### TRANSCRIPT
-                    {ex["fr"]}
-                """)
-                voice_name = random.choice(
-                    FEMALE_VOICES if ex.get("gender_context") == "f" else MALE_VOICES
-                )
-                requests.append(
-                    {
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "config": {
-                            "response_modalities": ["AUDIO"],
-                            "speech_config": {
-                                "voice_config": {
-                                    "prebuilt_voice_config": {"voice_name": voice_name}
-                                }
-                            },
+            prompt = inspect.cleandoc(f"""
+                # AUDIO PROFILE
+                Character: A native French speaker.
+                ## THE SCENE
+                Context: A natural daily conversation.
+                ### DIRECTOR'S NOTES
+                Pacing: Natural conversational speed. 
+                Tone: Vibrant and friendly.
+                #### TRANSCRIPT
+                {ex["fr"]}
+            """)
+            voice_name = random.choice(
+                FEMALE_VOICES if ex.get("gender_context") == "f" else MALE_VOICES
+            )
+            requests.append(
+                {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "config": {
+                        "response_modalities": ["AUDIO"],
+                        "speech_config": {
+                            "voice_config": {
+                                "prebuilt_voice_config": {"voice_name": voice_name}
+                            }
                         },
-                        "metadata": {"key": f"{key}||{i}"},
-                    }
-                )
+                    },
+                    "metadata": {"key": f"{key}||{i}"},
+                }
+            )
 
     if not requests:
         print("No new audio to generate. Moving to packaging.")
@@ -651,10 +648,10 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
             print("Retrieving audio results...")
             inlined_responses = job.dest.inlined_responses
             for res in inlined_responses:
+                full_key = res.metadata.get("key")
+                key, ex_idx = full_key.split("||")
+                ex_idx = int(ex_idx)
                 try:
-                    full_key = res.metadata.get("key")
-                    key, ex_idx = full_key.split("||")
-                    ex_idx = int(ex_idx)
                     audio_data = (
                         res.response.candidates[0].content.parts[0].inline_data.data
                     )
@@ -691,6 +688,8 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                         print(f"Missing audio data for key: {full_key}")
                 except Exception as e:
                     print(f"unexpected error for res: {res}: {e}")
+                    if key in words_progress:
+                        words_progress[key]["examples"][ex_idx]["audio"] = "ERROR"
 
             # Check if there are more words that need audio
             still_needs_audio = False
@@ -698,7 +697,7 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                 if "examples" in data and any(
                     "audio" not in ex for ex in data["examples"]
                 ):
-                    # still_needs_audio = True
+                    still_needs_audio = True
                     break
 
             if still_needs_audio:
