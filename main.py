@@ -7,7 +7,6 @@ import genanki
 import subprocess
 import random
 import sys
-import base64
 import argparse
 import shutil
 from google import genai
@@ -79,10 +78,12 @@ class WordContent(BaseModel):
         """)
     )
     feminine_form: Optional[str] = Field(
-        None, description="Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it."
+        None,
+        description="Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it.",
     )
     feminine_ipa: Optional[str] = Field(
-        None, description="IPA of Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it."
+        None,
+        description="IPA of Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has it.",
     )
     examples: List[ExampleSentence] = Field(
         description="3-5 ultra-short (2-6 words) conversational sentences. The target word MUST function ONLY as the specified Part of Speech."
@@ -751,6 +752,10 @@ def phase_packaging(words_progress):
                     package_media.append(os.path.join(".media", audio))
             else:
                 fields.extend(["", "", "", ""])
+
+        # Ensure all fields are strings to avoid genanki TypeError
+        fields = [str(f) if f is not None else "" for f in fields]
+
         note = genanki.Note(model=FRENCH_CHUNK_MODEL, fields=fields)
         deck.add_note(note)
 
