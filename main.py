@@ -433,6 +433,55 @@ def parse_lexicon(file_path, limit=1000):
             row["derivatives"] = []
             data_map[key] = row
 
+    # for some reason, OpenLexicon doesn't handle lemmes of non-pure ADJ type. so do it manually
+    data_map["ma_ADJ:pos"]["Lexique4__Lemme"] = "mon"
+    data_map["mes_ADJ:pos"]["Lexique4__Lemme"] = "mon"
+    data_map["nos_ADJ:pos"]["Lexique4__Lemme"] = "notre"
+    data_map["ta_ADJ:pos"]["Lexique4__Lemme"] = "ton"
+    data_map["tes_ADJ:pos"]["Lexique4__Lemme"] = "ton"
+    data_map["vos_ADJ:pos"]["Lexique4__Lemme"] = "votre"
+    data_map["sa_ADJ:pos"]["Lexique4__Lemme"] = "son"
+    data_map["ses_ADJ:pos"]["Lexique4__Lemme"] = "son"
+    data_map["leurs_ADJ:pos"]["Lexique4__Lemme"] = "leur"
+    data_map["mienne_ADJ:pos"]["Lexique4__Lemme"] = "mien"
+    data_map["miens_ADJ:pos"]["Lexique4__Lemme"] = "mien"
+    data_map["miennes_ADJ:pos"]["Lexique4__Lemme"] = "mien"
+    data_map["tienne_ADJ:pos"]["Lexique4__Lemme"] = "tien"
+    data_map["tiens_ADJ:pos"]["Lexique4__Lemme"] = "tien"
+    data_map["tiennes_ADJ:pos"]["Lexique4__Lemme"] = "tien"
+    data_map["sienne_ADJ:pos"]["Lexique4__Lemme"] = "sien"
+    data_map["siens_ADJ:pos"]["Lexique4__Lemme"] = "sien"
+    data_map["siennes_ADJ:pos"]["Lexique4__Lemme"] = "sien"
+    data_map["nôtres_ADJ:pos"]["Lexique4__Lemme"] = "nôtre"
+    data_map["vôtres_ADJ:pos"]["Lexique4__Lemme"] = "vôtre"
+    data_map["une_ADJ:num"]["Lexique4__Lemme"] = "un"
+    data_map["cents_ADJ:num"]["Lexique4__Lemme"] = "cent"
+    data_map["tels_ADJ:ind"]["Lexique4__Lemme"] = "tel"
+    data_map["telle_ADJ:ind"]["Lexique4__Lemme"] = "tel"
+    data_map["telles_ADJ:ind"]["Lexique4__Lemme"] = "tel"
+    data_map["quelle_ADJ:int"]["Lexique4__Lemme"] = "quel"
+    data_map["quels_ADJ:int"]["Lexique4__Lemme"] = "quel"
+    data_map["quelles_ADJ:int"]["Lexique4__Lemme"] = "quel"
+    data_map["nulle_ADJ:ind"]["Lexique4__Lemme"] = "nul"
+    data_map["nuls_ADJ:ind"]["Lexique4__Lemme"] = "nul"
+    data_map["nulles_ADJ:ind"]["Lexique4__Lemme"] = "nul"
+    data_map["aucune_ADJ:ind"]["Lexique4__Lemme"] = "aucun"
+    data_map["aucus_ADJ:ind"]["Lexique4__Lemme"] = "aucun"
+    data_map["aucunes_ADJ:ind"]["Lexique4__Lemme"] = "aucun"
+    data_map["certaine_ADJ:ind"]["Lexique4__Lemme"] = "certain"
+    data_map["certains_ADJ:ind"]["Lexique4__Lemme"] = "certain"
+    data_map["certaines_ADJ:ind"]["Lexique4__Lemme"] = "certain"
+    data_map["mainte_ADJ:ind"]["Lexique4__Lemme"] = "maint"
+    data_map["maints_ADJ:ind"]["Lexique4__Lemme"] = "maint"
+    data_map["maintes_ADJ:ind"]["Lexique4__Lemme"] = "maint"
+    data_map["toute_ADJ:ind"]["Lexique4__Lemme"] = "tout"
+    data_map["tous_ADJ:ind"]["Lexique4__Lemme"] = "tout"
+    data_map["toutes_ADJ:ind"]["Lexique4__Lemme"] = "tout"
+    data_map["diverses_ADJ:ind"]["Lexique4__Lemme"] = "divers"
+    data_map["ces_ADJ:dem"]["Lexique4__Lemme"] = "ce"
+    data_map["cet_ADJ:dem"]["Lexique4__Lemme"] = "ce"
+    data_map["cette_ADJ:dem"]["Lexique4__Lemme"] = "ce"
+
     for key, v in list(data_map.items()):
         if v["ortho"] != v["Lexique4__Lemme"]:
             parent_key = f"{v['Lexique4__Lemme']}_{v['Lexique4__Cgram']}"
@@ -445,8 +494,9 @@ def parse_lexicon(file_path, limit=1000):
         v
         for v in data_map.values()
         if "'" not in v["ortho"]
-        and v["ortho"] == v["Lexique4__Lemme"]
-        and v["Lexique4__Cgram"] != "AUX"
+        and v["ortho"] == v["Lexique4__Lemme"] # skip derivatives
+        and len(v["ortho"]) != 1 or f"{v['ortho']}_{v['Lexique4__Cgram']}" in ["à_PRE", "a_AUX", "y_PRO:per", "ô_NOM"] # skip garbage
+        and v["Lexique4__Cgram"] != "AUX" # skip past compound 
     ]
     filtered.sort(key=lambda x: x["freq"], reverse=True)
     return filtered[:limit]
