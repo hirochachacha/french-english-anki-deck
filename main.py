@@ -479,7 +479,7 @@ def phase_text_preparation(words_progress, global_state, limit):
             derivatives_info = (
                 f"\nCommon inflections/variants (sorted by frequency): {derivs_str}"
             )
-            if word_info["Lexique4__Cgram"] == "ADJ":
+            if "ADJ" in word_info["Lexique4__Cgram"].spllit(":"):
                 for d in word_info["derivatives"]:
                     if (
                         d.get("Lexique4__Genre") == "f"
