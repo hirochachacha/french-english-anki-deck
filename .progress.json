@@ -1,7 +1,7 @@
 {
   "global_state": {
-    "phase": "packaging",
-    "text_batch_job_name": "batches/jnp1nqupxml4ybzy9k0zmmp88rg4t0aaovhh",
+    "phase": null,
+    "text_batch_job_name": ["batches/jnp1nqupxml4ybzy9k0zmmp88rg4t0aaovhh"],
     "audio_batch_job_names": [
       "batches/chy8m5i66kibrv98sh7qyscqkw37z4p0omhl",
       "batches/xqcgp5twyjk3tntppvydnlhwsl4fufqmuwn2",
@@ -457,9 +457,9 @@
       "gender": "m",
       "pos": "ART:ind",
       "ipa": "œ̃",
-      "meaning": "a / an (masculine)",
-      "feminine_form": null,
-      "feminine_ipa": null,
+      "meaning": "a / an",
+      "feminine_form": "une",
+      "feminine_ipa": "yn",
       "examples": [
         {
           "fr": "J'ai un chat.",
@@ -478,6 +478,30 @@
           "en": "He wants a coffee.",
           "gender_context": "m",
           "audio": "2022191795_un_ART_ind_2.mp3"
+        },
+        {
+          "fr": "C'est une pomme rouge.",
+          "en": "It is a red apple.",
+          "gender_context": "m",
+          "audio": "2022191795_une_ART_ind_0.mp3"
+        },
+        {
+          "fr": "J'ai une petite amie.",
+          "en": "I have a girlfriend.",
+          "gender_context": "m",
+          "audio": "2022191795_une_ART_ind_1.mp3"
+        },
+        {
+          "fr": "C'est une belle voiture.",
+          "en": "It's a beautiful car.",
+          "gender_context": "f",
+          "audio": "2022191795_une_ART_ind_2.mp3"
+        },
+        {
+          "fr": "Elle veut une glace.",
+          "en": "She wants an ice cream.",
+          "gender_context": "f",
+          "audio": "2022191795_une_ART_ind_3.mp3"
         }
       ]
     },
@@ -1460,8 +1484,10 @@
       "pos": "ADJ:pos",
       "ipa": "mɔ̃",
       "meaning": "my",
-      "feminine_form": null,
-      "feminine_ipa": null,
+      "feminine_form": "ma",
+      "feminine_ipa": "ma",
+      "plural_form": "mes",
+      "plural_ipa": "mɛ",
       "examples": [
         {
           "fr": "C'est mon livre.",
@@ -2119,9 +2145,9 @@
       "gender": "",
       "pos": "ADJ:pos",
       "ipa": "vɔtʁ",
-      "meaning": "your (formal / plural)",
-      "feminine_form": null,
-      "feminine_ipa": null,
+      "meaning": "your (formal)",
+      "plural_form": "vos",
+      "plural_ipa": "vo",
       "examples": [
         {
           "fr": "Voici votre billet.",
@@ -2140,6 +2166,24 @@
           "en": "What is your address?",
           "gender_context": "m",
           "audio": "2022191795_votre_ADJ_pos_2.mp3"
+        },
+        {
+          "fr": "Où sont vos clés ?",
+          "en": "Where are your keys?",
+          "gender_context": "m",
+          "audio": "2022191795_vos_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "Comment vont vos enfants ?",
+          "en": "How are your children?",
+          "gender_context": "f",
+          "audio": "2022191795_vos_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "Merci pour vos conseils.",
+          "en": "Thanks for your advice.",
+          "gender_context": "m",
+          "audio": "2022191795_vos_ADJ_pos_2.mp3"
         }
       ]
     },
@@ -2426,8 +2470,10 @@
       "pos": "ADJ:pos",
       "ipa": "sɔ̃",
       "meaning": "his / her / its",
-      "feminine_form": null,
-      "feminine_ipa": null,
+      "feminine_form": "sa",
+      "feminine_ipa": "sa",
+      "plural_form": "ses",
+      "plural_ipa": "se",
       "examples": [
         {
           "fr": "C'est son frère.",
@@ -2452,6 +2498,48 @@
           "en": "She loves her house.",
           "gender_context": "f",
           "audio": "2022191795_son_ADJ_pos_3.mp3"
+        },
+        {
+          "fr": "Où est sa voiture ?",
+          "en": "Where is her car?",
+          "gender_context": "m",
+          "audio": "2022191795_sa_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "C'est sa nouvelle amie.",
+          "en": "She is his new friend.",
+          "gender_context": "f",
+          "audio": "2022191795_sa_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "J'aime sa maison.",
+          "en": "I like her house.",
+          "gender_context": "m",
+          "audio": "2022191795_sa_ADJ_pos_2.mp3"
+        },
+        {
+          "fr": "Où sont ses clés ?",
+          "en": "Where are his keys?",
+          "gender_context": "m",
+          "audio": "2022191795_ses_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "J'aime ses idées.",
+          "en": "I like her ideas.",
+          "gender_context": "f",
+          "audio": "2022191795_ses_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "Il oublie ses devoirs.",
+          "en": "He forgets his homework.",
+          "gender_context": "m",
+          "audio": "2022191795_ses_ADJ_pos_2.mp3"
+        },
+        {
+          "fr": "Elle adore ses parents.",
+          "en": "She loves her parents.",
+          "gender_context": "f",
+          "audio": "2022191795_ses_ADJ_pos_3.mp3"
         }
       ]
     },
@@ -2533,9 +2621,11 @@
       "gender": "",
       "pos": "ADJ:pos",
       "ipa": "tɔ̃",
-      "meaning": "your (singular, masculine/vowel)",
-      "feminine_form": null,
-      "feminine_ipa": null,
+      "meaning": "your (informal)",
+      "feminine_word": "ta",
+      "feminine_ipa": "ta",
+      "plural_word": "tes",
+      "plural_ipa": "te",
       "examples": [
         {
           "fr": "C'est ton livre.",
@@ -2554,6 +2644,48 @@
           "en": "Your idea is good.",
           "gender_context": "m",
           "audio": "2022191795_ton_ADJ_pos_2.mp3"
+        },
+        {
+          "fr": "C'est ta voiture ?",
+          "en": "Is this your car?",
+          "gender_context": "m",
+          "audio": "2022191795_ta_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "Où est ta mère ?",
+          "en": "Where is your mother?",
+          "gender_context": "f",
+          "audio": "2022191795_ta_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "Prends ta veste.",
+          "en": "Take your jacket.",
+          "gender_context": "m",
+          "audio": "2022191795_ta_ADJ_pos_2.mp3"
+        },
+        {
+          "fr": "Où sont tes clés ?",
+          "en": "Where are your keys?",
+          "gender_context": "m",
+          "audio": "2022191795_tes_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "J'aime tes idées.",
+          "en": "I like your ideas.",
+          "gender_context": "f",
+          "audio": "2022191795_tes_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "Tes parents sont là ?",
+          "en": "Are your parents here?",
+          "gender_context": "m",
+          "audio": "2022191795_tes_ADJ_pos_2.mp3"
+        },
+        {
+          "fr": "Prends tes affaires.",
+          "en": "Take your things.",
+          "gender_context": "f",
+          "audio": "2022191795_tes_ADJ_pos_3.mp3"
         }
       ]
     },
@@ -3778,6 +3910,8 @@
       "meaning": "our",
       "feminine_form": null,
       "feminine_ipa": null,
+      "plural_form": "nos",
+      "plural_ipa": "no",
       "examples": [
         {
           "fr": "C'est notre maison.",
@@ -3802,6 +3936,24 @@
           "en": "It is our final project.",
           "gender_context": "f",
           "audio": "2022191795_notre_ADJ_pos_3.mp3"
+        },
+        {
+          "fr": "Voici nos amis.",
+          "en": "These are our friends.",
+          "gender_context": "m",
+          "audio": "2022191795_nos_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "Où sont nos clés ?",
+          "en": "Where are our keys?",
+          "gender_context": "f",
+          "audio": "2022191795_nos_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "C'est notre voiture.",
+          "en": "This is our car.",
+          "gender_context": "m",
+          "audio": "2022191795_nos_ADJ_pos_2.mp3"
         }
       ]
     },
@@ -7210,6 +7362,8 @@
       "meaning": "their",
       "feminine_form": null,
       "feminine_ipa": null,
+      "plural_form": "leurs",
+      "plural_ipa": "lœʁ",
       "examples": [
         {
           "fr": "C'est leur voiture.",
@@ -7234,6 +7388,24 @@
           "en": "Here is their new dog.",
           "gender_context": "f",
           "audio": "2022191795_leur_ADJ_pos_3.mp3"
+        },
+        {
+          "fr": "C'est leur voiture.",
+          "en": "It is their car.",
+          "gender_context": "m",
+          "audio": "2022191795_leurs_ADJ_pos_0.mp3"
+        },
+        {
+          "fr": "Où sont leurs enfants ?",
+          "en": "Where are their children?",
+          "gender_context": "f",
+          "audio": "2022191795_leurs_ADJ_pos_1.mp3"
+        },
+        {
+          "fr": "J'aime leurs idées.",
+          "en": "I like their ideas.",
+          "gender_context": "m",
+          "audio": "2022191795_leurs_ADJ_pos_2.mp3"
         }
       ]
     },

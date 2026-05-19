@@ -85,6 +85,14 @@ class WordContent(BaseModel):
         None,
         description="IPA of Feminine singular form. REQUIRED if feminine_form is not empty.",
     )
+    plural_form: Optional[str] = Field(
+        None,
+        description="Plural form. REQUIRED if Part of Speech is ADJ:pos.",
+    )
+    plural_ipa: Optional[str] = Field(
+        None,
+        description="IPA of Plural form. REQUIRED if plural_form is not empty.",
+    )
     examples: List[ExampleSentence] = Field(
         description="3-5 ultra-short (2-6 words) conversational sentences. The target word MUST function ONLY as the specified Part of Speech."
     )
@@ -98,10 +106,12 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         {"name": "Word"},
         {"name": "Ranking"},
         {"name": "Word_Feminine"},
+        {"name": "Word_Plural"},
         {"name": "Gender"},
         {"name": "POS"},
         {"name": "IPA"},
         {"name": "IPA_Feminine"},
+        {"name": "IPA_Plural"},
         {"name": "Meaning"},
         {"name": "Sentence_1"},
         {"name": "Translation_1"},
@@ -138,6 +148,11 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                         <span id="word-feminine">{{Word_Feminine}}</span>
                         <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
                       {{/Word_Feminine}}
+                      {{#Word_Plural}}
+                        <span class="separator">/</span>
+                        <span id="word-plural">{{Word_Plural}}</span>
+                        <span id="ipa-plural">[{{IPA_Plural}}]</span>
+                      {{/Word_Plural}}
                     </div>
                     <div class="sentence-container" onclick="handleSentenceClick()">
                       <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
@@ -193,6 +208,11 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                         <span id="word-feminine">{{Word_Feminine}}</span>
                         <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
                       {{/Word_Feminine}}
+                      {{#Word_Plural}}
+                        <span class="separator">/</span>
+                        <span id="word-plural">{{Word_Plural}}</span>
+                        <span id="ipa-plural">[{{IPA_Plural}}]</span>
+                      {{/Word_Plural}}
                     </div>
                     <div class="sentence-container">
                       <span id="current-sentence">{{Sentence_1}}</span>
@@ -454,6 +474,7 @@ def parse_lexicon(file_path, limit=1000):
     data_map["siennes_ADJ:pos"]["Lexique4__Lemme"] = "sien"
     data_map["nôtres_ADJ:pos"]["Lexique4__Lemme"] = "nôtre"
     data_map["vôtres_ADJ:pos"]["Lexique4__Lemme"] = "vôtre"
+    data_map["une_ART:ind"]["Lexique4__Lemme"] = "un"
     data_map["une_ADJ:num"]["Lexique4__Lemme"] = "un"
     data_map["cents_ADJ:num"]["Lexique4__Lemme"] = "cent"
     data_map["tels_ADJ:ind"]["Lexique4__Lemme"] = "tel"
@@ -494,9 +515,11 @@ def parse_lexicon(file_path, limit=1000):
         v
         for v in data_map.values()
         if "'" not in v["ortho"]
-        and v["ortho"] == v["Lexique4__Lemme"] # skip derivatives
-        and len(v["ortho"]) != 1 or f"{v['ortho']}_{v['Lexique4__Cgram']}" in ["à_PRE", "a_AUX", "y_PRO:per", "ô_NOM"] # skip garbage
-        and v["Lexique4__Cgram"] != "AUX" # skip past compound 
+        and v["ortho"] == v["Lexique4__Lemme"]  # skip derivatives
+        and len(v["ortho"]) != 1
+        or f"{v['ortho']}_{v['Lexique4__Cgram']}"
+        in ["à_PRE", "a_AUX", "y_PRO:per", "ô_NOM"]  # skip garbage
+        and v["Lexique4__Cgram"] != "AUX"  # skip past compound
     ]
     filtered.sort(key=lambda x: x["freq"], reverse=True)
     return filtered[:limit]
@@ -508,14 +531,36 @@ def parse_lexicon(file_path, limit=1000):
 def phase_text_preparation(words_progress, global_state, limit):
     print("=== Phase: Text Preparation ===")
     top_words = parse_lexicon("OpenLexicon.tsv", limit=limit)
-    requests = []
 
+    # 1. Identify which keys should exist based on current top_words
+    target_keys = set()
+    key_to_info = {}
     for idx, word_info in enumerate(top_words):
         word = word_info["ortho"]
         key = f"{word}_{word_info['Lexique4__Cgram']}"
-        if key in words_progress:
+        target_keys.add(key)
+        key_to_info[key] = (idx, word_info)
+
+    # 2. Filter words_progress: remove keys no longer in top_words
+    current_keys = list(words_progress.keys())
+    for key in current_keys:
+        if key not in target_keys:
+            print(f"Removing '{key}' from progress (no longer in top {limit})")
+            del words_progress[key]
+
+    # 3. Identify missing or incomplete entries and create requests
+    requests = []
+    for key in target_keys:
+        idx, word_info = key_to_info[key]
+        word = word_info["ortho"]
+
+        # If already in progress and has content, skip
+        if key in words_progress and "meaning" in words_progress[key]:
+            # Update ranking in case it changed
+            words_progress[key]["ranking"] = idx + 1
             continue
 
+        # Prepare prompt for missing content
         derivatives_info = ""
         fem_form_hint = ""
         fem_ipa_hint = ""
@@ -529,7 +574,7 @@ def phase_text_preparation(words_progress, global_state, limit):
             derivatives_info = (
                 f"\nCommon inflections/variants (sorted by frequency): {derivs_str}"
             )
-            if "ADJ" in word_info["Lexique4__Cgram"].spllit(":"):
+            if "ADJ" in word_info["Lexique4__Cgram"].split(":"):
                 for d in word_info["derivatives"]:
                     if (
                         d.get("Lexique4__Genre") == "f"
@@ -565,30 +610,39 @@ def phase_text_preparation(words_progress, global_state, limit):
             }
         )
 
-        words_progress[key] = {
-            "word": word,
-            "ranking": idx + 1,
-            "gender": word_info.get("Lexique4__Genre", ""),
-            "pos": word_info["Lexique4__Cgram"],
-            "ipa": word_info["Lexique4__Phono_IPA"],
-        }
+        # Initialize or update basic info
+        if key not in words_progress:
+            words_progress[key] = {}
+
+        words_progress[key].update(
+            {
+                "word": word,
+                "ranking": idx + 1,
+                "gender": word_info.get("Lexique4__Genre", ""),
+                "pos": word_info["Lexique4__Cgram"],
+                "ipa": word_info["Lexique4__Phono_IPA"],
+            }
+        )
 
     if not requests:
-        print("No new words to process. Moving to next phase.")
-        global_state["phase"] = "audio_preparation"
+        print("No new words to process.")
+        return False
     else:
         print(f"Starting Batch Text Job with {len(requests)} requests...")
         batch_job = client.batches.create(model=GEMINI_TEXT_MODEL, src=requests)
-        global_state["text_batch_job_name"] = batch_job.name
+        if global_state.get("text_batch_job_names") is None:
+            global_state["text_batch_job_names"] = []
+        global_state["text_batch_job_names"].append(batch_job.name)
         global_state["phase"] = "text_polling"
-    return True
+        return True
 
 
 def phase_text_polling(words_progress, global_state, progress_file, full_progress):
-    print(f"=== Phase: Text Polling ({global_state['text_batch_job_name']}) ===")
+    job_name = global_state["text_batch_job_names"][-1]
+    print(f"=== Phase: Text Polling ({job_name}) ===")
 
     while True:
-        job = client.batches.get(name=global_state["text_batch_job_name"])
+        job = client.batches.get(name=job_name)
         print(f"[{time.strftime('%H:%M:%S')}] Job state: {job.state.name}")
 
         if job.state.name == "JOB_STATE_SUCCEEDED":
@@ -605,9 +659,9 @@ def phase_text_polling(words_progress, global_state, progress_file, full_progres
                 except Exception as e:
                     print(f"unexpected error for res: {res}: {e}")
 
-            global_state["phase"] = "audio_preparation"
+            global_state["phase"] = None
             with open(progress_file, "w") as f:
-                json.dump(full_progress, f, indent=2)
+                json.dump(full_progress, f, indent=2, ensure_ascii=False)
             return True
         elif job.state.name in [
             "JOB_STATE_FAILED",
@@ -615,7 +669,7 @@ def phase_text_polling(words_progress, global_state, progress_file, full_progres
             "JOB_STATE_EXPIRED",
         ]:
             print(f"Job failed with state: {job.state.name}")
-            global_state["phase"] = "text_preparation"
+            global_state["phase"] = None
             return False
 
         time.sleep(60)
@@ -674,25 +728,26 @@ def phase_audio_preparation(words_progress, global_state):
             )
 
     if not requests:
-        print("No new audio to generate. Moving to packaging.")
-        global_state["phase"] = "packaging"
+        print("No new audio to generate.")
+        return False
     else:
         print(
             f"Starting Batch Audio Job for {processed_count} words ({len(requests)} requests)..."
         )
         batch_job = client.batches.create(model=GEMINI_TTS_MODEL, src=requests)
-        if global_state["audio_batch_job_names"] is None:
+        if global_state.get("audio_batch_job_names") is None:
             global_state["audio_batch_job_names"] = []
         global_state["audio_batch_job_names"].append(batch_job.name)
         global_state["phase"] = "audio_polling"
-    return True
+        return True
 
 
 def phase_audio_polling(words_progress, global_state, progress_file, full_progress):
-    print(f"=== Phase: Audio Polling ({global_state['audio_batch_job_names'][-1]}) ===")
+    job_name = global_state["audio_batch_job_names"][-1]
+    print(f"=== Phase: Audio Polling ({job_name}) ===")
 
     while True:
-        job = client.batches.get(name=global_state["audio_batch_job_names"][-1])
+        job = client.batches.get(name=job_name)
         print(f"[{time.strftime('%H:%M:%S')}] Job state: {job.state.name}")
 
         if job.state.name == "JOB_STATE_SUCCEEDED":
@@ -742,24 +797,10 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
                     if key in words_progress:
                         words_progress[key]["examples"][ex_idx]["audio"] = "ERROR"
 
-            # Check if there are more words that need audio
-            still_needs_audio = False
-            for data in words_progress.values():
-                if "examples" in data and any(
-                    "audio" not in ex for ex in data["examples"]
-                ):
-                    still_needs_audio = True
-                    break
-
-            if still_needs_audio:
-                print("More audio chunks remaining. Returning to Audio Preparation.")
-                global_state["phase"] = "audio_preparation"
-            else:
-                print("All audio generated. Moving to Packaging.")
-                global_state["phase"] = "packaging"
+            global_state["phase"] = None
 
             with open(progress_file, "w") as f:
-                json.dump(full_progress, f, indent=2)
+                json.dump(full_progress, f, indent=2, ensure_ascii=False)
             return True
         elif job.state.name in [
             "JOB_STATE_FAILED",
@@ -767,8 +808,7 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
             "JOB_STATE_EXPIRED",
         ]:
             print(f"Job failed with state: {job.state.name}")
-            # If it failed, maybe some requests succeeded? Or we just retry preparation for missing ones.
-            global_state["phase"] = "audio_preparation"
+            global_state["phase"] = None
             return False
         time.sleep(60)
 
@@ -785,18 +825,21 @@ def phase_packaging(words_progress):
             data["word"],
             str(data["ranking"]),
             data.get("feminine_form", ""),
+            data.get("plural_form", ""),
             data["gender"],
             data["pos"],
             data["ipa"],
             data.get("feminine_ipa", ""),
+            data.get("plural_ipa", ""),
             data["meaning"],
         ]
+        random.shuffle(data["examples"])
         for i in range(5):
             if i < len(data["examples"]):
                 ex = data["examples"][i]
-                audio = ex.get("audio", "")
+                audio = ex["audio"]
                 fields.extend(
-                    [ex["fr"], ex["en"], audio, f"[sound:{audio}]" if audio else ""]
+                    [ex["fr"], ex["en"], ex["audio"], f"[sound:{ex['audio']}]"]
                 )
                 if audio:
                     package_media.append(os.path.join(".media", audio))
@@ -840,39 +883,66 @@ def process_pipeline():
         with open(progress_file, "r") as f:
             full_progress = json.load(f)
     else:
-        full_progress = {"global_state": {"phase": "text_preparation"}, "words": {}}
+        full_progress = {"global_state": {}, "words": {}}
 
-    global_state = full_progress.get("global_state", {"phase": "text_preparation"})
+    global_state = full_progress.get("global_state", {})
     words_progress = full_progress.get("words", {})
 
     os.makedirs(".media", exist_ok=True)
 
+    # Determine starting phase: if we have a persisted polling phase, use it.
+    # Otherwise, start from text_preparation.
+    phase = global_state.get("phase", "text_preparation")
+
     try:
         while True:
-            phase = global_state.get("phase")
-            if phase == "text_preparation":
-                phase_text_preparation(words_progress, global_state, limit)
-            elif phase == "text_polling":
-                if not phase_text_polling(
+            if phase == "text_polling":
+                if phase_text_polling(
                     words_progress, global_state, progress_file, full_progress
                 ):
-                    break
-            elif phase == "audio_preparation":
-                phase_audio_preparation(words_progress, global_state)
-            elif phase == "audio_polling":
-                if not phase_audio_polling(
-                    words_progress, global_state, progress_file, full_progress
-                ):
-                    break
-            elif phase == "packaging":
-                phase_packaging(words_progress)
-                break
+                    phase = "audio_preparation"
+                else:
+                    phase = "text_preparation"
+                continue
 
-            # Save state between phases
-            full_progress["global_state"] = global_state
-            full_progress["words"] = words_progress
-            with open(progress_file, "w") as f:
-                json.dump(full_progress, f, indent=2)
+            if phase == "text_preparation":
+                if phase_text_preparation(words_progress, global_state, limit):
+                    # Save state (including phase="text_polling" set inside the function)
+                    full_progress["global_state"] = global_state
+                    full_progress["words"] = words_progress
+                    with open(progress_file, "w") as f:
+                        json.dump(full_progress, f, indent=2, ensure_ascii=False)
+                    phase = "text_polling"
+                else:
+                    phase = "audio_preparation"
+                continue
+
+            if phase == "audio_preparation":
+                if phase_audio_preparation(words_progress, global_state):
+                    # Save state (including phase="audio_polling" set inside the function)
+                    full_progress["global_state"] = global_state
+                    full_progress["words"] = words_progress
+                    with open(progress_file, "w") as f:
+                        json.dump(full_progress, f, indent=2, ensure_ascii=False)
+                    phase = "audio_polling"
+                else:
+                    phase = "packaging"
+                continue
+
+            if phase == "audio_polling":
+                if phase_audio_polling(
+                    words_progress, global_state, progress_file, full_progress
+                ):
+                    phase = "packaging"
+                else:
+                    phase = "audio_preparation"
+                continue
+
+            if phase == "packaging":
+                phase_packaging(words_progress)
+                # After successful packaging, we can clear the transient phase if we want,
+                # but we'll break anyway.
+                break
 
     except Exception as e:
         import traceback
