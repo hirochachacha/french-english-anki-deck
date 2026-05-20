@@ -730,25 +730,27 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           font-weight: 500;
         }
         
-        /* Compact Horizontal Multi-word layout */
+        /* Compact Horizontal Multi-word layout with top labels */
         .words-inline-container {
           display: flex;
           justify-content: center;
-          align-items: center;
+          align-items: flex-start;
           flex-wrap: wrap;
-          gap: 12px;
+          gap: 16px;
           margin-top: 10px;
           margin-bottom: 24px;
         }
         
         .word-col {
           display: inline-flex;
+          flex-direction: column;
           align-items: center;
-          gap: 8px;
+          gap: 6px;
           background: var(--badge-bg);
           border: 1px solid var(--badge-border);
-          padding: 6px 12px;
-          border-radius: 12px;
+          padding: 8px 16px;
+          border-radius: 16px;
+          min-width: 90px;
           transition: all 0.2s ease;
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
           box-sizing: border-box;
@@ -769,15 +771,15 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           text-transform: uppercase;
           color: var(--accent-color);
           background: var(--accent-light);
-          padding: 2px 5px;
+          padding: 2px 6px;
           border-radius: 4px;
           letter-spacing: 0.05em;
-          min-width: 28px;
+          min-width: 32px;
           text-align: center;
         }
         
         .word-col-value {
-          font-size: 18px;
+          font-size: 20px;
           font-weight: 800;
           color: var(--text-primary);
           letter-spacing: -0.02em;
