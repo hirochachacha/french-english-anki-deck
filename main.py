@@ -15,6 +15,7 @@ from typing import List, Optional
 
 MODEL_ID = 1233319995
 DECK_ID = 2022191795
+OUTPUT_APKG = "output.apkg"
 
 # Setup Gemini Client
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
@@ -98,12 +99,12 @@ class WordContent(BaseModel):
 
 
 # Define Anki Model
-FRENCH_CHUNK_MODEL = genanki.Model(
+MODEL = genanki.Model(
     MODEL_ID,
     "French Listening Chunk (Interactive)",
     fields=[
-        {"name": "Word"},
         {"name": "Ranking"},
+        {"name": "Word"},
         {"name": "Word_Feminine"},
         {"name": "Word_Plural"},
         {"name": "Gender"},
@@ -906,6 +907,10 @@ FRENCH_CHUNK_MODEL = genanki.Model(
      """),
 )
 
+class Note(genanki.Note):
+  @property
+  def guid(self):
+    return genanki.guid_for(self.fields[0], self.fields[1])
 
 def parse_lexicon(file_path, limit=1000):
     data_map = {}
@@ -1545,8 +1550,8 @@ def phase_packaging(words_progress):
         if "examples" not in data:
             continue
         fields = [
-            data["word"],
             str(data["ranking"]),
+            data["word"],
             data.get("feminine_form", ""),
             data.get("plural_form", ""),
             data["gender"],
@@ -1572,12 +1577,11 @@ def phase_packaging(words_progress):
         # Ensure all fields are strings to avoid genanki TypeError
         fields = [str(f) if f is not None else "" for f in fields]
 
-        note = genanki.Note(model=FRENCH_CHUNK_MODEL, fields=fields)
-        deck.add_note(note)
+        deck.add_note(Note(model=MODEL, fields=fields))
 
     package = genanki.Package(deck)
     package.media_files = list(set(package_media))
-    package.write_to_file("french_vocab.apkg")
+    package.write_to_file(OUTPUT_APKG)
     print(f"Package created with {len(words_progress)} items.")
 
     # Generate interactive preview page synced with actual model CSS/templates
@@ -1593,7 +1597,7 @@ def phase_packaging(words_progress):
     
     if sample_word:
         try:
-            generate_preview(FRENCH_CHUNK_MODEL, sample_word)
+            generate_preview(MODEL, sample_word)
         except Exception as e:
             print(f"Failed to generate preview.html: {e}")
 
@@ -1602,7 +1606,7 @@ def phase_packaging(words_progress):
 
 def clean_assets():
     print("Cleaning assets...")
-    files_to_remove = [".progress.json", "french_vocab.apkg"]
+    files_to_remove = [".progress.json", OUTPUT_APKG]
     for f in files_to_remove:
         if os.path.exists(f):
             os.remove(f)

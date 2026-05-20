@@ -1,2 +1,3 @@
 .DS_STORE
 *.apkg
+__pycache__
