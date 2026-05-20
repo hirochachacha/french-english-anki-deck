@@ -1418,15 +1418,15 @@ def generate_preview(model, data):
     }}
     .grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(2, auto);
       gap: 40px;
-      width: 100%;
-      max-width: 1100px;
+      justify-content: center;
       margin-top: 20px;
     }}
     .preview-card-container {{
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 12px;
     }}
     .preview-label {{
@@ -1435,7 +1435,28 @@ def generate_preview(model, data):
       color: #6366f1;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-left: 8px;
+    }}
+    .device-frame {{
+      width: 393px;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      background: #000;
+    }}
+    .device-notch {{
+      height: 34px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: #000;
+      padding-bottom: 4px;
+    }}
+    .device-notch-pill {{
+      width: 120px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.15);
     }}
     
     /* Dynamic stylesheet loaded directly from Model CSS */
@@ -1445,13 +1466,10 @@ def generate_preview(model, data):
     .card {{
       background: var(--bg-gradient);
       padding: 30px 20px;
-      border-radius: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
-      border: 1px solid rgba(255, 255, 255, 0.05);
       min-height: auto;
     }}
   </style>
@@ -1468,32 +1486,44 @@ def generate_preview(model, data):
     <!-- LIGHT THEME: QUESTION CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Light Mode)</div>
-      <div class="card">
-        {q_light}
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card">
+          {q_light}
+        </div>
       </div>
     </div>
 
     <!-- NIGHT THEME: QUESTION CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Dark Mode)</div>
-      <div class="card night_mode">
-        {q_dark}
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card night_mode">
+          {q_dark}
+        </div>
       </div>
     </div>
 
     <!-- LIGHT THEME: ANSWER CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Light Mode)</div>
-      <div class="card">
-        {a_light}
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card">
+          {a_light}
+        </div>
       </div>
     </div>
 
     <!-- NIGHT THEME: ANSWER CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Dark Mode)</div>
-      <div class="card night_mode">
-        {a_dark}
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card night_mode">
+          {a_dark}
+        </div>
       </div>
     </div>
 

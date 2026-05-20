@@ -40,15 +40,15 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(2, auto);
       gap: 40px;
-      width: 100%;
-      max-width: 1100px;
+      justify-content: center;
       margin-top: 20px;
     }
     .preview-card-container {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 12px;
     }
     .preview-label {
@@ -57,7 +57,28 @@
       color: #6366f1;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-left: 8px;
+    }
+    .device-frame {
+      width: 393px;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      background: #000;
+    }
+    .device-notch {
+      height: 34px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: #000;
+      padding-bottom: 4px;
+    }
+    .device-notch-pill {
+      width: 120px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.15);
     }
     
     /* Dynamic stylesheet loaded directly from Model CSS */
@@ -432,13 +453,10 @@ hr {
     .card {
       background: var(--bg-gradient);
       padding: 30px 20px;
-      border-radius: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
-      border: 1px solid rgba(255, 255, 255, 0.05);
       min-height: auto;
     }
   </style>
@@ -455,8 +473,10 @@ hr {
     <!-- LIGHT THEME: QUESTION CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Light Mode)</div>
-      <div class="card">
-        <main class="card-content">
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card">
+          <main class="card-content">
   <div class="card-meta">
     <span class="rank-badge">Rank #30</span>
     <span class="pos-badge">ADJ:pos</span>
@@ -491,7 +511,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence" class="hidden">Où est mon sac ?</span>
+          <span id="current-sentence" class="hidden">C'est mon livre.</span>
           <div class="sentence-hint" id="sentence-hint">
             <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -512,7 +532,7 @@ hr {
       </div>
     </div>
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
   </section>
 
   <script>
@@ -522,8 +542,8 @@ hr {
   const playBtn = cardContent.querySelector('#play-btn');
   const currentSentence = cardContent.querySelector('#current-sentence');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est mon livre.", "Voici ma voiture.", "C'est ma maison.", "Où est mon sac ?", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -616,14 +636,17 @@ hr {
   }
   </script>
 </main>
+        </div>
       </div>
     </div>
 
     <!-- NIGHT THEME: QUESTION CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Dark Mode)</div>
-      <div class="card night_mode">
-        <main class="card-content">
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card night_mode">
+          <main class="card-content">
   <div class="card-meta">
     <span class="rank-badge">Rank #30</span>
     <span class="pos-badge">ADJ:pos</span>
@@ -658,7 +681,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence" class="hidden">Où est mon sac ?</span>
+          <span id="current-sentence" class="hidden">C'est mon livre.</span>
           <div class="sentence-hint" id="sentence-hint">
             <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -679,7 +702,7 @@ hr {
       </div>
     </div>
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
   </section>
 
   <script>
@@ -689,8 +712,8 @@ hr {
   const playBtn = cardContent.querySelector('#play-btn');
   const currentSentence = cardContent.querySelector('#current-sentence');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est mon livre.", "Voici ma voiture.", "C'est ma maison.", "Où est mon sac ?", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -783,14 +806,17 @@ hr {
   }
   </script>
 </main>
+        </div>
       </div>
     </div>
 
     <!-- LIGHT THEME: ANSWER CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Light Mode)</div>
-      <div class="card">
-        <main class="card-content">
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card">
+          <main class="card-content">
   <div class="card-meta">
     <span class="rank-badge">Rank #30</span>
     <span class="pos-badge">ADJ:pos</span>
@@ -825,7 +851,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence">Où est mon sac ?</span>
+          <span id="current-sentence">C'est mon livre.</span>
         </div>
         
         <button type="button" class="play-btn" id="play-btn">
@@ -838,14 +864,14 @@ hr {
         </button>
       </div>
     </div>
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
   </section>
   
   <hr>
   
   <section class="back">
     <div class="translation-block">
-      <span id="current-translation">Where is my bag?</span>
+      <span id="current-translation">It is my book.</span>
     </div>
     
     <div class="selector-title">Alternate Examples</div>
@@ -872,9 +898,9 @@ hr {
   const currentSentence = cardContent.querySelector('#current-sentence');
   const currentTranslation = cardContent.querySelector('#current-translation');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
-  const translationList = ["Where is my bag?", "Here is my car.", "It is my house.", "It is my book.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est mon livre.", "Voici ma voiture.", "C'est ma maison.", "Où est mon sac ?", ""].filter((a) => a !== "");
+  const translationList = ["It is my book.", "Here is my car.", "It is my house.", "Where is my bag?", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -969,14 +995,17 @@ hr {
   }
   </script>
 </main>
+        </div>
       </div>
     </div>
 
     <!-- NIGHT THEME: ANSWER CARD -->
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Dark Mode)</div>
-      <div class="card night_mode">
-        <main class="card-content">
+      <div class="device-frame">
+        <div class="device-notch"><div class="device-notch-pill"></div></div>
+        <div class="card night_mode">
+          <main class="card-content">
   <div class="card-meta">
     <span class="rank-badge">Rank #30</span>
     <span class="pos-badge">ADJ:pos</span>
@@ -1011,7 +1040,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence">Où est mon sac ?</span>
+          <span id="current-sentence">C'est mon livre.</span>
         </div>
         
         <button type="button" class="play-btn" id="play-btn">
@@ -1024,14 +1053,14 @@ hr {
         </button>
       </div>
     </div>
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
   </section>
   
   <hr>
   
   <section class="back">
     <div class="translation-block">
-      <span id="current-translation">Where is my bag?</span>
+      <span id="current-translation">It is my book.</span>
     </div>
     
     <div class="selector-title">Alternate Examples</div>
@@ -1058,9 +1087,9 @@ hr {
   const currentSentence = cardContent.querySelector('#current-sentence');
   const currentTranslation = cardContent.querySelector('#current-translation');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
-  const translationList = ["Where is my bag?", "Here is my car.", "It is my house.", "It is my book.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est mon livre.", "Voici ma voiture.", "C'est ma maison.", "Où est mon sac ?", ""].filter((a) => a !== "");
+  const translationList = ["It is my book.", "Here is my car.", "It is my house.", "Where is my bag?", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -1155,6 +1184,7 @@ hr {
   }
   </script>
 </main>
+        </div>
       </div>
     </div>
 
