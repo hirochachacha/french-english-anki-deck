@@ -762,7 +762,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           border-radius: 18px;
           padding: 16px;
           margin-top: 10px;
-          margin-bottom: 24px;
+          margin-bottom: 12px;
           box-sizing: border-box;
           transition: all 0.2s ease;
           text-align: left;
@@ -822,12 +822,17 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           height: 16px;
         }
         
+        /* Translation Block Container */
         .translation-block {
           background: var(--accent-light);
           border: 1px dashed var(--accent-color);
-          border-radius: 16px;
-          padding: 12px 16px;
+          border-radius: 18px;
+          padding: 16px;
+          margin-top: 12px;
           margin-bottom: 20px;
+          min-height: 36px;
+          display: flex;
+          align-items: center;
           text-align: left;
           box-sizing: border-box;
         }
