@@ -168,7 +168,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                       {{/Word_Plural}}
                     </div>
 
-                    <div class="sentence-container" onclick="handleSentenceClick(event)">
+                    <div class="sentence-container">
                       <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
                       <div class="sentence-hint" id="sentence-hint">
                         <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -181,7 +181,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     
                     <audio id="current-audio" src="{{Audio_1}}"></audio>
                     <div class="custom-audio-player">
-                      <button type="button" class="play-btn" id="play-btn" onclick="togglePlay(event)">
+                      <button type="button" class="play-btn" id="play-btn">
                         <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M8 5v14l11-7z"/>
                         </svg>
@@ -199,11 +199,12 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                 
                 <script>
                 {
-                  const audio = document.getElementById('current-audio');
-                  const playBtn = document.getElementById('play-btn');
-                  const progressFill = document.getElementById('player-progress-fill');
-                  const playerTime = document.getElementById('player-time');
-                  const currentSentence = document.getElementById('current-sentence');
+                  const cardContent = document.currentScript.closest('.card-content');
+                  const audio = cardContent.querySelector('#current-audio');
+                  const playBtn = cardContent.querySelector('#play-btn');
+                  const progressFill = cardContent.querySelector('#player-progress-fill');
+                  const playerTime = cardContent.querySelector('#player-time');
+                  const currentSentence = cardContent.querySelector('#current-sentence');
                   
                   const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "");
                   const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "");
@@ -219,13 +220,14 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const pos = "{{POS}}";
                   const gender = "{{Gender}}";
                   
-                  if (pos.indexOf('NOM') !== -1) {
+                  const wordEl = cardContent.querySelector('#word');
+                  if (pos.indexOf('NOM') !== -1 && wordEl) {
                     let displayWord = (gender === 'm' ? "le " : "la ") + word;
                     const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
                     if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
                       displayWord = "l'" + word;
                     }
-                    document.getElementById('word').innerText = displayWord;
+                    wordEl.innerText = displayWord;
                   }
                 
                   function updateUI() {
@@ -242,14 +244,14 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     }
                   }
                   
-                  window.togglePlay = function(e) {
-                    if (e) e.stopPropagation();
+                  playBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
                     if (audio.paused) {
-                      audio.play();
+                      audio.play().catch(err => console.log(err));
                     } else {
                       audio.pause();
                     }
-                  };
+                  });
                   
                   audio.addEventListener('play', updateUI);
                   audio.addEventListener('pause', updateUI);
@@ -269,7 +271,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     }
                   });
                   
-                  const progressBar = document.querySelector('.player-progress-bar');
+                  const progressBar = cardContent.querySelector('.player-progress-bar');
                   if (progressBar) {
                     progressBar.addEventListener('click', (e) => {
                       e.stopPropagation();
@@ -283,17 +285,19 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     });
                   }
                   
-                  window.handleSentenceClick = function(e) {
-                    if (e) e.stopPropagation();
-                    const sentence = document.getElementById('current-sentence');
-                    const hint = document.getElementById('sentence-hint');
-                    sentence.classList.toggle("hidden");
-                    if (sentence.classList.contains("hidden")) {
-                      hint.style.opacity = '1';
-                    } else {
-                      hint.style.opacity = '0';
-                    }
-                  };
+                  const sentenceContainer = cardContent.querySelector('.sentence-container');
+                  if (sentenceContainer) {
+                    sentenceContainer.addEventListener('click', (e) => {
+                      e.stopPropagation();
+                      currentSentence.classList.toggle("hidden");
+                      const hint = cardContent.querySelector('#sentence-hint');
+                      if (currentSentence.classList.contains("hidden")) {
+                        if (hint) hint.style.opacity = '1';
+                      } else {
+                        if (hint) hint.style.opacity = '0';
+                      }
+                    });
+                  }
                 }
                 </script>
             """),
@@ -335,7 +339,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     
                     <audio id="current-audio" src="{{Audio_1}}"></audio>
                     <div class="custom-audio-player">
-                      <button type="button" class="play-btn" id="play-btn" onclick="togglePlay(event)">
+                      <button type="button" class="play-btn" id="play-btn">
                         <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M8 5v14l11-7z"/>
                         </svg>
@@ -364,18 +368,18 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     
                     <div class="selector-title">Alternate Examples</div>
                     <div class="radio-container">
-                      <input type="radio" id="idx1" name="idx" value="0" onchange="handleRadioChange(this)">
+                      <input type="radio" id="idx1" name="idx" value="0">
                       <label for="idx1">1</label>
-                      <input type="radio" id="idx2" name="idx" value="1" onchange="handleRadioChange(this)">
+                      <input type="radio" id="idx2" name="idx" value="1">
                       <label for="idx2">2</label>
-                      <input type="radio" id="idx3" name="idx" value="2" onchange="handleRadioChange(this)">
+                      <input type="radio" id="idx3" name="idx" value="2">
                       <label for="idx3">3</label>
                       {{#Sentence_4}}
-                        <input type="radio" id="idx4" name="idx" value="3" onchange="handleRadioChange(this)">
+                        <input type="radio" id="idx4" name="idx" value="3">
                         <label for="idx4">4</label>
                       {{/Sentence_4}}
                       {{#Sentence_5}}
-                        <input type="radio" id="idx5" name="idx" value="4" onchange="handleRadioChange(this)">
+                        <input type="radio" id="idx5" name="idx" value="4">
                         <label for="idx5">5</label>
                       {{/Sentence_5}}
                     </div>
@@ -384,12 +388,13 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                 
                 <script>
                 {
-                  const audio = document.getElementById('current-audio');
-                  const playBtn = document.getElementById('play-btn');
-                  const progressFill = document.getElementById('player-progress-fill');
-                  const playerTime = document.getElementById('player-time');
-                  const currentSentence = document.getElementById('current-sentence');
-                  const currentTranslation = document.getElementById('current-translation');
+                  const cardContent = document.currentScript.closest('.card-content');
+                  const audio = cardContent.querySelector('#current-audio');
+                  const playBtn = cardContent.querySelector('#play-btn');
+                  const progressFill = cardContent.querySelector('#player-progress-fill');
+                  const playerTime = cardContent.querySelector('#player-time');
+                  const currentSentence = cardContent.querySelector('#current-sentence');
+                  const currentTranslation = cardContent.querySelector('#current-translation');
                   
                   const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "");
                   const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "");
@@ -401,20 +406,21 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   currentSentence.innerText = sentenceList[randomIdx];
                   currentTranslation.innerText = translationList[randomIdx];
                   
-                  const activeRadio = document.getElementById(`idx${randomIdx+1}`);
+                  const activeRadio = cardContent.querySelector(`input[value="${randomIdx}"]`);
                   if (activeRadio) activeRadio.checked = true;
                   
                   const word = "{{Word}}";
                   const pos = "{{POS}}";
                   const gender = "{{Gender}}";
                   
-                  if (pos.indexOf('NOM') !== -1) {
+                  const wordEl = cardContent.querySelector('#word');
+                  if (pos.indexOf('NOM') !== -1 && wordEl) {
                     let displayWord = (gender === 'm' ? "le " : "la ") + word;
                     const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
                     if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
                       displayWord = "l'" + word;
                     }
-                    document.getElementById('word').innerText = displayWord;
+                    wordEl.innerText = displayWord;
                   }
                   
                   function updateUI() {
@@ -431,14 +437,14 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     }
                   }
                   
-                  window.togglePlay = function(e) {
-                    if (e) e.stopPropagation();
+                  playBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
                     if (audio.paused) {
-                      audio.play();
+                      audio.play().catch(err => console.log(err));
                     } else {
                       audio.pause();
                     }
-                  };
+                  });
                   
                   audio.addEventListener('play', updateUI);
                   audio.addEventListener('pause', updateUI);
@@ -458,7 +464,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     }
                   });
                   
-                  const progressBar = document.querySelector('.player-progress-bar');
+                  const progressBar = cardContent.querySelector('.player-progress-bar');
                   if (progressBar) {
                     progressBar.addEventListener('click', (e) => {
                       e.stopPropagation();
@@ -472,13 +478,19 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     });
                   }
                   
-                  window.handleRadioChange = function(src) {
-                    audio.src = audioList[src.value];
-                    currentSentence.innerText = sentenceList[src.value];
-                    currentTranslation.innerText = translationList[src.value];
-                    
-                    audio.play().catch(e => console.log("Play error: ", e));
-                  };
+                  const radioContainer = cardContent.querySelector('.radio-container');
+                  if (radioContainer) {
+                    const radios = radioContainer.querySelectorAll('input[type="radio"]');
+                    radios.forEach(radio => {
+                      radio.addEventListener('change', (e) => {
+                        const val = parseInt(e.target.value);
+                        audio.src = audioList[val];
+                        currentSentence.innerText = sentenceList[val];
+                        currentTranslation.innerText = translationList[val];
+                        audio.play().catch(err => console.log(err));
+                      });
+                    });
+                  }
                 }
                 </script>
             """),
@@ -1244,6 +1256,212 @@ def phase_audio_polling(words_progress, global_state, progress_file, full_progre
         time.sleep(60)
 
 
+def render_anki_template(template_str, fields):
+    import re
+    # 1. Handle conditional blocks: {{#FieldName}} ... {{/FieldName}}
+    def replace_conditional(match):
+        field_name = match.group(1)
+        content = match.group(2)
+        val = fields.get(field_name, "")
+        if val and val != "":
+            return content
+        return ""
+    
+    pattern = r"\{\{#([a-zA-Z0-9_]+)\}\}(.*?)\{\{/\1\}\}"
+    rendered = re.sub(pattern, replace_conditional, template_str, flags=re.DOTALL)
+    
+    # 2. Handle inverted conditional blocks: {{^FieldName}} ... {{/FieldName}}
+    def replace_inverted(match):
+        field_name = match.group(1)
+        content = match.group(2)
+        val = fields.get(field_name, "")
+        if not val or val == "":
+            return content
+        return ""
+        
+    inverted_pattern = r"\{\{\^([a-zA-Z0-9_]+)\}\}(.*?)\{\{/\1\}\}"
+    rendered = re.sub(inverted_pattern, replace_inverted, rendered, flags=re.DOTALL)
+
+    # 3. Handle simple fields: {{FieldName}}
+    def replace_field(match):
+        field_name = match.group(1)
+        val = fields.get(field_name, "")
+        return str(val)
+        
+    field_pattern = r"\{\{([a-zA-Z0-9_]+)\}\}"
+    rendered = re.sub(field_pattern, replace_field, rendered)
+    return rendered
+
+
+def generate_preview(model, data):
+    import re
+    qfmt = model.templates[0]["qfmt"]
+    afmt = model.templates[0]["afmt"]
+    
+    fields_dict = {
+        "Word": data["word"],
+        "Ranking": str(data["ranking"]),
+        "Word_Feminine": data.get("feminine_form", ""),
+        "Word_Plural": data.get("plural_form", ""),
+        "Gender": data["gender"],
+        "POS": data["pos"],
+        "IPA": data["ipa"],
+        "IPA_Feminine": data.get("feminine_ipa", ""),
+        "IPA_Plural": data.get("plural_ipa", ""),
+        "Meaning": data["meaning"],
+    }
+    
+    examples = data.get("examples", [])
+    for i in range(5):
+        if i < len(examples):
+            ex = examples[i]
+            fields_dict[f"Sentence_{i+1}"] = ex["fr"]
+            fields_dict[f"Translation_{i+1}"] = ex["en"]
+            fields_dict[f"Audio_{i+1}"] = os.path.join(".media", ex["audio"]) if ex.get("audio") else ""
+        else:
+            fields_dict[f"Sentence_{i+1}"] = ""
+            fields_dict[f"Translation_{i+1}"] = ""
+            fields_dict[f"Audio_{i+1}"] = ""
+
+    qfmt_rendered = render_anki_template(qfmt, fields_dict)
+    afmt_rendered = render_anki_template(afmt, fields_dict)
+    
+    # Make radio group names and IDs unique in preview to prevent conflicts
+    q_light = qfmt_rendered.replace('name="idx"', 'name="idx_q_light"').replace('id="idx', 'id="idx_q_light_').replace('for="idx', 'for="idx_q_light_')
+    q_dark = qfmt_rendered.replace('name="idx"', 'name="idx_q_dark"').replace('id="idx', 'id="idx_q_dark_').replace('for="idx', 'for="idx_q_dark_')
+    a_light = afmt_rendered.replace('name="idx"', 'name="idx_a_light"').replace('id="idx', 'id="idx_a_light_').replace('for="idx', 'for="idx_a_light_')
+    a_dark = afmt_rendered.replace('name="idx"', 'name="idx_a_dark"').replace('id="idx', 'id="idx_a_dark_').replace('for="idx', 'for="idx_a_dark_')
+
+    preview_html_template = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anki Card Redesign Preview</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {{
+      background: #0b0f19;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }}
+    .header {{
+      text-align: center;
+      margin-bottom: 40px;
+    }}
+    .header h1 {{
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #a5b4fc, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }}
+    .header p {{
+      color: #94a3b8;
+      font-size: 16px;
+      max-width: 600px;
+      line-height: 1.6;
+      margin: 0 auto;
+    }}
+    .grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 40px;
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 20px;
+    }}
+    .preview-card-container {{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }}
+    .preview-label {{
+      font-size: 14px;
+      font-weight: 700;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: 8px;
+    }}
+    
+    /* Dynamic stylesheet loaded directly from Model CSS */
+    {model.css}
+    
+    /* Frame styling for multi-card preview page */
+    .card {{
+      background: var(--bg-gradient);
+      padding: 30px 20px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-height: auto;
+    }}
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Anki Card Design Redesign Preview</h1>
+    <p>This preview is dynamically generated from the actual card templates and CSS defined in <code>main.py</code>. It uses <strong>{data['word']}</strong> as a sample card.</p>
+  </div>
+
+  <div class="grid">
+    
+    <!-- LIGHT THEME: QUESTION CARD -->
+    <div class="preview-card-container">
+      <div class="preview-label">Question Card (Light Mode)</div>
+      <div class="card">
+        {q_light}
+      </div>
+    </div>
+
+    <!-- NIGHT THEME: QUESTION CARD -->
+    <div class="preview-card-container">
+      <div class="preview-label">Question Card (Dark Mode)</div>
+      <div class="card night_mode">
+        {q_dark}
+      </div>
+    </div>
+
+    <!-- LIGHT THEME: ANSWER CARD -->
+    <div class="preview-card-container">
+      <div class="preview-label">Answer Card (Light Mode)</div>
+      <div class="card">
+        {a_light}
+      </div>
+    </div>
+
+    <!-- NIGHT THEME: ANSWER CARD -->
+    <div class="preview-card-container">
+      <div class="preview-label">Answer Card (Dark Mode)</div>
+      <div class="card night_mode">
+        {a_dark}
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
+"""
+    with open("preview.html", "w", encoding="utf-8") as f:
+        f.write(preview_html_template)
+    print("preview.html successfully synchronized with model templates.")
+
+
 def phase_packaging(words_progress):
     print("=== Phase: Packaging ===")
     deck = genanki.Deck(DECK_ID, "French Vocabulary by Frequency")
@@ -1287,6 +1505,24 @@ def phase_packaging(words_progress):
     package.media_files = list(set(package_media))
     package.write_to_file("french_vocab.apkg")
     print(f"Package created with {len(words_progress)} items.")
+
+    # Generate interactive preview page synced with actual model CSS/templates
+    sample_word = None
+    # Prioritize a word with feminine and plural forms to demonstrate variant badges
+    for key, data in words_progress.items():
+        if data.get("feminine_form") and data.get("plural_form"):
+            sample_word = data
+            break
+    if not sample_word:
+        # Fallback to any word
+        sample_word = next(iter(words_progress.values())) if words_progress else None
+    
+    if sample_word:
+        try:
+            generate_preview(FRENCH_CHUNK_MODEL, sample_word)
+        except Exception as e:
+            print(f"Failed to generate preview.html: {e}")
+
     return True
 
 
