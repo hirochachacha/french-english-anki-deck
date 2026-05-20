@@ -438,9 +438,6 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   <hr>
                   
                   <section class="back">
-                    <div class="meaning-container">
-                      <span id="meaning">{{Meaning}}</span>
-                    </div>
                     <div class="translation-container">
                       <span id="current-translation">{{Translation_1}}</span>
                     </div>
@@ -916,19 +913,8 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         }
         
         /* Back section */
-        .meaning-container {
-          margin: 24px 0 8px 0;
-        }
-        
-        #meaning {
-          font-size: 32px;
-          font-weight: 800;
-          color: var(--accent-color);
-          letter-spacing: -0.02em;
-        }
-        
         .translation-container {
-          margin-bottom: 24px;
+          margin: 24px 0;
         }
         
         #current-translation {
