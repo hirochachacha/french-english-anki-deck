@@ -195,32 +195,31 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                       {{/Word_Plural}}
                     {{/Word_Feminine}}
 
-                    <div class="sentence-container">
-                      <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
-                      <div class="sentence-hint" id="sentence-hint">
-                        <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                          <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                        <span>Reveal Context Sentence</span>
+                    <div class="sentence-block">
+                      <div class="sentence-row">
+                        <div class="sentence-text-container">
+                          <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
+                          <div class="sentence-hint" id="sentence-hint">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                              <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <span>Reveal Context Sentence</span>
+                          </div>
+                        </div>
+                        
+                        <button type="button" class="play-btn" id="play-btn">
+                          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                          </svg>
+                          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                          </svg>
+                        </button>
                       </div>
                     </div>
                     
                     <audio id="current-audio" src="{{Audio_1}}"></audio>
-                    <div class="custom-audio-player">
-                      <button type="button" class="play-btn" id="play-btn">
-                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                      </button>
-                      <div class="player-progress-bar">
-                        <div class="player-progress-fill" id="player-progress-fill"></div>
-                      </div>
-                      <span class="player-time" id="player-time">0:00</span>
-                    </div>
                   </section>
                 </main>
                 
@@ -229,8 +228,6 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const cardContent = document.currentScript.closest('.card-content');
                   const audio = cardContent.querySelector('#current-audio');
                   const playBtn = cardContent.querySelector('#play-btn');
-                  const progressFill = cardContent.querySelector('#player-progress-fill');
-                  const playerTime = cardContent.querySelector('#player-time');
                   const currentSentence = cardContent.querySelector('#current-sentence');
                   
                   const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "");
@@ -309,39 +306,11 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   
                   audio.addEventListener('play', updateUI);
                   audio.addEventListener('pause', updateUI);
-                  audio.addEventListener('ended', () => {
-                    updateUI();
-                    if (progressFill) progressFill.style.width = '0%';
-                  });
+                  audio.addEventListener('ended', updateUI);
                   
-                  audio.addEventListener('timeupdate', () => {
-                    if (audio.duration) {
-                      const pct = (audio.currentTime / audio.duration) * 100;
-                      if (progressFill) progressFill.style.width = pct + '%';
-                      
-                      const min = Math.floor(audio.currentTime / 60);
-                      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-                      if (playerTime) playerTime.innerText = `${min}:${sec}`;
-                    }
-                  });
-                  
-                  const progressBar = cardContent.querySelector('.player-progress-bar');
-                  if (progressBar) {
-                    progressBar.addEventListener('click', (e) => {
-                      e.stopPropagation();
-                      const rect = progressBar.getBoundingClientRect();
-                      const clickX = e.clientX - rect.left;
-                      const width = rect.width;
-                      const percentage = clickX / width;
-                      if (audio.duration) {
-                        audio.currentTime = percentage * audio.duration;
-                      }
-                    });
-                  }
-                  
-                  const sentenceContainer = cardContent.querySelector('.sentence-container');
-                  if (sentenceContainer) {
-                    sentenceContainer.addEventListener('click', (e) => {
+                  const sentenceTextContainer = cardContent.querySelector('.sentence-text-container');
+                  if (sentenceTextContainer) {
+                    sentenceTextContainer.addEventListener('click', (e) => {
                       e.stopPropagation();
                       currentSentence.classList.toggle("hidden");
                       const hint = cardContent.querySelector('#sentence-hint');
@@ -414,36 +383,31 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                       {{/Word_Plural}}
                     {{/Word_Feminine}}
 
-                    <div class="sentence-container">
-                      <span id="current-sentence">{{Sentence_1}}</span>
-                    </div>
-                    
-                    <audio id="current-audio" src="{{Audio_1}}"></audio>
-                    <div class="custom-audio-player">
-                      <button type="button" class="play-btn" id="play-btn">
-                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                      </button>
-                      <div class="player-progress-bar">
-                        <div class="player-progress-fill" id="player-progress-fill"></div>
+                    <div class="sentence-block">
+                      <div class="sentence-row">
+                        <div class="sentence-text-container">
+                          <span id="current-sentence">{{Sentence_1}}</span>
+                        </div>
+                        
+                        <button type="button" class="play-btn" id="play-btn">
+                          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                          </svg>
+                          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                          </svg>
+                        </button>
                       </div>
-                      <span class="player-time" id="player-time">0:00</span>
+                      <div class="sentence-divider"></div>
+                      <div class="translation-row">
+                        <span id="current-translation">{{Translation_1}}</span>
+                      </div>
                     </div>
                   </section>
                   
                   <hr>
                   
                   <section class="back">
-                    <div class="translation-container">
-                      <span id="current-translation">{{Translation_1}}</span>
-                    </div>
-                    
-                    <hr>
-                    
                     <div class="selector-title">Alternate Examples</div>
                     <div class="radio-container">
                       <input type="radio" id="idx1" name="idx" value="0">
@@ -469,8 +433,6 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const cardContent = document.currentScript.closest('.card-content');
                   const audio = cardContent.querySelector('#current-audio');
                   const playBtn = cardContent.querySelector('#play-btn');
-                  const progressFill = cardContent.querySelector('#player-progress-fill');
-                  const playerTime = cardContent.querySelector('#player-time');
                   const currentSentence = cardContent.querySelector('#current-sentence');
                   const currentTranslation = cardContent.querySelector('#current-translation');
                   
@@ -553,35 +515,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   
                   audio.addEventListener('play', updateUI);
                   audio.addEventListener('pause', updateUI);
-                  audio.addEventListener('ended', () => {
-                    updateUI();
-                    if (progressFill) progressFill.style.width = '0%';
-                  });
-                  
-                  audio.addEventListener('timeupdate', () => {
-                    if (audio.duration) {
-                      const pct = (audio.currentTime / audio.duration) * 100;
-                      if (progressFill) progressFill.style.width = pct + '%';
-                      
-                      const min = Math.floor(audio.currentTime / 60);
-                      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-                      if (playerTime) playerTime.innerText = `${min}:${sec}`;
-                    }
-                  });
-                  
-                  const progressBar = cardContent.querySelector('.player-progress-bar');
-                  if (progressBar) {
-                    progressBar.addEventListener('click', (e) => {
-                      e.stopPropagation();
-                      const rect = progressBar.getBoundingClientRect();
-                      const clickX = e.clientX - rect.left;
-                      const width = rect.width;
-                      const percentage = clickX / width;
-                      if (audio.duration) {
-                        audio.currentTime = percentage * audio.duration;
-                      }
-                    });
-                  }
+                  audio.addEventListener('ended', updateUI);
                   
                   const radioContainer = cardContent.querySelector('.radio-container');
                   if (radioContainer) {
@@ -788,18 +722,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           color: var(--text-secondary);
         }
         
-        /* Audio Player */
-        .custom-audio-player {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          background: var(--badge-bg);
-          border: 1px solid var(--badge-border);
-          padding: 10px 14px;
-          border-radius: 16px;
-          margin: 20px 0;
-        }
-        
+        /* Audio Player Button */
         .play-btn {
           display: flex;
           align-items: center;
@@ -815,6 +738,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           box-shadow: 0 4px 12px var(--accent-glow);
           outline: none;
           padding: 0;
+          flex-shrink: 0;
         }
         
         .play-btn:hover {
@@ -831,58 +755,42 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           height: 16px;
         }
         
-        .player-progress-bar {
-          flex: 1;
-          height: 6px;
-          background: var(--divider);
-          border-radius: 3px;
-          position: relative;
-          cursor: pointer;
-          overflow: hidden;
-        }
-        
-        .player-progress-fill {
-          height: 100%;
-          width: 0%;
-          background: var(--accent-color);
-          border-radius: 3px;
-          transition: width 0.1s linear;
-        }
-        
-        .player-time {
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-secondary);
-          min-width: 32px;
-          text-align: right;
-          font-variant-numeric: tabular-nums;
-        }
-        
-        /* Sentence & Context */
-        .sentence-container {
-          margin: 24px 0 16px 0;
-          padding: 20px 16px;
+        /* Sentence Block Container */
+        .sentence-block {
           background: var(--badge-bg);
           border: 1px solid var(--badge-border);
           border-radius: 18px;
-          cursor: pointer;
-          position: relative;
-          min-height: 64px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: all 0.2s ease;
+          padding: 16px;
+          margin-top: 10px;
+          margin-bottom: 24px;
           box-sizing: border-box;
-          -webkit-tap-highlight-color: transparent;
+          transition: all 0.2s ease;
+          text-align: left;
         }
         
-        .sentence-container:hover {
+        .sentence-block:hover {
           border-color: var(--accent-color);
           background: var(--accent-light);
         }
         
+        .sentence-row {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+        
+        .sentence-text-container {
+          flex: 1;
+          position: relative;
+          min-height: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          cursor: pointer;
+        }
+        
         #current-sentence {
-          font-size: 20px;
+          font-size: 18px;
           font-weight: 700;
           color: var(--text-primary);
           line-height: 1.4;
@@ -898,6 +806,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         
         .sentence-hint {
           position: absolute;
+          left: 0;
           display: flex;
           align-items: center;
           gap: 8px;
@@ -905,6 +814,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           font-weight: 700;
           color: var(--accent-color);
           transition: opacity 0.2s ease;
+          pointer-events: none;
         }
         
         .sentence-hint svg {
@@ -912,13 +822,14 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           height: 16px;
         }
         
-        /* Back section */
-        .translation-container {
-          margin: 24px 0;
+        .sentence-divider {
+          height: 1px;
+          background: var(--divider);
+          margin: 12px 0;
         }
         
-        #current-translation {
-          font-size: 18px;
+        .translation-row {
+          font-size: 14px;
           font-weight: 600;
           color: var(--text-secondary);
           line-height: 1.4;
