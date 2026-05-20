@@ -204,7 +204,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                               <circle cx="12" cy="12" r="3"></circle>
                             </svg>
-                            <span>Reveal Context Sentence</span>
+                            <span>Reveal Sentence</span>
                           </div>
                         </div>
                         
@@ -221,9 +221,8 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     
                     <audio id="current-audio" src="{{Audio_1}}"></audio>
                   </section>
-                </main>
                 
-                <script>
+                  <script>
                 {
                   const cardContent = document.currentScript.closest('.card-content');
                   const audio = cardContent.querySelector('#current-audio');
@@ -321,8 +320,9 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                       }
                     });
                   }
-                }
-                </script>
+                  }
+                  </script>
+                </main>
             """),
             "afmt": inspect.cleandoc("""
                 <main class="card-content">
@@ -399,6 +399,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                         </button>
                       </div>
                     </div>
+                    <audio id="current-audio" src="{{Audio_1}}"></audio>
                   </section>
                   
                   <hr>
@@ -426,12 +427,11 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                       {{/Sentence_5}}
                     </div>
                   </section>
-                </main>
                 
-                <script>
-                {
-                  const cardContent = document.currentScript.closest('.card-content');
-                  const audio = cardContent.querySelector('#current-audio');
+                  <script>
+                  {
+                    const cardContent = document.currentScript.closest('.card-content');
+                    const audio = cardContent.querySelector('#current-audio');
                   const playBtn = cardContent.querySelector('#play-btn');
                   const currentSentence = cardContent.querySelector('#current-sentence');
                   const currentTranslation = cardContent.querySelector('#current-translation');
@@ -530,8 +530,9 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                       });
                     });
                   }
-                }
-                </script>
+                  }
+                  </script>
+                </main>
             """),
         },
     ],
@@ -724,6 +725,8 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         
         /* Audio Player Button */
         .play-btn {
+          position: absolute;
+          right: 0;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -765,7 +768,7 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           margin-bottom: 12px;
           box-sizing: border-box;
           transition: all 0.2s ease;
-          text-align: left;
+          text-align: center;
         }
         
         .sentence-block:hover {
@@ -776,16 +779,16 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         .sentence-row {
           display: flex;
           align-items: center;
-          gap: 16px;
+          justify-content: center;
+          position: relative;
         }
         
         .sentence-text-container {
-          flex: 1;
           position: relative;
           min-height: 36px;
           display: flex;
           align-items: center;
-          justify-content: flex-start;
+          justify-content: center;
           cursor: pointer;
         }
         
@@ -806,7 +809,6 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         
         .sentence-hint {
           position: absolute;
-          left: 0;
           display: flex;
           align-items: center;
           gap: 8px;
@@ -830,10 +832,11 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           padding: 16px;
           margin-top: 12px;
           margin-bottom: 20px;
-          min-height: 36px;
+          min-height: 68px;
           display: flex;
           align-items: center;
-          text-align: left;
+          justify-content: center;
+          text-align: center;
           box-sizing: border-box;
         }
         

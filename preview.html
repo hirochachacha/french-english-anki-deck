@@ -186,60 +186,71 @@
   font-weight: 500;
 }
 
-/* Variants */
-.variants-container {
+/* Compact Horizontal Multi-word layout with top labels */
+.words-inline-container {
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 10px;
   margin-bottom: 24px;
 }
 
-.variant-badge {
+.word-col {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   gap: 6px;
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
-  padding: 4px 10px;
-  border-radius: 10px;
-  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  min-width: 90px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-sizing: border-box;
+}
+
+.night_mode .word-col, .nightMode .word-col {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.word-col:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.word-col-label {
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  min-width: 32px;
+  text-align: center;
+}
+
+.word-col-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.word-col-ipa {
+  font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+  font-size: 11px;
   color: var(--text-secondary);
 }
 
-.variant-label {
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 9px;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-}
-
-.variant-word {
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.variant-ipa {
-  font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* Audio Player */
-.custom-audio-player {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
-  padding: 10px 14px;
-  border-radius: 16px;
-  margin: 20px 0;
-}
-
+/* Audio Player Button */
 .play-btn {
+  position: absolute;
+  right: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -254,6 +265,7 @@
   box-shadow: 0 4px 12px var(--accent-glow);
   outline: none;
   padding: 0;
+  flex-shrink: 0;
 }
 
 .play-btn:hover {
@@ -270,58 +282,42 @@
   height: 16px;
 }
 
-.player-progress-bar {
-  flex: 1;
-  height: 6px;
-  background: var(--divider);
-  border-radius: 3px;
-  position: relative;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-.player-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--accent-color);
-  border-radius: 3px;
-  transition: width 0.1s linear;
-}
-
-.player-time {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  min-width: 32px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Sentence & Context */
-.sentence-container {
-  margin: 24px 0 16px 0;
-  padding: 20px 16px;
+/* Sentence Block Container */
+.sentence-block {
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
   border-radius: 18px;
-  cursor: pointer;
-  position: relative;
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
+  padding: 16px;
+  margin-top: 10px;
+  margin-bottom: 12px;
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+  text-align: center;
 }
 
-.sentence-container:hover {
+.sentence-block:hover {
   border-color: var(--accent-color);
   background: var(--accent-light);
 }
 
+.sentence-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sentence-text-container {
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
 #current-sentence {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.4;
@@ -344,6 +340,7 @@
   font-weight: 700;
   color: var(--accent-color);
   transition: opacity 0.2s ease;
+  pointer-events: none;
 }
 
 .sentence-hint svg {
@@ -351,26 +348,26 @@
   height: 16px;
 }
 
-/* Back section */
-.meaning-container {
-  margin: 24px 0 8px 0;
-}
-
-#meaning {
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--accent-color);
-  letter-spacing: -0.02em;
-}
-
-.translation-container {
-  margin-bottom: 24px;
+/* Translation Block Container */
+.translation-block {
+  background: var(--accent-light);
+  border: 1px dashed var(--accent-color);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 #current-translation {
   font-size: 18px;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 700;
+  color: var(--accent-color);
   line-height: 1.4;
 }
 
@@ -466,70 +463,67 @@ hr {
   </div>
   
   <section class="front">
-    <div class="word-header">
-      <h1 id="word">mon</h1>
-      <div class="ipa-container">
-        <span id="ipa">[mɔ̃]</span>
-      </div>
-    </div>
     
-    <div class="variants-container">
-      
-        <span class="variant-badge">
-          <span class="variant-label">fem</span>
-          <span class="variant-word">ma</span>
-          <span class="variant-ipa">[ma]</span>
-        </span>
-      
-      
-        <span class="variant-badge">
-          <span class="variant-label">plur</span>
-          <span class="variant-word">mes</span>
-          <span class="variant-ipa">[mɛ]</span>
-        </span>
-      
-    </div>
+      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
+      <div class="words-inline-container">
+        <div class="word-col">
+          <span class="word-col-label">masc</span>
+          <span class="word-col-value">mon</span>
+          <span class="word-col-ipa">[mɔ̃]</span>
+        </div>
+        <div class="word-col">
+          <span class="word-col-label">fem</span>
+          <span class="word-col-value">ma</span>
+          <span class="word-col-ipa">[ma]</span>
+        </div>
+        
+          <div class="word-col">
+            <span class="word-col-label">plur</span>
+            <span class="word-col-value">mes</span>
+            <span class="word-col-ipa">[mɛ]</span>
+          </div>
+        
+      </div>
+    
 
-    <div class="sentence-container">
-      <span id="current-sentence" class="hidden">Où est mon sac ?</span>
-      <div class="sentence-hint" id="sentence-hint">
-        <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-          <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <span>Reveal Context Sentence</span>
+    
+
+    <div class="sentence-block">
+      <div class="sentence-row">
+        <div class="sentence-text-container">
+          <span id="current-sentence" class="hidden">Où est mon sac ?</span>
+          <div class="sentence-hint" id="sentence-hint">
+            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Reveal Sentence</span>
+          </div>
+        </div>
+        
+        <button type="button" class="play-btn" id="play-btn">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
       </div>
     </div>
     
     <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
-    <div class="custom-audio-player">
-      <button type="button" class="play-btn" id="play-btn">
-        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-        </svg>
-      </button>
-      <div class="player-progress-bar">
-        <div class="player-progress-fill" id="player-progress-fill"></div>
-      </div>
-      <span class="player-time" id="player-time">0:00</span>
-    </div>
   </section>
-</main>
 
-<script>
+  <script>
 {
   const cardContent = document.currentScript.closest('.card-content');
   const audio = cardContent.querySelector('#current-audio');
   const playBtn = cardContent.querySelector('#play-btn');
-  const progressFill = cardContent.querySelector('#player-progress-fill');
-  const playerTime = cardContent.querySelector('#player-time');
   const currentSentence = cardContent.querySelector('#current-sentence');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est mon livre.", "C'est ma maison.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -542,14 +536,41 @@ hr {
   const pos = "ADJ:pos";
   const gender = "";
   
-  const wordEl = cardContent.querySelector('#word');
-  if (pos.indexOf('NOM') !== -1 && wordEl) {
-    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-      displayWord = "l'" + word;
+  const wordCols = cardContent.querySelectorAll('.word-col');
+  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  
+  if (pos.indexOf('NOM') !== -1) {
+    if (wordCols.length > 0) {
+      wordCols.forEach(col => {
+        const labelEl = col.querySelector('.word-col-label');
+        const valueEl = col.querySelector('.word-col-value');
+        if (labelEl && valueEl) {
+          const label = labelEl.innerText.trim();
+          const val = valueEl.innerText.trim();
+          let displayWord = val;
+          
+          if (label === 'masc') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
+          } else if (label === 'fem') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
+          } else if (label === 'sing') {
+            const article = (gender === 'm' ? "le " : "la ");
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+          } else if (label === 'plur') {
+            displayWord = "les " + val;
+          }
+          valueEl.innerText = displayWord;
+        }
+      });
+    } else {
+      const wordEl = cardContent.querySelector('#word');
+      if (wordEl) {
+        const val = wordEl.innerText.trim();
+        const article = (gender === 'm' ? "le " : "la ");
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        wordEl.innerText = displayWord;
+      }
     }
-    wordEl.innerText = displayWord;
   }
 
   function updateUI() {
@@ -577,39 +598,11 @@ hr {
   
   audio.addEventListener('play', updateUI);
   audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', () => {
-    updateUI();
-    if (progressFill) progressFill.style.width = '0%';
-  });
+  audio.addEventListener('ended', updateUI);
   
-  audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-      const pct = (audio.currentTime / audio.duration) * 100;
-      if (progressFill) progressFill.style.width = pct + '%';
-      
-      const min = Math.floor(audio.currentTime / 60);
-      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-      if (playerTime) playerTime.innerText = `${min}:${sec}`;
-    }
-  });
-  
-  const progressBar = cardContent.querySelector('.player-progress-bar');
-  if (progressBar) {
-    progressBar.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const rect = progressBar.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const width = rect.width;
-      const percentage = clickX / width;
-      if (audio.duration) {
-        audio.currentTime = percentage * audio.duration;
-      }
-    });
-  }
-  
-  const sentenceContainer = cardContent.querySelector('.sentence-container');
-  if (sentenceContainer) {
-    sentenceContainer.addEventListener('click', (e) => {
+  const sentenceTextContainer = cardContent.querySelector('.sentence-text-container');
+  if (sentenceTextContainer) {
+    sentenceTextContainer.addEventListener('click', (e) => {
       e.stopPropagation();
       currentSentence.classList.toggle("hidden");
       const hint = cardContent.querySelector('#sentence-hint');
@@ -620,8 +613,9 @@ hr {
       }
     });
   }
-}
-</script>
+  }
+  </script>
+</main>
       </div>
     </div>
 
@@ -636,70 +630,67 @@ hr {
   </div>
   
   <section class="front">
-    <div class="word-header">
-      <h1 id="word">mon</h1>
-      <div class="ipa-container">
-        <span id="ipa">[mɔ̃]</span>
-      </div>
-    </div>
     
-    <div class="variants-container">
-      
-        <span class="variant-badge">
-          <span class="variant-label">fem</span>
-          <span class="variant-word">ma</span>
-          <span class="variant-ipa">[ma]</span>
-        </span>
-      
-      
-        <span class="variant-badge">
-          <span class="variant-label">plur</span>
-          <span class="variant-word">mes</span>
-          <span class="variant-ipa">[mɛ]</span>
-        </span>
-      
-    </div>
+      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
+      <div class="words-inline-container">
+        <div class="word-col">
+          <span class="word-col-label">masc</span>
+          <span class="word-col-value">mon</span>
+          <span class="word-col-ipa">[mɔ̃]</span>
+        </div>
+        <div class="word-col">
+          <span class="word-col-label">fem</span>
+          <span class="word-col-value">ma</span>
+          <span class="word-col-ipa">[ma]</span>
+        </div>
+        
+          <div class="word-col">
+            <span class="word-col-label">plur</span>
+            <span class="word-col-value">mes</span>
+            <span class="word-col-ipa">[mɛ]</span>
+          </div>
+        
+      </div>
+    
 
-    <div class="sentence-container">
-      <span id="current-sentence" class="hidden">Où est mon sac ?</span>
-      <div class="sentence-hint" id="sentence-hint">
-        <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-          <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <span>Reveal Context Sentence</span>
+    
+
+    <div class="sentence-block">
+      <div class="sentence-row">
+        <div class="sentence-text-container">
+          <span id="current-sentence" class="hidden">Où est mon sac ?</span>
+          <div class="sentence-hint" id="sentence-hint">
+            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Reveal Sentence</span>
+          </div>
+        </div>
+        
+        <button type="button" class="play-btn" id="play-btn">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
       </div>
     </div>
     
     <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
-    <div class="custom-audio-player">
-      <button type="button" class="play-btn" id="play-btn">
-        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-        </svg>
-      </button>
-      <div class="player-progress-bar">
-        <div class="player-progress-fill" id="player-progress-fill"></div>
-      </div>
-      <span class="player-time" id="player-time">0:00</span>
-    </div>
   </section>
-</main>
 
-<script>
+  <script>
 {
   const cardContent = document.currentScript.closest('.card-content');
   const audio = cardContent.querySelector('#current-audio');
   const playBtn = cardContent.querySelector('#play-btn');
-  const progressFill = cardContent.querySelector('#player-progress-fill');
-  const playerTime = cardContent.querySelector('#player-time');
   const currentSentence = cardContent.querySelector('#current-sentence');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est mon livre.", "C'est ma maison.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -712,14 +703,41 @@ hr {
   const pos = "ADJ:pos";
   const gender = "";
   
-  const wordEl = cardContent.querySelector('#word');
-  if (pos.indexOf('NOM') !== -1 && wordEl) {
-    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-      displayWord = "l'" + word;
+  const wordCols = cardContent.querySelectorAll('.word-col');
+  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  
+  if (pos.indexOf('NOM') !== -1) {
+    if (wordCols.length > 0) {
+      wordCols.forEach(col => {
+        const labelEl = col.querySelector('.word-col-label');
+        const valueEl = col.querySelector('.word-col-value');
+        if (labelEl && valueEl) {
+          const label = labelEl.innerText.trim();
+          const val = valueEl.innerText.trim();
+          let displayWord = val;
+          
+          if (label === 'masc') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
+          } else if (label === 'fem') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
+          } else if (label === 'sing') {
+            const article = (gender === 'm' ? "le " : "la ");
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+          } else if (label === 'plur') {
+            displayWord = "les " + val;
+          }
+          valueEl.innerText = displayWord;
+        }
+      });
+    } else {
+      const wordEl = cardContent.querySelector('#word');
+      if (wordEl) {
+        const val = wordEl.innerText.trim();
+        const article = (gender === 'm' ? "le " : "la ");
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        wordEl.innerText = displayWord;
+      }
     }
-    wordEl.innerText = displayWord;
   }
 
   function updateUI() {
@@ -747,39 +765,11 @@ hr {
   
   audio.addEventListener('play', updateUI);
   audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', () => {
-    updateUI();
-    if (progressFill) progressFill.style.width = '0%';
-  });
+  audio.addEventListener('ended', updateUI);
   
-  audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-      const pct = (audio.currentTime / audio.duration) * 100;
-      if (progressFill) progressFill.style.width = pct + '%';
-      
-      const min = Math.floor(audio.currentTime / 60);
-      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-      if (playerTime) playerTime.innerText = `${min}:${sec}`;
-    }
-  });
-  
-  const progressBar = cardContent.querySelector('.player-progress-bar');
-  if (progressBar) {
-    progressBar.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const rect = progressBar.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const width = rect.width;
-      const percentage = clickX / width;
-      if (audio.duration) {
-        audio.currentTime = percentage * audio.duration;
-      }
-    });
-  }
-  
-  const sentenceContainer = cardContent.querySelector('.sentence-container');
-  if (sentenceContainer) {
-    sentenceContainer.addEventListener('click', (e) => {
+  const sentenceTextContainer = cardContent.querySelector('.sentence-text-container');
+  if (sentenceTextContainer) {
+    sentenceTextContainer.addEventListener('click', (e) => {
       e.stopPropagation();
       currentSentence.classList.toggle("hidden");
       const hint = cardContent.querySelector('#sentence-hint');
@@ -790,8 +780,9 @@ hr {
       }
     });
   }
-}
-</script>
+  }
+  </script>
+</main>
       </div>
     </div>
 
@@ -806,62 +797,56 @@ hr {
   </div>
   
   <section class="front">
-    <div class="word-header">
-      <h1 id="word">mon</h1>
-      <div class="ipa-container">
-        <span id="ipa">[mɔ̃]</span>
-      </div>
-    </div>
     
-    <div class="variants-container">
-      
-        <span class="variant-badge">
-          <span class="variant-label">fem</span>
-          <span class="variant-word">ma</span>
-          <span class="variant-ipa">[ma]</span>
-        </span>
-      
-      
-        <span class="variant-badge">
-          <span class="variant-label">plur</span>
-          <span class="variant-word">mes</span>
-          <span class="variant-ipa">[mɛ]</span>
-        </span>
-      
-    </div>
+      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
+      <div class="words-inline-container">
+        <div class="word-col">
+          <span class="word-col-label">masc</span>
+          <span class="word-col-value">mon</span>
+          <span class="word-col-ipa">[mɔ̃]</span>
+        </div>
+        <div class="word-col">
+          <span class="word-col-label">fem</span>
+          <span class="word-col-value">ma</span>
+          <span class="word-col-ipa">[ma]</span>
+        </div>
+        
+          <div class="word-col">
+            <span class="word-col-label">plur</span>
+            <span class="word-col-value">mes</span>
+            <span class="word-col-ipa">[mɛ]</span>
+          </div>
+        
+      </div>
+    
 
-    <div class="sentence-container">
-      <span id="current-sentence">Où est mon sac ?</span>
-    </div>
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
-    <div class="custom-audio-player">
-      <button type="button" class="play-btn" id="play-btn">
-        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-        </svg>
-      </button>
-      <div class="player-progress-bar">
-        <div class="player-progress-fill" id="player-progress-fill"></div>
+
+    <div class="sentence-block">
+      <div class="sentence-row">
+        <div class="sentence-text-container">
+          <span id="current-sentence">Où est mon sac ?</span>
+        </div>
+        
+        <button type="button" class="play-btn" id="play-btn">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
       </div>
-      <span class="player-time" id="player-time">0:00</span>
     </div>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
   </section>
   
   <hr>
   
   <section class="back">
-    <div class="meaning-container">
-      <span id="meaning">my</span>
-    </div>
-    <div class="translation-container">
+    <div class="translation-block">
       <span id="current-translation">Where is my bag?</span>
     </div>
-    
-    <hr>
     
     <div class="selector-title">Alternate Examples</div>
     <div class="radio-container">
@@ -878,21 +863,18 @@ hr {
       
     </div>
   </section>
-</main>
 
-<script>
-{
-  const cardContent = document.currentScript.closest('.card-content');
-  const audio = cardContent.querySelector('#current-audio');
+  <script>
+  {
+    const cardContent = document.currentScript.closest('.card-content');
+    const audio = cardContent.querySelector('#current-audio');
   const playBtn = cardContent.querySelector('#play-btn');
-  const progressFill = cardContent.querySelector('#player-progress-fill');
-  const playerTime = cardContent.querySelector('#player-time');
   const currentSentence = cardContent.querySelector('#current-sentence');
   const currentTranslation = cardContent.querySelector('#current-translation');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est mon livre.", "C'est ma maison.", ""].filter((a) => a !== "");
-  const translationList = ["Where is my bag?", "Here is my car.", "It is my book.", "It is my house.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
+  const translationList = ["Where is my bag?", "Here is my car.", "It is my house.", "It is my book.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -907,14 +889,41 @@ hr {
   const pos = "ADJ:pos";
   const gender = "";
   
-  const wordEl = cardContent.querySelector('#word');
-  if (pos.indexOf('NOM') !== -1 && wordEl) {
-    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-      displayWord = "l'" + word;
+  const wordCols = cardContent.querySelectorAll('.word-col');
+  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  
+  if (pos.indexOf('NOM') !== -1) {
+    if (wordCols.length > 0) {
+      wordCols.forEach(col => {
+        const labelEl = col.querySelector('.word-col-label');
+        const valueEl = col.querySelector('.word-col-value');
+        if (labelEl && valueEl) {
+          const label = labelEl.innerText.trim();
+          const val = valueEl.innerText.trim();
+          let displayWord = val;
+          
+          if (label === 'masc') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
+          } else if (label === 'fem') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
+          } else if (label === 'sing') {
+            const article = (gender === 'm' ? "le " : "la ");
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+          } else if (label === 'plur') {
+            displayWord = "les " + val;
+          }
+          valueEl.innerText = displayWord;
+        }
+      });
+    } else {
+      const wordEl = cardContent.querySelector('#word');
+      if (wordEl) {
+        const val = wordEl.innerText.trim();
+        const article = (gender === 'm' ? "le " : "la ");
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        wordEl.innerText = displayWord;
+      }
     }
-    wordEl.innerText = displayWord;
   }
   
   function updateUI() {
@@ -942,35 +951,7 @@ hr {
   
   audio.addEventListener('play', updateUI);
   audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', () => {
-    updateUI();
-    if (progressFill) progressFill.style.width = '0%';
-  });
-  
-  audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-      const pct = (audio.currentTime / audio.duration) * 100;
-      if (progressFill) progressFill.style.width = pct + '%';
-      
-      const min = Math.floor(audio.currentTime / 60);
-      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-      if (playerTime) playerTime.innerText = `${min}:${sec}`;
-    }
-  });
-  
-  const progressBar = cardContent.querySelector('.player-progress-bar');
-  if (progressBar) {
-    progressBar.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const rect = progressBar.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const width = rect.width;
-      const percentage = clickX / width;
-      if (audio.duration) {
-        audio.currentTime = percentage * audio.duration;
-      }
-    });
-  }
+  audio.addEventListener('ended', updateUI);
   
   const radioContainer = cardContent.querySelector('.radio-container');
   if (radioContainer) {
@@ -985,8 +966,9 @@ hr {
       });
     });
   }
-}
-</script>
+  }
+  </script>
+</main>
       </div>
     </div>
 
@@ -1001,62 +983,56 @@ hr {
   </div>
   
   <section class="front">
-    <div class="word-header">
-      <h1 id="word">mon</h1>
-      <div class="ipa-container">
-        <span id="ipa">[mɔ̃]</span>
-      </div>
-    </div>
     
-    <div class="variants-container">
-      
-        <span class="variant-badge">
-          <span class="variant-label">fem</span>
-          <span class="variant-word">ma</span>
-          <span class="variant-ipa">[ma]</span>
-        </span>
-      
-      
-        <span class="variant-badge">
-          <span class="variant-label">plur</span>
-          <span class="variant-word">mes</span>
-          <span class="variant-ipa">[mɛ]</span>
-        </span>
-      
-    </div>
+      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
+      <div class="words-inline-container">
+        <div class="word-col">
+          <span class="word-col-label">masc</span>
+          <span class="word-col-value">mon</span>
+          <span class="word-col-ipa">[mɔ̃]</span>
+        </div>
+        <div class="word-col">
+          <span class="word-col-label">fem</span>
+          <span class="word-col-value">ma</span>
+          <span class="word-col-ipa">[ma]</span>
+        </div>
+        
+          <div class="word-col">
+            <span class="word-col-label">plur</span>
+            <span class="word-col-value">mes</span>
+            <span class="word-col-ipa">[mɛ]</span>
+          </div>
+        
+      </div>
+    
 
-    <div class="sentence-container">
-      <span id="current-sentence">Où est mon sac ?</span>
-    </div>
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
-    <div class="custom-audio-player">
-      <button type="button" class="play-btn" id="play-btn">
-        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-        </svg>
-      </button>
-      <div class="player-progress-bar">
-        <div class="player-progress-fill" id="player-progress-fill"></div>
+
+    <div class="sentence-block">
+      <div class="sentence-row">
+        <div class="sentence-text-container">
+          <span id="current-sentence">Où est mon sac ?</span>
+        </div>
+        
+        <button type="button" class="play-btn" id="play-btn">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
       </div>
-      <span class="player-time" id="player-time">0:00</span>
     </div>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_2.mp3"></audio>
   </section>
   
   <hr>
   
   <section class="back">
-    <div class="meaning-container">
-      <span id="meaning">my</span>
-    </div>
-    <div class="translation-container">
+    <div class="translation-block">
       <span id="current-translation">Where is my bag?</span>
     </div>
-    
-    <hr>
     
     <div class="selector-title">Alternate Examples</div>
     <div class="radio-container">
@@ -1073,21 +1049,18 @@ hr {
       
     </div>
   </section>
-</main>
 
-<script>
-{
-  const cardContent = document.currentScript.closest('.card-content');
-  const audio = cardContent.querySelector('#current-audio');
+  <script>
+  {
+    const cardContent = document.currentScript.closest('.card-content');
+    const audio = cardContent.querySelector('#current-audio');
   const playBtn = cardContent.querySelector('#play-btn');
-  const progressFill = cardContent.querySelector('#player-progress-fill');
-  const playerTime = cardContent.querySelector('#player-time');
   const currentSentence = cardContent.querySelector('#current-sentence');
   const currentTranslation = cardContent.querySelector('#current-translation');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est mon livre.", "C'est ma maison.", ""].filter((a) => a !== "");
-  const translationList = ["Where is my bag?", "Here is my car.", "It is my book.", "It is my house.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", "C'est mon livre.", ""].filter((a) => a !== "");
+  const translationList = ["Where is my bag?", "Here is my car.", "It is my house.", "It is my book.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -1102,14 +1075,41 @@ hr {
   const pos = "ADJ:pos";
   const gender = "";
   
-  const wordEl = cardContent.querySelector('#word');
-  if (pos.indexOf('NOM') !== -1 && wordEl) {
-    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-      displayWord = "l'" + word;
+  const wordCols = cardContent.querySelectorAll('.word-col');
+  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  
+  if (pos.indexOf('NOM') !== -1) {
+    if (wordCols.length > 0) {
+      wordCols.forEach(col => {
+        const labelEl = col.querySelector('.word-col-label');
+        const valueEl = col.querySelector('.word-col-value');
+        if (labelEl && valueEl) {
+          const label = labelEl.innerText.trim();
+          const val = valueEl.innerText.trim();
+          let displayWord = val;
+          
+          if (label === 'masc') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
+          } else if (label === 'fem') {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
+          } else if (label === 'sing') {
+            const article = (gender === 'm' ? "le " : "la ");
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+          } else if (label === 'plur') {
+            displayWord = "les " + val;
+          }
+          valueEl.innerText = displayWord;
+        }
+      });
+    } else {
+      const wordEl = cardContent.querySelector('#word');
+      if (wordEl) {
+        const val = wordEl.innerText.trim();
+        const article = (gender === 'm' ? "le " : "la ");
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        wordEl.innerText = displayWord;
+      }
     }
-    wordEl.innerText = displayWord;
   }
   
   function updateUI() {
@@ -1137,35 +1137,7 @@ hr {
   
   audio.addEventListener('play', updateUI);
   audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', () => {
-    updateUI();
-    if (progressFill) progressFill.style.width = '0%';
-  });
-  
-  audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-      const pct = (audio.currentTime / audio.duration) * 100;
-      if (progressFill) progressFill.style.width = pct + '%';
-      
-      const min = Math.floor(audio.currentTime / 60);
-      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-      if (playerTime) playerTime.innerText = `${min}:${sec}`;
-    }
-  });
-  
-  const progressBar = cardContent.querySelector('.player-progress-bar');
-  if (progressBar) {
-    progressBar.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const rect = progressBar.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const width = rect.width;
-      const percentage = clickX / width;
-      if (audio.duration) {
-        audio.currentTime = percentage * audio.duration;
-      }
-    });
-  }
+  audio.addEventListener('ended', updateUI);
   
   const radioContainer = cardContent.querySelector('.radio-container');
   if (radioContainer) {
@@ -1180,8 +1152,9 @@ hr {
       });
     });
   }
-}
-</script>
+  }
+  </script>
+</main>
       </div>
     </div>
 
