@@ -144,29 +144,56 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   </div>
                   
                   <section class="front">
-                    <div class="word-header">
-                      <h1 id="word">{{Word}}</h1>
-                      <div class="ipa-container">
-                        <span id="ipa">[{{IPA}}]</span>
+                    {{#Word_Feminine}}
+                      <!-- Multi-word layout (Masc + Fem + optional Plur) -->
+                      <div class="words-list">
+                        <div class="word-row">
+                          <span class="word-row-label">masc</span>
+                          <span class="word-row-value">{{Word}}</span>
+                          <span class="word-row-ipa">[{{IPA}}]</span>
+                        </div>
+                        <div class="word-row">
+                          <span class="word-row-label">fem</span>
+                          <span class="word-row-value">{{Word_Feminine}}</span>
+                          <span class="word-row-ipa">[{{IPA_Feminine}}]</span>
+                        </div>
+                        {{#Word_Plural}}
+                          <div class="word-row">
+                            <span class="word-row-label">plur</span>
+                            <span class="word-row-value">{{Word_Plural}}</span>
+                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          </div>
+                        {{/Word_Plural}}
                       </div>
-                    </div>
-                    
-                    <div class="variants-container">
-                      {{#Word_Feminine}}
-                        <span class="variant-badge">
-                          <span class="variant-label">fem</span>
-                          <span class="variant-word">{{Word_Feminine}}</span>
-                          <span class="variant-ipa">[{{IPA_Feminine}}]</span>
-                        </span>
-                      {{/Word_Feminine}}
+                    {{/Word_Feminine}}
+
+                    {{^Word_Feminine}}
                       {{#Word_Plural}}
-                        <span class="variant-badge">
-                          <span class="variant-label">plur</span>
-                          <span class="variant-word">{{Word_Plural}}</span>
-                          <span class="variant-ipa">[{{IPA_Plural}}]</span>
-                        </span>
+                        <!-- Multi-word layout (Sing + Plur) -->
+                        <div class="words-list">
+                          <div class="word-row">
+                            <span class="word-row-label">sing</span>
+                            <span class="word-row-value">{{Word}}</span>
+                            <span class="word-row-ipa">[{{IPA}}]</span>
+                          </div>
+                          <div class="word-row">
+                            <span class="word-row-label">plur</span>
+                            <span class="word-row-value">{{Word_Plural}}</span>
+                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          </div>
+                        </div>
                       {{/Word_Plural}}
-                    </div>
+                      
+                      {{^Word_Plural}}
+                        <!-- Standard single word layout -->
+                        <div class="word-header">
+                          <h1 id="word">{{Word}}</h1>
+                          <div class="ipa-container">
+                            <span id="ipa">[{{IPA}}]</span>
+                          </div>
+                        </div>
+                      {{/Word_Plural}}
+                    {{/Word_Feminine}}
 
                     <div class="sentence-container">
                       <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
@@ -220,14 +247,41 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const pos = "{{POS}}";
                   const gender = "{{Gender}}";
                   
-                  const wordEl = cardContent.querySelector('#word');
-                  if (pos.indexOf('NOM') !== -1 && wordEl) {
-                    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-                    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-                    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-                      displayWord = "l'" + word;
+                  const wordRows = cardContent.querySelectorAll('.word-row');
+                  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+                  
+                  if (pos.indexOf('NOM') !== -1) {
+                    if (wordRows.length > 0) {
+                      wordRows.forEach(row => {
+                        const labelEl = row.querySelector('.word-row-label');
+                        const valueEl = row.querySelector('.word-row-value');
+                        if (labelEl && valueEl) {
+                          const label = labelEl.innerText.trim();
+                          const val = valueEl.innerText.trim();
+                          let displayWord = val;
+                          
+                          if (label === 'masc') {
+                            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
+                          } else if (label === 'fem') {
+                            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
+                          } else if (label === 'sing') {
+                            const article = (gender === 'm' ? "le " : "la ");
+                            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+                          } else if (label === 'plur') {
+                            displayWord = "les " + val;
+                          }
+                          valueEl.innerText = displayWord;
+                        }
+                      });
+                    } else {
+                      const wordEl = cardContent.querySelector('#word');
+                      if (wordEl) {
+                        const val = wordEl.innerText.trim();
+                        const article = (gender === 'm' ? "le " : "la ");
+                        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+                        wordEl.innerText = displayWord;
+                      }
                     }
-                    wordEl.innerText = displayWord;
                   }
                 
                   function updateUI() {
@@ -309,29 +363,56 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   </div>
                   
                   <section class="front">
-                    <div class="word-header">
-                      <h1 id="word">{{Word}}</h1>
-                      <div class="ipa-container">
-                        <span id="ipa">[{{IPA}}]</span>
+                    {{#Word_Feminine}}
+                      <!-- Multi-word layout (Masc + Fem + optional Plur) -->
+                      <div class="words-list">
+                        <div class="word-row">
+                          <span class="word-row-label">masc</span>
+                          <span class="word-row-value">{{Word}}</span>
+                          <span class="word-row-ipa">[{{IPA}}]</span>
+                        </div>
+                        <div class="word-row">
+                          <span class="word-row-label">fem</span>
+                          <span class="word-row-value">{{Word_Feminine}}</span>
+                          <span class="word-row-ipa">[{{IPA_Feminine}}]</span>
+                        </div>
+                        {{#Word_Plural}}
+                          <div class="word-row">
+                            <span class="word-row-label">plur</span>
+                            <span class="word-row-value">{{Word_Plural}}</span>
+                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          </div>
+                        {{/Word_Plural}}
                       </div>
-                    </div>
-                    
-                    <div class="variants-container">
-                      {{#Word_Feminine}}
-                        <span class="variant-badge">
-                          <span class="variant-label">fem</span>
-                          <span class="variant-word">{{Word_Feminine}}</span>
-                          <span class="variant-ipa">[{{IPA_Feminine}}]</span>
-                        </span>
-                      {{/Word_Feminine}}
+                    {{/Word_Feminine}}
+
+                    {{^Word_Feminine}}
                       {{#Word_Plural}}
-                        <span class="variant-badge">
-                          <span class="variant-label">plur</span>
-                          <span class="variant-word">{{Word_Plural}}</span>
-                          <span class="variant-ipa">[{{IPA_Plural}}]</span>
-                        </span>
+                        <!-- Multi-word layout (Sing + Plur) -->
+                        <div class="words-list">
+                          <div class="word-row">
+                            <span class="word-row-label">sing</span>
+                            <span class="word-row-value">{{Word}}</span>
+                            <span class="word-row-ipa">[{{IPA}}]</span>
+                          </div>
+                          <div class="word-row">
+                            <span class="word-row-label">plur</span>
+                            <span class="word-row-value">{{Word_Plural}}</span>
+                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          </div>
+                        </div>
                       {{/Word_Plural}}
-                    </div>
+                      
+                      {{^Word_Plural}}
+                        <!-- Standard single word layout -->
+                        <div class="word-header">
+                          <h1 id="word">{{Word}}</h1>
+                          <div class="ipa-container">
+                            <span id="ipa">[{{IPA}}]</span>
+                          </div>
+                        </div>
+                      {{/Word_Plural}}
+                    {{/Word_Feminine}}
 
                     <div class="sentence-container">
                       <span id="current-sentence">{{Sentence_1}}</span>
@@ -413,14 +494,41 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const pos = "{{POS}}";
                   const gender = "{{Gender}}";
                   
-                  const wordEl = cardContent.querySelector('#word');
-                  if (pos.indexOf('NOM') !== -1 && wordEl) {
-                    let displayWord = (gender === 'm' ? "le " : "la ") + word;
-                    const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
-                    if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
-                      displayWord = "l'" + word;
+                  const wordRows = cardContent.querySelectorAll('.word-row');
+                  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+                  
+                  if (pos.indexOf('NOM') !== -1) {
+                    if (wordRows.length > 0) {
+                      wordRows.forEach(row => {
+                        const labelEl = row.querySelector('.word-row-label');
+                        const valueEl = row.querySelector('.word-row-value');
+                        if (labelEl && valueEl) {
+                          const label = labelEl.innerText.trim();
+                          const val = valueEl.innerText.trim();
+                          let displayWord = val;
+                          
+                          if (label === 'masc') {
+                            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
+                          } else if (label === 'fem') {
+                            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
+                          } else if (label === 'sing') {
+                            const article = (gender === 'm' ? "le " : "la ");
+                            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+                          } else if (label === 'plur') {
+                            displayWord = "les " + val;
+                          }
+                          valueEl.innerText = displayWord;
+                        }
+                      });
+                    } else {
+                      const wordEl = cardContent.querySelector('#word');
+                      if (wordEl) {
+                        const val = wordEl.innerText.trim();
+                        const article = (gender === 'm' ? "le " : "la ");
+                        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+                        wordEl.innerText = displayWord;
+                      }
                     }
-                    wordEl.innerText = displayWord;
                   }
                   
                   function updateUI() {
@@ -622,45 +730,70 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           font-weight: 500;
         }
         
-        /* Variants */
-        .variants-container {
+        /* Multi-word list layout */
+        .words-list {
           display: flex;
-          justify-content: center;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-top: 14px;
+          flex-direction: column;
+          gap: 12px;
+          align-items: center;
+          margin-top: 10px;
           margin-bottom: 24px;
         }
         
-        .variant-badge {
-          display: inline-flex;
+        .word-row {
+          display: flex;
           align-items: center;
-          gap: 6px;
+          gap: 12px;
           background: var(--badge-bg);
           border: 1px solid var(--badge-border);
-          padding: 4px 10px;
-          border-radius: 10px;
-          font-size: 13px;
-          color: var(--text-secondary);
+          padding: 8px 16px;
+          border-radius: 16px;
+          min-width: 280px;
+          justify-content: flex-start;
+          transition: all 0.2s ease;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+          box-sizing: border-box;
         }
         
-        .variant-label {
+        .night_mode .word-row, .nightMode .word-row {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .word-row:hover {
+          border-color: var(--accent-color);
+          background: var(--accent-light);
+          transform: translateY(-1px);
+        }
+        
+        .word-row-label {
+          font-size: 10px;
           font-weight: 800;
           text-transform: uppercase;
-          font-size: 9px;
+          color: var(--accent-color);
+          background: var(--accent-light);
+          padding: 4px 8px;
+          border-radius: 8px;
           letter-spacing: 0.05em;
-          color: var(--text-muted);
+          min-width: 36px;
+          text-align: center;
         }
         
-        .variant-word {
-          font-weight: 700;
+        .word-row-value {
+          font-size: 24px;
+          font-weight: 800;
           color: var(--text-primary);
+          letter-spacing: -0.02em;
         }
         
-        .variant-ipa {
+        .word-row-ipa {
           font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-          font-size: 11px;
-          color: var(--text-muted);
+          font-size: 14px;
+          color: var(--text-secondary);
+          margin-left: auto;
+          background: var(--card-bg);
+          padding: 2px 8px;
+          border-radius: 8px;
+          border: 1px solid var(--divider);
         }
         
         /* Audio Player */
@@ -1268,7 +1401,11 @@ def render_anki_template(template_str, fields):
         return ""
     
     pattern = r"\{\{#([a-zA-Z0-9_]+)\}\}(.*?)\{\{/\1\}\}"
-    rendered = re.sub(pattern, replace_conditional, template_str, flags=re.DOTALL)
+    rendered = template_str
+    prev = None
+    while rendered != prev:
+        prev = rendered
+        rendered = re.sub(pattern, replace_conditional, rendered, flags=re.DOTALL)
     
     # 2. Handle inverted conditional blocks: {{^FieldName}} ... {{/FieldName}}
     def replace_inverted(match):
@@ -1280,7 +1417,10 @@ def render_anki_template(template_str, fields):
         return ""
         
     inverted_pattern = r"\{\{\^([a-zA-Z0-9_]+)\}\}(.*?)\{\{/\1\}\}"
-    rendered = re.sub(inverted_pattern, replace_inverted, rendered, flags=re.DOTALL)
+    prev = None
+    while rendered != prev:
+        prev = rendered
+        rendered = re.sub(inverted_pattern, replace_inverted, rendered, flags=re.DOTALL)
 
     # 3. Handle simple fields: {{FieldName}}
     def replace_field(match):
