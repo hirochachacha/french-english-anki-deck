@@ -68,30 +68,29 @@ class ExampleSentence(BaseModel):
 class WordContent(BaseModel):
     meaning: str = Field(
         description=inspect.cleandoc("""
-            Minimal English translation formatted EXACTLY as: "[Target Word]" => "[English translation]".
             The English translation MUST correspond strictly to the specified Part of Speech.
             Examples:
-            - If Target Word is "manger" (VERB): "manger" => "to eat"
-            - If Target Word is "de" (PRE): "de" => "of / from"
-            - If Target Word is "bon" (ADV): "bon" => "well / good (as an adverb)"
+            - If Target Word is "manger" (VERB): "to eat"
+            - If Target Word is "de" (PRE): "of / from"
+            - If Target Word is "bon" (ADV): "well / good (as an adverb)"
             Do not include meanings of other parts of speech.
         """)
     )
     feminine_form: Optional[str] = Field(
         None,
-        description="Feminine singular form. REQUIRED if Part of Speech is ADJ/NOUN and has a natural feminine equivalent.",
+        description="Feminine singular form. REQUIRED only if Target Word is musculine form and Part of Speech is ADJ/NOUN and has a natural feminine equivalent."
     )
     feminine_ipa: Optional[str] = Field(
         None,
-        description="IPA of Feminine singular form. REQUIRED if feminine_form is not empty.",
+        description="IPA of Feminine singular form. REQUIRED only if feminine_form is not empty.",
     )
     plural_form: Optional[str] = Field(
         None,
-        description="Plural form. REQUIRED if Part of Speech is ADJ:pos.",
+        description="Plural form. REQUIRED only if Part of Speech is ADJ:pos.",
     )
     plural_ipa: Optional[str] = Field(
         None,
-        description="IPA of Plural form. REQUIRED if plural_form is not empty.",
+        description="IPA of Plural form. REQUIRED only if plural_form is not empty.",
     )
     examples: List[ExampleSentence] = Field(
         description="3-5 ultra-short (2-6 words) conversational sentences. The target word MUST function ONLY as the specified Part of Speech."
@@ -139,48 +138,86 @@ FRENCH_CHUNK_MODEL = genanki.Model(
             "name": "Listening Randomizer",
             "qfmt": inspect.cleandoc("""
                 <main class="card-content">
+                  <div class="card-meta">
+                    <span class="rank-badge">Rank #{{Ranking}}</span>
+                    <span class="pos-badge">{{POS}}</span>
+                  </div>
+                  
                   <section class="front">
-                    <div class="word-container">
-                      <span id="word">{{Word}}</span>
-                      <span id="ipa">[{{IPA}}]</span>
+                    <div class="word-header">
+                      <h1 id="word">{{Word}}</h1>
+                      <div class="ipa-container">
+                        <span id="ipa">[{{IPA}}]</span>
+                      </div>
+                    </div>
+                    
+                    <div class="variants-container">
                       {{#Word_Feminine}}
-                        <span class="separator">/</span>
-                        <span id="word-feminine">{{Word_Feminine}}</span>
-                        <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
+                        <span class="variant-badge">
+                          <span class="variant-label">fem</span>
+                          <span class="variant-word">{{Word_Feminine}}</span>
+                          <span class="variant-ipa">[{{IPA_Feminine}}]</span>
+                        </span>
                       {{/Word_Feminine}}
                       {{#Word_Plural}}
-                        <span class="separator">/</span>
-                        <span id="word-plural">{{Word_Plural}}</span>
-                        <span id="ipa-plural">[{{IPA_Plural}}]</span>
+                        <span class="variant-badge">
+                          <span class="variant-label">plur</span>
+                          <span class="variant-word">{{Word_Plural}}</span>
+                          <span class="variant-ipa">[{{IPA_Plural}}]</span>
+                        </span>
                       {{/Word_Plural}}
                     </div>
-                    <div class="sentence-container" onclick="handleSentenceClick()">
+
+                    <div class="sentence-container" onclick="handleSentenceClick(event)">
                       <span id="current-sentence" class="hidden">{{Sentence_1}}</span>
+                      <div class="sentence-hint" id="sentence-hint">
+                        <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span>Reveal Context Sentence</span>
+                      </div>
                     </div>
-                    <div class="audio-container">
-                      <audio id="current-audio" controls="" src="{{Audio_1}}" />
+                    
+                    <audio id="current-audio" src="{{Audio_1}}"></audio>
+                    <div class="custom-audio-player">
+                      <button type="button" class="play-btn" id="play-btn" onclick="togglePlay(event)">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                      </button>
+                      <div class="player-progress-bar">
+                        <div class="player-progress-fill" id="player-progress-fill"></div>
+                      </div>
+                      <span class="player-time" id="player-time">0:00</span>
                     </div>
                   </section>
                 </main>
                 
                 <script>
                 {
-                  const currentAudio = document.getElementById('current-audio')
-                  const currentSentence = document.getElementById('current-sentence')
+                  const audio = document.getElementById('current-audio');
+                  const playBtn = document.getElementById('play-btn');
+                  const progressFill = document.getElementById('player-progress-fill');
+                  const playerTime = document.getElementById('player-time');
+                  const currentSentence = document.getElementById('current-sentence');
                   
-                  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "")
-                  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "")
+                  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "");
+                  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "");
                   
-                  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length
+                  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
                   
-                  currentAudio.src = audioList[randomIdx]
-                  currentSentence.innerText = sentenceList[randomIdx]
+                  audio.src = audioList[randomIdx];
+                  currentSentence.innerText = sentenceList[randomIdx];
                 
-                  currentAudio.play()
+                  audio.play().catch(e => console.log("Autoplay prevented: ", e));
                   
-                  const word = "{{Word}}"
-                  const pos = "{{POS}}"
-                  const gender = "{{Gender}}"
+                  const word = "{{Word}}";
+                  const pos = "{{POS}}";
+                  const gender = "{{Gender}}";
                   
                   if (pos.indexOf('NOM') !== -1) {
                     let displayWord = (gender === 'm' ? "le " : "la ") + word;
@@ -188,40 +225,133 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
                       displayWord = "l'" + word;
                     }
-                    document.getElementById('word').innerText = displayWord
+                    document.getElementById('word').innerText = displayWord;
                   }
                 
-                  function handleSentenceClick() {
-                    currentSentence.classList.toggle("hidden")
+                  function updateUI() {
+                    const playIcon = playBtn.querySelector('.play-icon');
+                    const pauseIcon = playBtn.querySelector('.pause-icon');
+                    if (audio.paused) {
+                      playIcon.style.display = 'block';
+                      pauseIcon.style.display = 'none';
+                      playBtn.classList.remove('playing');
+                    } else {
+                      playIcon.style.display = 'none';
+                      pauseIcon.style.display = 'block';
+                      playBtn.classList.add('playing');
+                    }
                   }
+                  
+                  window.togglePlay = function(e) {
+                    if (e) e.stopPropagation();
+                    if (audio.paused) {
+                      audio.play();
+                    } else {
+                      audio.pause();
+                    }
+                  };
+                  
+                  audio.addEventListener('play', updateUI);
+                  audio.addEventListener('pause', updateUI);
+                  audio.addEventListener('ended', () => {
+                    updateUI();
+                    if (progressFill) progressFill.style.width = '0%';
+                  });
+                  
+                  audio.addEventListener('timeupdate', () => {
+                    if (audio.duration) {
+                      const pct = (audio.currentTime / audio.duration) * 100;
+                      if (progressFill) progressFill.style.width = pct + '%';
+                      
+                      const min = Math.floor(audio.currentTime / 60);
+                      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+                      if (playerTime) playerTime.innerText = `${min}:${sec}`;
+                    }
+                  });
+                  
+                  const progressBar = document.querySelector('.player-progress-bar');
+                  if (progressBar) {
+                    progressBar.addEventListener('click', (e) => {
+                      e.stopPropagation();
+                      const rect = progressBar.getBoundingClientRect();
+                      const clickX = e.clientX - rect.left;
+                      const width = rect.width;
+                      const percentage = clickX / width;
+                      if (audio.duration) {
+                        audio.currentTime = percentage * audio.duration;
+                      }
+                    });
+                  }
+                  
+                  window.handleSentenceClick = function(e) {
+                    if (e) e.stopPropagation();
+                    const sentence = document.getElementById('current-sentence');
+                    const hint = document.getElementById('sentence-hint');
+                    sentence.classList.toggle("hidden");
+                    if (sentence.classList.contains("hidden")) {
+                      hint.style.opacity = '1';
+                    } else {
+                      hint.style.opacity = '0';
+                    }
+                  };
                 }
                 </script>
             """),
             "afmt": inspect.cleandoc("""
                 <main class="card-content">
+                  <div class="card-meta">
+                    <span class="rank-badge">Rank #{{Ranking}}</span>
+                    <span class="pos-badge">{{POS}}</span>
+                  </div>
+                  
                   <section class="front">
-                    <div class="word-container">
-                      <span id="word">{{Word}}</span>
-                      <span id="ipa">[{{IPA}}]</span>
+                    <div class="word-header">
+                      <h1 id="word">{{Word}}</h1>
+                      <div class="ipa-container">
+                        <span id="ipa">[{{IPA}}]</span>
+                      </div>
+                    </div>
+                    
+                    <div class="variants-container">
                       {{#Word_Feminine}}
-                        <span class="separator">/</span>
-                        <span id="word-feminine">{{Word_Feminine}}</span>
-                        <span id="ipa-feminine">[{{IPA_Feminine}}]</span>
+                        <span class="variant-badge">
+                          <span class="variant-label">fem</span>
+                          <span class="variant-word">{{Word_Feminine}}</span>
+                          <span class="variant-ipa">[{{IPA_Feminine}}]</span>
+                        </span>
                       {{/Word_Feminine}}
                       {{#Word_Plural}}
-                        <span class="separator">/</span>
-                        <span id="word-plural">{{Word_Plural}}</span>
-                        <span id="ipa-plural">[{{IPA_Plural}}]</span>
+                        <span class="variant-badge">
+                          <span class="variant-label">plur</span>
+                          <span class="variant-word">{{Word_Plural}}</span>
+                          <span class="variant-ipa">[{{IPA_Plural}}]</span>
+                        </span>
                       {{/Word_Plural}}
                     </div>
+
                     <div class="sentence-container">
                       <span id="current-sentence">{{Sentence_1}}</span>
                     </div>
-                    <div class="audio-container">
-                      <audio id="current-audio" controls="" src="{{Audio_1}}" />
+                    
+                    <audio id="current-audio" src="{{Audio_1}}"></audio>
+                    <div class="custom-audio-player">
+                      <button type="button" class="play-btn" id="play-btn" onclick="togglePlay(event)">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                      </button>
+                      <div class="player-progress-bar">
+                        <div class="player-progress-fill" id="player-progress-fill"></div>
+                      </div>
+                      <span class="player-time" id="player-time">0:00</span>
                     </div>
                   </section>
+                  
                   <hr>
+                  
                   <section class="back">
                     <div class="meaning-container">
                       <span id="meaning">{{Meaning}}</span>
@@ -229,21 +359,24 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     <div class="translation-container">
                       <span id="current-translation">{{Translation_1}}</span>
                     </div>
+                    
                     <hr>
+                    
+                    <div class="selector-title">Alternate Examples</div>
                     <div class="radio-container">
                       <input type="radio" id="idx1" name="idx" value="0" onchange="handleRadioChange(this)">
-                      <label for="idx1" onclick="">1</label>
+                      <label for="idx1">1</label>
                       <input type="radio" id="idx2" name="idx" value="1" onchange="handleRadioChange(this)">
-                      <label for="idx2" onclick="">2</label>
+                      <label for="idx2">2</label>
                       <input type="radio" id="idx3" name="idx" value="2" onchange="handleRadioChange(this)">
-                      <label for="idx3" onclick="">3</label>
+                      <label for="idx3">3</label>
                       {{#Sentence_4}}
                         <input type="radio" id="idx4" name="idx" value="3" onchange="handleRadioChange(this)">
-                        <label for="idx4" onclick="">4</label>
+                        <label for="idx4">4</label>
                       {{/Sentence_4}}
                       {{#Sentence_5}}
                         <input type="radio" id="idx5" name="idx" value="4" onchange="handleRadioChange(this)">
-                        <label for="idx5" onclick="">5</label>
+                        <label for="idx5">5</label>
                       {{/Sentence_5}}
                     </div>
                   </section>
@@ -251,25 +384,29 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                 
                 <script>
                 {
-                  const currentAudio = document.getElementById('current-audio')
-                  const currentSentence = document.getElementById('current-sentence')
-                  const currentTranslation = document.getElementById('current-translation')
+                  const audio = document.getElementById('current-audio');
+                  const playBtn = document.getElementById('play-btn');
+                  const progressFill = document.getElementById('player-progress-fill');
+                  const playerTime = document.getElementById('player-time');
+                  const currentSentence = document.getElementById('current-sentence');
+                  const currentTranslation = document.getElementById('current-translation');
                   
-                  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "")
-                  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "")
-                  const translationList = ["{{Translation_1}}", "{{Translation_2}}", "{{Translation_3}}", "{{Translation_4}}", "{{Translation_5}}"].filter((a) => a !== "")
+                  const audioList = ["{{Audio_1}}", "{{Audio_2}}", "{{Audio_3}}", "{{Audio_4}}", "{{Audio_5}}"].filter((a) => a !== "");
+                  const sentenceList = ["{{Sentence_1}}", "{{Sentence_2}}", "{{Sentence_3}}", "{{Sentence_4}}", "{{Sentence_5}}"].filter((a) => a !== "");
+                  const translationList = ["{{Translation_1}}", "{{Translation_2}}", "{{Translation_3}}", "{{Translation_4}}", "{{Translation_5}}"].filter((a) => a !== "");
                   
-                  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length
+                  const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
                   
-                  currentAudio.src = audioList[randomIdx]
-                  currentSentence.innerText = sentenceList[randomIdx]
-                  currentTranslation.innerText = translationList[randomIdx]
+                  audio.src = audioList[randomIdx];
+                  currentSentence.innerText = sentenceList[randomIdx];
+                  currentTranslation.innerText = translationList[randomIdx];
                   
-                  document.getElementById(`idx${randomIdx+1}`).checked = true
+                  const activeRadio = document.getElementById(`idx${randomIdx+1}`);
+                  if (activeRadio) activeRadio.checked = true;
                   
-                  const word = "{{Word}}"
-                  const pos = "{{POS}}"
-                  const gender = "{{Gender}}"
+                  const word = "{{Word}}";
+                  const pos = "{{POS}}";
+                  const gender = "{{Gender}}";
                   
                   if (pos.indexOf('NOM') !== -1) {
                     let displayWord = (gender === 'm' ? "le " : "la ") + word;
@@ -277,136 +414,415 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                     if (vowels.indexOf(word.charAt(0).toLowerCase()) !== -1) {
                       displayWord = "l'" + word;
                     }
-                    document.getElementById('word').innerText = displayWord
+                    document.getElementById('word').innerText = displayWord;
                   }
                   
-                  function handleRadioChange(src) {
-                    currentAudio.src = audioList[src.value]
-                    currentSentence.innerText = sentenceList[src.value]
-                    currentTranslation.innerText = translationList[src.value]
-                
-                    currentAudio.play()
+                  function updateUI() {
+                    const playIcon = playBtn.querySelector('.play-icon');
+                    const pauseIcon = playBtn.querySelector('.pause-icon');
+                    if (audio.paused) {
+                      playIcon.style.display = 'block';
+                      pauseIcon.style.display = 'none';
+                      playBtn.classList.remove('playing');
+                    } else {
+                      playIcon.style.display = 'none';
+                      pauseIcon.style.display = 'block';
+                      playBtn.classList.add('playing');
+                    }
                   }
+                  
+                  window.togglePlay = function(e) {
+                    if (e) e.stopPropagation();
+                    if (audio.paused) {
+                      audio.play();
+                    } else {
+                      audio.pause();
+                    }
+                  };
+                  
+                  audio.addEventListener('play', updateUI);
+                  audio.addEventListener('pause', updateUI);
+                  audio.addEventListener('ended', () => {
+                    updateUI();
+                    if (progressFill) progressFill.style.width = '0%';
+                  });
+                  
+                  audio.addEventListener('timeupdate', () => {
+                    if (audio.duration) {
+                      const pct = (audio.currentTime / audio.duration) * 100;
+                      if (progressFill) progressFill.style.width = pct + '%';
+                      
+                      const min = Math.floor(audio.currentTime / 60);
+                      const sec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+                      if (playerTime) playerTime.innerText = `${min}:${sec}`;
+                    }
+                  });
+                  
+                  const progressBar = document.querySelector('.player-progress-bar');
+                  if (progressBar) {
+                    progressBar.addEventListener('click', (e) => {
+                      e.stopPropagation();
+                      const rect = progressBar.getBoundingClientRect();
+                      const clickX = e.clientX - rect.left;
+                      const width = rect.width;
+                      const percentage = clickX / width;
+                      if (audio.duration) {
+                        audio.currentTime = percentage * audio.duration;
+                      }
+                    });
+                  }
+                  
+                  window.handleRadioChange = function(src) {
+                    audio.src = audioList[src.value];
+                    currentSentence.innerText = sentenceList[src.value];
+                    currentTranslation.innerText = translationList[src.value];
+                    
+                    audio.play().catch(e => console.log("Play error: ", e));
+                  };
                 }
                 </script>
             """),
         },
     ],
     css=inspect.cleandoc("""
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
         :root {
-          --card-bg: #ffffff;
-          --text-primary: #1a1a1a;
-          --text-secondary: #666666;
-          --accent-color: #007aff;
-          --divider: #eeeeee;
-          --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+          --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+          --card-bg: rgba(255, 255, 255, 0.85);
+          --card-border: rgba(255, 255, 255, 0.6);
+          --text-primary: #1e293b;
+          --text-secondary: #64748b;
+          --text-muted: #94a3b8;
+          --accent-color: #6366f1;
+          --accent-hover: #4f46e5;
+          --accent-light: rgba(99, 102, 241, 0.1);
+          --accent-glow: rgba(99, 102, 241, 0.2);
+          --divider: rgba(226, 232, 240, 0.8);
+          --badge-bg: #f1f5f9;
+          --badge-border: #e2e8f0;
+          --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
         }
         
-        .night_mode {
-          --card-bg: #2c2c2e;
-          --text-primary: #ffffff;
-          --text-secondary: #a0a0a0;
-          --accent-color: #0a84ff;
-          --divider: #3e3e40;
-          --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        .night_mode, .nightMode {
+          --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+          --card-bg: rgba(30, 41, 59, 0.75);
+          --card-border: rgba(255, 255, 255, 0.08);
+          --text-primary: #f8fafc;
+          --text-secondary: #cbd5e1;
+          --text-muted: #64748b;
+          --accent-color: #818cf8;
+          --accent-hover: #a5b4fc;
+          --accent-light: rgba(129, 140, 248, 0.15);
+          --accent-glow: rgba(129, 140, 248, 0.3);
+          --divider: rgba(255, 255, 255, 0.08);
+          --badge-bg: rgba(255, 255, 255, 0.05);
+          --badge-border: rgba(255, 255, 255, 0.05);
+          --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
         }
         
         .card {
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          font-size: 18px;
+          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          font-size: 16px;
           text-align: center;
           color: var(--text-primary);
-          background-color: #f2f2f7; /* iOS-like background */
+          background: var(--bg-gradient);
           margin: 0;
-          padding: 20px;
-        }
-        
-        .night_mode.card {
-          background-color: #1c1c1e;
+          padding: 24px 16px;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
         }
         
         .card-content {
-          background-color: var(--card-bg);
-          border-radius: 16px;
+          background: var(--card-bg);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid var(--card-border);
+          border-radius: 24px;
           box-shadow: var(--shadow);
-          padding: 24px;
-          max-width: 500px;
-          margin: 0 auto;
+          padding: 32px 24px;
+          width: 100%;
+          max-width: 460px;
+          box-sizing: border-box;
+          margin: auto;
+          transition: transform 0.2s ease;
+        }
+        
+        /* Meta info */
+        .card-meta {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+        }
+        
+        .rank-badge {
+          font-size: 11px;
+          font-weight: 800;
+          color: var(--accent-color);
+          background: var(--accent-light);
+          padding: 4px 10px;
+          border-radius: 10px;
+          letter-spacing: 0.03em;
+        }
+        
+        .pos-badge {
+          font-size: 10px;
+          font-weight: 800;
+          color: var(--text-secondary);
+          background: var(--badge-bg);
+          border: 1px solid var(--badge-border);
+          padding: 4px 10px;
+          border-radius: 10px;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
         }
         
         /* Header / Word section */
-        .word-container {
-          margin-bottom: 20px;
+        .word-header {
+          margin-bottom: 12px;
         }
         
         #word {
           font-size: 48px;
-          font-weight: 700;
-          display: block;
-          margin-bottom: 4px;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          margin: 0 0 8px 0;
+          color: var(--text-primary);
+          line-height: 1.1;
+        }
+        
+        .ipa-container {
+          display: inline-block;
         }
         
         #ipa {
-          font-size: 24px;
-          color: var(--text-secondary);
           font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-        }
-        
-        .separator {
-          margin: 0 8px;
-          color: var(--divider);
-        }
-        
-        /* Audio section */
-        .audio-container {
-          margin: 16px 0;
-        }
-        
-        audio {
-          width: 100%;
-          height: 40px;
-        }
-        
-        /* Meaning & Examples */
-        .meaning-container {
-          margin: 20px 0;
-          font-size: 48px;
-          font-weight: 700;
-        }
-        
-        .sentence-container {
-          margin: 16px 0 8px 0;
-          font-size: 24px;
-          font-weight: 600;
+          font-size: 18px;
           color: var(--text-secondary);
-          cursor: pointer;
+          background: var(--badge-bg);
+          border: 1px solid var(--badge-border);
+          padding: 4px 12px;
+          border-radius: 12px;
+          font-weight: 500;
         }
         
-        #current-sentence.hidden {
-          filter: blur(12px);
-          opacity: 0.3;
-        }
-        
-        .translation-container {
-          margin-bottom: 24px;
-          font-size: 24px;
-          font-weight: 600;
-          color: var(--text-secondary);
-        }
-        
-        hr {
-          border: 0;
-          border-top: 1px solid var(--divider);
-          margin: 20px 0;
-        }
-        
-        /* Pill Selectors */
-        .radio-container {
+        /* Variants */
+        .variants-container {
           display: flex;
           justify-content: center;
           flex-wrap: wrap;
           gap: 8px;
-          margin-top: 20px;
+          margin-top: 14px;
+          margin-bottom: 24px;
+        }
+        
+        .variant-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: var(--badge-bg);
+          border: 1px solid var(--badge-border);
+          padding: 4px 10px;
+          border-radius: 10px;
+          font-size: 13px;
+          color: var(--text-secondary);
+        }
+        
+        .variant-label {
+          font-weight: 800;
+          text-transform: uppercase;
+          font-size: 9px;
+          letter-spacing: 0.05em;
+          color: var(--text-muted);
+        }
+        
+        .variant-word {
+          font-weight: 700;
+          color: var(--text-primary);
+        }
+        
+        .variant-ipa {
+          font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+          font-size: 11px;
+          color: var(--text-muted);
+        }
+        
+        /* Audio Player */
+        .custom-audio-player {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          background: var(--badge-bg);
+          border: 1px solid var(--badge-border);
+          padding: 10px 14px;
+          border-radius: 16px;
+          margin: 20px 0;
+        }
+        
+        .play-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: none;
+          background: var(--accent-color);
+          color: white;
+          cursor: pointer;
+          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow: 0 4px 12px var(--accent-glow);
+          outline: none;
+          padding: 0;
+        }
+        
+        .play-btn:hover {
+          background: var(--accent-hover);
+          transform: scale(1.05);
+        }
+        
+        .play-btn:active {
+          transform: scale(0.95);
+        }
+        
+        .play-btn svg {
+          width: 16px;
+          height: 16px;
+        }
+        
+        .player-progress-bar {
+          flex: 1;
+          height: 6px;
+          background: var(--divider);
+          border-radius: 3px;
+          position: relative;
+          cursor: pointer;
+          overflow: hidden;
+        }
+        
+        .player-progress-fill {
+          height: 100%;
+          width: 0%;
+          background: var(--accent-color);
+          border-radius: 3px;
+          transition: width 0.1s linear;
+        }
+        
+        .player-time {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--text-secondary);
+          min-width: 32px;
+          text-align: right;
+          font-variant-numeric: tabular-nums;
+        }
+        
+        /* Sentence & Context */
+        .sentence-container {
+          margin: 24px 0 16px 0;
+          padding: 20px 16px;
+          background: var(--badge-bg);
+          border: 1px solid var(--badge-border);
+          border-radius: 18px;
+          cursor: pointer;
+          position: relative;
+          min-height: 64px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s ease;
+          box-sizing: border-box;
+          -webkit-tap-highlight-color: transparent;
+        }
+        
+        .sentence-container:hover {
+          border-color: var(--accent-color);
+          background: var(--accent-light);
+        }
+        
+        #current-sentence {
+          font-size: 20px;
+          font-weight: 700;
+          color: var(--text-primary);
+          line-height: 1.4;
+          transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+        
+        #current-sentence.hidden {
+          filter: blur(8px);
+          opacity: 0.15;
+          user-select: none;
+          pointer-events: none;
+        }
+        
+        .sentence-hint {
+          position: absolute;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--accent-color);
+          transition: opacity 0.2s ease;
+        }
+        
+        .sentence-hint svg {
+          width: 16px;
+          height: 16px;
+        }
+        
+        /* Back section */
+        .meaning-container {
+          margin: 24px 0 8px 0;
+        }
+        
+        #meaning {
+          font-size: 32px;
+          font-weight: 800;
+          color: var(--accent-color);
+          letter-spacing: -0.02em;
+        }
+        
+        .translation-container {
+          margin-bottom: 24px;
+        }
+        
+        #current-translation {
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--text-secondary);
+          line-height: 1.4;
+        }
+        
+        hr {
+          border: 0;
+          height: 1px;
+          background: linear-gradient(to right, transparent, var(--divider), transparent);
+          margin: 24px 0;
+        }
+        
+        /* Tabs / Segmented Control */
+        .selector-title {
+          font-size: 10px;
+          font-weight: 800;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 12px;
+        }
+        
+        .radio-container {
+          display: inline-flex;
+          background: var(--badge-bg);
+          border: 1px solid var(--badge-border);
+          padding: 4px;
+          border-radius: 14px;
+          gap: 4px;
+          margin-top: 8px;
         }
         
         .radio-container input[type="radio"] {
@@ -414,27 +830,29 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         }
         
         .radio-container label {
-          padding: 8px 16px;
-          font-size: 20px;
-          font-weight: 600;
-          border-radius: 20px;
-          background-color: var(--card-bg);
-          border: 1px solid var(--divider);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 38px;
+          height: 34px;
+          font-size: 14px;
+          font-weight: 700;
+          border-radius: 10px;
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
           color: var(--text-secondary);
           -webkit-tap-highlight-color: transparent;
         }
         
         .radio-container input[type="radio"]:checked + label {
-          background-color: var(--accent-color);
-          color: white;
-          border-color: var(--accent-color);
-          box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+          background: var(--card-bg);
+          color: var(--accent-color);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
         }
         
         .radio-container label:hover {
-          background-color: var(--divider);
+          color: var(--text-primary);
+          background: rgba(255, 255, 255, 0.03);
         }
      """),
 )
@@ -454,54 +872,61 @@ def parse_lexicon(file_path, limit=1000):
             data_map[key] = row
 
     # for some reason, OpenLexicon doesn't handle lemmes of non-pure ADJ type. so do it manually
-    data_map["ma_ADJ:pos"]["Lexique4__Lemme"] = "mon"
-    data_map["mes_ADJ:pos"]["Lexique4__Lemme"] = "mon"
-    data_map["nos_ADJ:pos"]["Lexique4__Lemme"] = "notre"
-    data_map["ta_ADJ:pos"]["Lexique4__Lemme"] = "ton"
-    data_map["tes_ADJ:pos"]["Lexique4__Lemme"] = "ton"
-    data_map["vos_ADJ:pos"]["Lexique4__Lemme"] = "votre"
-    data_map["sa_ADJ:pos"]["Lexique4__Lemme"] = "son"
-    data_map["ses_ADJ:pos"]["Lexique4__Lemme"] = "son"
-    data_map["leurs_ADJ:pos"]["Lexique4__Lemme"] = "leur"
-    data_map["mienne_ADJ:pos"]["Lexique4__Lemme"] = "mien"
-    data_map["miens_ADJ:pos"]["Lexique4__Lemme"] = "mien"
-    data_map["miennes_ADJ:pos"]["Lexique4__Lemme"] = "mien"
-    data_map["tienne_ADJ:pos"]["Lexique4__Lemme"] = "tien"
-    data_map["tiens_ADJ:pos"]["Lexique4__Lemme"] = "tien"
-    data_map["tiennes_ADJ:pos"]["Lexique4__Lemme"] = "tien"
-    data_map["sienne_ADJ:pos"]["Lexique4__Lemme"] = "sien"
-    data_map["siens_ADJ:pos"]["Lexique4__Lemme"] = "sien"
-    data_map["siennes_ADJ:pos"]["Lexique4__Lemme"] = "sien"
-    data_map["nôtres_ADJ:pos"]["Lexique4__Lemme"] = "nôtre"
-    data_map["vôtres_ADJ:pos"]["Lexique4__Lemme"] = "vôtre"
-    data_map["une_ART:ind"]["Lexique4__Lemme"] = "un"
-    data_map["une_ADJ:num"]["Lexique4__Lemme"] = "un"
-    data_map["cents_ADJ:num"]["Lexique4__Lemme"] = "cent"
-    data_map["tels_ADJ:ind"]["Lexique4__Lemme"] = "tel"
-    data_map["telle_ADJ:ind"]["Lexique4__Lemme"] = "tel"
-    data_map["telles_ADJ:ind"]["Lexique4__Lemme"] = "tel"
-    data_map["quelle_ADJ:int"]["Lexique4__Lemme"] = "quel"
-    data_map["quels_ADJ:int"]["Lexique4__Lemme"] = "quel"
-    data_map["quelles_ADJ:int"]["Lexique4__Lemme"] = "quel"
-    data_map["nulle_ADJ:ind"]["Lexique4__Lemme"] = "nul"
-    data_map["nuls_ADJ:ind"]["Lexique4__Lemme"] = "nul"
-    data_map["nulles_ADJ:ind"]["Lexique4__Lemme"] = "nul"
-    data_map["aucune_ADJ:ind"]["Lexique4__Lemme"] = "aucun"
-    data_map["aucus_ADJ:ind"]["Lexique4__Lemme"] = "aucun"
-    data_map["aucunes_ADJ:ind"]["Lexique4__Lemme"] = "aucun"
-    data_map["certaine_ADJ:ind"]["Lexique4__Lemme"] = "certain"
-    data_map["certains_ADJ:ind"]["Lexique4__Lemme"] = "certain"
-    data_map["certaines_ADJ:ind"]["Lexique4__Lemme"] = "certain"
-    data_map["mainte_ADJ:ind"]["Lexique4__Lemme"] = "maint"
-    data_map["maints_ADJ:ind"]["Lexique4__Lemme"] = "maint"
-    data_map["maintes_ADJ:ind"]["Lexique4__Lemme"] = "maint"
-    data_map["toute_ADJ:ind"]["Lexique4__Lemme"] = "tout"
-    data_map["tous_ADJ:ind"]["Lexique4__Lemme"] = "tout"
-    data_map["toutes_ADJ:ind"]["Lexique4__Lemme"] = "tout"
-    data_map["diverses_ADJ:ind"]["Lexique4__Lemme"] = "divers"
-    data_map["ces_ADJ:dem"]["Lexique4__Lemme"] = "ce"
-    data_map["cet_ADJ:dem"]["Lexique4__Lemme"] = "ce"
-    data_map["cette_ADJ:dem"]["Lexique4__Lemme"] = "ce"
+    known_derivatives = [
+        {"key": "ma_ADJ:pos", "lemme": "mon"},
+        {"key": "mes_ADJ:pos", "lemme": "mon"},
+        {"key": "nos_ADJ:pos", "lemme": "notre"},
+        {"key": "ta_ADJ:pos", "lemme": "ton"},
+        {"key": "tes_ADJ:pos", "lemme": "ton"},
+        {"key": "vos_ADJ:pos", "lemme": "votre"},
+        {"key": "sa_ADJ:pos", "lemme": "son"},
+        {"key": "ses_ADJ:pos", "lemme": "son"},
+        {"key": "leurs_ADJ:pos", "lemme": "leur"},
+        {"key": "mienne_ADJ:pos", "lemme": "mien"},
+        {"key": "miens_ADJ:pos", "lemme": "mien"},
+        {"key": "miennes_ADJ:pos", "lemme": "mien"},
+        {"key": "tienne_ADJ:pos", "lemme": "tien"},
+        {"key": "tiens_ADJ:pos", "lemme": "tien"},
+        {"key": "tiennes_ADJ:pos", "lemme": "tien"},
+        {"key": "sienne_ADJ:pos", "lemme": "sien"},
+        {"key": "siens_ADJ:pos", "lemme": "sien"},
+        {"key": "siennes_ADJ:pos", "lemme": "sien"},
+        {"key": "une_ART:ind", "lemme": "un"},
+        {"key": "une_ADJ:num", "lemme": "un"},
+        {"key": "cents_ADJ:num", "lemme": "cent"},
+        {"key": "tels_ADJ:ind", "lemme": "tel"},
+        {"key": "telle_ADJ:ind", "lemme": "tel"},
+        {"key": "telles_ADJ:ind", "lemme": "tel"},
+        {"key": "quelle_ADJ:int", "lemme": "quel"},
+        {"key": "quels_ADJ:int", "lemme": "quel"},
+        {"key": "quelles_ADJ:int", "lemme": "quel"},
+        {"key": "nulle_ADJ:ind", "lemme": "nul"},
+        {"key": "nuls_ADJ:ind", "lemme": "nul"},
+        {"key": "nulles_ADJ:ind", "lemme": "nul"},
+        {"key": "aucune_ADJ:ind", "lemme": "aucun"},
+        {"key": "aucuns_ADJ:ind", "lemme": "aucun"},
+        {"key": "aucunes_ADJ:ind", "lemme": "aucun"},
+        {"key": "certaine_ADJ:ind", "lemme": "certain"},
+        {"key": "certains_ADJ:ind", "lemme": "certain"},
+        {"key": "certaines_ADJ:ind", "lemme": "certain"},
+        {"key": "mainte_ADJ:ind", "lemme": "maint"},
+        {"key": "maints_ADJ:ind", "lemme": "maint"},
+        {"key": "maintes_ADJ:ind", "lemme": "maint"},
+        {"key": "toute_ADJ:ind", "lemme": "tout"},
+        {"key": "tous_ADJ:ind", "lemme": "tout"},
+        {"key": "toutes_ADJ:ind", "lemme": "tout"},
+        {"key": "diverses_ADJ:ind", "lemme": "divers"},
+        {"key": "ces_ADJ:dem", "lemme": "ce"},
+        {"key": "cet_ADJ:dem", "lemme": "ce"},
+        {"key": "cette_ADJ:dem", "lemme": "ce"}
+    ]
+    for derivative in known_derivatives:
+        key = derivative["key"]
+        lemme = derivative["lemme"]
+        if key in data_map:
+            data_map[key]["Lexique4__Lemme"] = lemme
+        else:
+            print(key, lemme)
 
     for key, v in list(data_map.items()):
         if v["ortho"] != v["Lexique4__Lemme"]:
@@ -516,9 +941,7 @@ def parse_lexicon(file_path, limit=1000):
         for v in data_map.values()
         if "'" not in v["ortho"]
         and v["ortho"] == v["Lexique4__Lemme"]  # skip derivatives
-        and len(v["ortho"]) != 1
-        or f"{v['ortho']}_{v['Lexique4__Cgram']}"
-        in ["à_PRE", "a_AUX", "y_PRO:per", "ô_NOM"]  # skip garbage
+        and (len(v["ortho"]) != 1 or f"{v['ortho']}_{v['Lexique4__Cgram']}" in ["à_PRE", "a_VER", "a_AUX", "y_PRO:per", "ô_NOM"])  # skip garbage
         and v["Lexique4__Cgram"] != "AUX"  # skip past compound
     ]
     filtered.sort(key=lambda x: x["freq"], reverse=True)
@@ -564,6 +987,8 @@ def phase_text_preparation(words_progress, global_state, limit):
         derivatives_info = ""
         fem_form_hint = ""
         fem_ipa_hint = ""
+        plu_form_hint = ""
+        plu_ipa_hint = ""
         if word_info.get("derivatives"):
             sorted_derivs = sorted(
                 word_info["derivatives"], key=lambda x: x["freq"], reverse=True
@@ -582,7 +1007,11 @@ def phase_text_preparation(words_progress, global_state, limit):
                     ):
                         fem_form_hint = d["ortho"]
                         fem_ipa_hint = d["Lexique4__Phono_IPA"]
-                        break
+                    if (
+                        d.get("Lexique4__Genre") == "p"
+                    ):
+                        plu_form_hint = d["ortho"]
+                        plu_ipa_hint = d["Lexique4__Phono_IPA"]
 
         prompt = inspect.cleandoc(f"""
             Target Word: {word_info["ortho"]}
@@ -590,6 +1019,8 @@ def phase_text_preparation(words_progress, global_state, limit):
             Word variants: {derivatives_info}
             Feminine form hint: {fem_form_hint}
             Feminine IPA hint: {fem_ipa_hint}
+            Plural form hint: {plu_form_hint}
+            Plural IPA hint: {plu_ipa_hint}
 
             Task: Generate content for a language learning card.
 
@@ -653,7 +1084,7 @@ def phase_text_polling(words_progress, global_state, progress_file, full_progres
                     key = res.metadata.get("key")
                     val = json.loads(res.response.text)
                     if key in words_progress:
-                        words_progress[key].update(val)
+                        words_progress[key].update({k: v for k, v in val.items() if v is not None})
                     else:
                         print(f"unknown key: {key}")
                 except Exception as e:
@@ -689,13 +1120,13 @@ def phase_audio_preparation(words_progress, global_state):
             continue
 
         # Check if this word still needs audio
-        needs_audio = any(ex["audio"] is None for ex in data["examples"])
+        needs_audio = any(ex.get("audio") is None for ex in data["examples"])
         if not needs_audio:
             continue
 
         processed_count += 1
         for i, ex in enumerate(data["examples"]):
-            if ex["audio"] is not None:
+            if ex.get("audio") is not None:
                 continue
 
             prompt = inspect.cleandoc(f"""
@@ -892,10 +1323,26 @@ def process_pipeline():
 
     # Determine starting phase: if we have a persisted polling phase, use it.
     # Otherwise, start from text_preparation.
-    phase = global_state.get("phase", "text_preparation")
+    phase = global_state.get("phase")
+    if phase is None:
+        phase = "text_preparation"
 
     try:
         while True:
+            if phase == "text_preparation":
+                if phase_text_preparation(words_progress, global_state, limit):
+                    # Save state (including phase="text_polling" set inside the function)
+                    phase = "text_polling"
+                else:
+                    phase = "audio_preparation"
+
+                full_progress["global_state"] = global_state
+                full_progress["words"] = {k: v for k, v in sorted(words_progress.items(), key=lambda item: item[1]["ranking"])}
+                with open(progress_file, "w") as f:
+                    json.dump(full_progress, f, indent=2, ensure_ascii=False)
+
+                continue
+
             if phase == "text_polling":
                 if phase_text_polling(
                     words_progress, global_state, progress_file, full_progress
@@ -905,23 +1352,10 @@ def process_pipeline():
                     phase = "text_preparation"
                 continue
 
-            if phase == "text_preparation":
-                if phase_text_preparation(words_progress, global_state, limit):
-                    # Save state (including phase="text_polling" set inside the function)
-                    full_progress["global_state"] = global_state
-                    full_progress["words"] = words_progress
-                    with open(progress_file, "w") as f:
-                        json.dump(full_progress, f, indent=2, ensure_ascii=False)
-                    phase = "text_polling"
-                else:
-                    phase = "audio_preparation"
-                continue
-
             if phase == "audio_preparation":
                 if phase_audio_preparation(words_progress, global_state):
                     # Save state (including phase="audio_polling" set inside the function)
                     full_progress["global_state"] = global_state
-                    full_progress["words"] = words_progress
                     with open(progress_file, "w") as f:
                         json.dump(full_progress, f, indent=2, ensure_ascii=False)
                     phase = "audio_polling"
