@@ -398,16 +398,16 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                           </svg>
                         </button>
                       </div>
-                      <div class="sentence-divider"></div>
-                      <div class="translation-row">
-                        <span id="current-translation">{{Translation_1}}</span>
-                      </div>
                     </div>
                   </section>
                   
                   <hr>
                   
                   <section class="back">
+                    <div class="translation-block">
+                      <span id="current-translation">{{Translation_1}}</span>
+                    </div>
+                    
                     <div class="selector-title">Alternate Examples</div>
                     <div class="radio-container">
                       <input type="radio" id="idx1" name="idx" value="0">
@@ -822,16 +822,20 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           height: 16px;
         }
         
-        .sentence-divider {
-          height: 1px;
-          background: var(--divider);
-          margin: 12px 0;
+        .translation-block {
+          background: var(--accent-light);
+          border: 1px dashed var(--accent-color);
+          border-radius: 16px;
+          padding: 12px 16px;
+          margin-bottom: 20px;
+          text-align: left;
+          box-sizing: border-box;
         }
         
-        .translation-row {
-          font-size: 14px;
+        #current-translation {
+          font-size: 15px;
           font-weight: 600;
-          color: var(--text-secondary);
+          color: var(--accent-color);
           line-height: 1.4;
         }
         
