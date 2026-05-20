@@ -833,8 +833,8 @@ FRENCH_CHUNK_MODEL = genanki.Model(
         }
         
         #current-translation {
-          font-size: 15px;
-          font-weight: 600;
+          font-size: 18px;
+          font-weight: 700;
           color: var(--accent-color);
           line-height: 1.4;
         }
