@@ -145,23 +145,23 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   
                   <section class="front">
                     {{#Word_Feminine}}
-                      <!-- Multi-word layout (Masc + Fem + optional Plur) -->
-                      <div class="words-list">
-                        <div class="word-row">
-                          <span class="word-row-label">masc</span>
-                          <span class="word-row-value">{{Word}}</span>
-                          <span class="word-row-ipa">[{{IPA}}]</span>
+                      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
+                      <div class="words-inline-container">
+                        <div class="word-col">
+                          <span class="word-col-label">masc</span>
+                          <span class="word-col-value">{{Word}}</span>
+                          <span class="word-col-ipa">[{{IPA}}]</span>
                         </div>
-                        <div class="word-row">
-                          <span class="word-row-label">fem</span>
-                          <span class="word-row-value">{{Word_Feminine}}</span>
-                          <span class="word-row-ipa">[{{IPA_Feminine}}]</span>
+                        <div class="word-col">
+                          <span class="word-col-label">fem</span>
+                          <span class="word-col-value">{{Word_Feminine}}</span>
+                          <span class="word-col-ipa">[{{IPA_Feminine}}]</span>
                         </div>
                         {{#Word_Plural}}
-                          <div class="word-row">
-                            <span class="word-row-label">plur</span>
-                            <span class="word-row-value">{{Word_Plural}}</span>
-                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          <div class="word-col">
+                            <span class="word-col-label">plur</span>
+                            <span class="word-col-value">{{Word_Plural}}</span>
+                            <span class="word-col-ipa">[{{IPA_Plural}}]</span>
                           </div>
                         {{/Word_Plural}}
                       </div>
@@ -169,17 +169,17 @@ FRENCH_CHUNK_MODEL = genanki.Model(
 
                     {{^Word_Feminine}}
                       {{#Word_Plural}}
-                        <!-- Multi-word layout (Sing + Plur) -->
-                        <div class="words-list">
-                          <div class="word-row">
-                            <span class="word-row-label">sing</span>
-                            <span class="word-row-value">{{Word}}</span>
-                            <span class="word-row-ipa">[{{IPA}}]</span>
+                        <!-- Compact horizontal layout (Sing + Plur) -->
+                        <div class="words-inline-container">
+                          <div class="word-col">
+                            <span class="word-col-label">sing</span>
+                            <span class="word-col-value">{{Word}}</span>
+                            <span class="word-col-ipa">[{{IPA}}]</span>
                           </div>
-                          <div class="word-row">
-                            <span class="word-row-label">plur</span>
-                            <span class="word-row-value">{{Word_Plural}}</span>
-                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          <div class="word-col">
+                            <span class="word-col-label">plur</span>
+                            <span class="word-col-value">{{Word_Plural}}</span>
+                            <span class="word-col-ipa">[{{IPA_Plural}}]</span>
                           </div>
                         </div>
                       {{/Word_Plural}}
@@ -247,14 +247,14 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const pos = "{{POS}}";
                   const gender = "{{Gender}}";
                   
-                  const wordRows = cardContent.querySelectorAll('.word-row');
+                  const wordCols = cardContent.querySelectorAll('.word-col');
                   const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
                   
                   if (pos.indexOf('NOM') !== -1) {
-                    if (wordRows.length > 0) {
-                      wordRows.forEach(row => {
-                        const labelEl = row.querySelector('.word-row-label');
-                        const valueEl = row.querySelector('.word-row-value');
+                    if (wordCols.length > 0) {
+                      wordCols.forEach(col => {
+                        const labelEl = col.querySelector('.word-col-label');
+                        const valueEl = col.querySelector('.word-col-value');
                         if (labelEl && valueEl) {
                           const label = labelEl.innerText.trim();
                           const val = valueEl.innerText.trim();
@@ -364,23 +364,23 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   
                   <section class="front">
                     {{#Word_Feminine}}
-                      <!-- Multi-word layout (Masc + Fem + optional Plur) -->
-                      <div class="words-list">
-                        <div class="word-row">
-                          <span class="word-row-label">masc</span>
-                          <span class="word-row-value">{{Word}}</span>
-                          <span class="word-row-ipa">[{{IPA}}]</span>
+                      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
+                      <div class="words-inline-container">
+                        <div class="word-col">
+                          <span class="word-col-label">masc</span>
+                          <span class="word-col-value">{{Word}}</span>
+                          <span class="word-col-ipa">[{{IPA}}]</span>
                         </div>
-                        <div class="word-row">
-                          <span class="word-row-label">fem</span>
-                          <span class="word-row-value">{{Word_Feminine}}</span>
-                          <span class="word-row-ipa">[{{IPA_Feminine}}]</span>
+                        <div class="word-col">
+                          <span class="word-col-label">fem</span>
+                          <span class="word-col-value">{{Word_Feminine}}</span>
+                          <span class="word-col-ipa">[{{IPA_Feminine}}]</span>
                         </div>
                         {{#Word_Plural}}
-                          <div class="word-row">
-                            <span class="word-row-label">plur</span>
-                            <span class="word-row-value">{{Word_Plural}}</span>
-                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          <div class="word-col">
+                            <span class="word-col-label">plur</span>
+                            <span class="word-col-value">{{Word_Plural}}</span>
+                            <span class="word-col-ipa">[{{IPA_Plural}}]</span>
                           </div>
                         {{/Word_Plural}}
                       </div>
@@ -388,17 +388,17 @@ FRENCH_CHUNK_MODEL = genanki.Model(
 
                     {{^Word_Feminine}}
                       {{#Word_Plural}}
-                        <!-- Multi-word layout (Sing + Plur) -->
-                        <div class="words-list">
-                          <div class="word-row">
-                            <span class="word-row-label">sing</span>
-                            <span class="word-row-value">{{Word}}</span>
-                            <span class="word-row-ipa">[{{IPA}}]</span>
+                        <!-- Compact horizontal layout (Sing + Plur) -->
+                        <div class="words-inline-container">
+                          <div class="word-col">
+                            <span class="word-col-label">sing</span>
+                            <span class="word-col-value">{{Word}}</span>
+                            <span class="word-col-ipa">[{{IPA}}]</span>
                           </div>
-                          <div class="word-row">
-                            <span class="word-row-label">plur</span>
-                            <span class="word-row-value">{{Word_Plural}}</span>
-                            <span class="word-row-ipa">[{{IPA_Plural}}]</span>
+                          <div class="word-col">
+                            <span class="word-col-label">plur</span>
+                            <span class="word-col-value">{{Word_Plural}}</span>
+                            <span class="word-col-ipa">[{{IPA_Plural}}]</span>
                           </div>
                         </div>
                       {{/Word_Plural}}
@@ -494,14 +494,14 @@ FRENCH_CHUNK_MODEL = genanki.Model(
                   const pos = "{{POS}}";
                   const gender = "{{Gender}}";
                   
-                  const wordRows = cardContent.querySelectorAll('.word-row');
+                  const wordCols = cardContent.querySelectorAll('.word-col');
                   const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
                   
                   if (pos.indexOf('NOM') !== -1) {
-                    if (wordRows.length > 0) {
-                      wordRows.forEach(row => {
-                        const labelEl = row.querySelector('.word-row-label');
-                        const valueEl = row.querySelector('.word-row-value');
+                    if (wordCols.length > 0) {
+                      wordCols.forEach(col => {
+                        const labelEl = col.querySelector('.word-col-label');
+                        const valueEl = col.querySelector('.word-col-value');
                         if (labelEl && valueEl) {
                           const label = labelEl.innerText.trim();
                           const val = valueEl.innerText.trim();
@@ -730,70 +730,63 @@ FRENCH_CHUNK_MODEL = genanki.Model(
           font-weight: 500;
         }
         
-        /* Multi-word list layout */
-        .words-list {
+        /* Compact Horizontal Multi-word layout */
+        .words-inline-container {
           display: flex;
-          flex-direction: column;
-          gap: 12px;
+          justify-content: center;
           align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
           margin-top: 10px;
           margin-bottom: 24px;
         }
         
-        .word-row {
-          display: flex;
+        .word-col {
+          display: inline-flex;
           align-items: center;
-          gap: 12px;
+          gap: 8px;
           background: var(--badge-bg);
           border: 1px solid var(--badge-border);
-          padding: 8px 16px;
-          border-radius: 16px;
-          min-width: 280px;
-          justify-content: flex-start;
+          padding: 6px 12px;
+          border-radius: 12px;
           transition: all 0.2s ease;
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
           box-sizing: border-box;
         }
         
-        .night_mode .word-row, .nightMode .word-row {
+        .night_mode .word-col, .nightMode .word-col {
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
         
-        .word-row:hover {
+        .word-col:hover {
           border-color: var(--accent-color);
           background: var(--accent-light);
-          transform: translateY(-1px);
         }
         
-        .word-row-label {
-          font-size: 10px;
+        .word-col-label {
+          font-size: 8px;
           font-weight: 800;
           text-transform: uppercase;
           color: var(--accent-color);
           background: var(--accent-light);
-          padding: 4px 8px;
-          border-radius: 8px;
+          padding: 2px 5px;
+          border-radius: 4px;
           letter-spacing: 0.05em;
-          min-width: 36px;
+          min-width: 28px;
           text-align: center;
         }
         
-        .word-row-value {
-          font-size: 24px;
+        .word-col-value {
+          font-size: 18px;
           font-weight: 800;
           color: var(--text-primary);
           letter-spacing: -0.02em;
         }
         
-        .word-row-ipa {
+        .word-col-ipa {
           font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-          font-size: 14px;
+          font-size: 11px;
           color: var(--text-secondary);
-          margin-left: auto;
-          background: var(--card-bg);
-          padding: 2px 8px;
-          border-radius: 8px;
-          border: 1px solid var(--divider);
         }
         
         /* Audio Player */
