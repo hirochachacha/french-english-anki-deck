@@ -126,8 +126,6 @@
   background: var(--bg-gradient);
   margin: 0;
   padding: 24px 16px;
-  min-height: 100vh;
-  display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
@@ -142,7 +140,6 @@
   box-shadow: var(--shadow);
   padding: 32px 24px;
   width: 100%;
-  max-width: 460px;
   box-sizing: border-box;
   margin: auto;
   transition: transform 0.2s ease;
@@ -410,13 +407,15 @@ hr {
 }
 
 .radio-container {
-  display: inline-flex;
+  display: flex;
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
   padding: 4px;
   border-radius: 14px;
   gap: 4px;
   margin-top: 8px;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .radio-container input[type="radio"] {
@@ -429,7 +428,7 @@ hr {
   justify-content: center;
   min-width: 38px;
   height: 34px;
-  font-size: 14px;
+  font-size: 24px;
   font-weight: 700;
   border-radius: 10px;
   cursor: pointer;
@@ -511,7 +510,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence" class="hidden">C'est mon livre.</span>
+          <span id="current-sentence" class="hidden">C'est ma maison.</span>
           <div class="sentence-hint" id="sentence-hint">
             <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -532,7 +531,7 @@ hr {
       </div>
     </div>
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
   </section>
 
   <script>
@@ -542,8 +541,8 @@ hr {
   const playBtn = cardContent.querySelector('#play-btn');
   const currentSentence = cardContent.querySelector('#current-sentence');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est mon livre.", "Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -681,7 +680,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence" class="hidden">C'est mon livre.</span>
+          <span id="current-sentence" class="hidden">C'est ma maison.</span>
           <div class="sentence-hint" id="sentence-hint">
             <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -702,7 +701,7 @@ hr {
       </div>
     </div>
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
   </section>
 
   <script>
@@ -712,8 +711,8 @@ hr {
   const playBtn = cardContent.querySelector('#play-btn');
   const currentSentence = cardContent.querySelector('#current-sentence');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est mon livre.", "Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -851,7 +850,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence">C'est mon livre.</span>
+          <span id="current-sentence">C'est ma maison.</span>
         </div>
         
         <button type="button" class="play-btn" id="play-btn">
@@ -864,27 +863,27 @@ hr {
         </button>
       </div>
     </div>
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
   </section>
   
   <hr>
   
   <section class="back">
     <div class="translation-block">
-      <span id="current-translation">It is my book.</span>
+      <span id="current-translation">It is my house.</span>
     </div>
     
     <div class="selector-title">Alternate Examples</div>
     <div class="radio-container">
       <input type="radio" id="idx_a_light_1" name="idx_a_light" value="0">
-      <label for="idx_a_light_1">1</label>
+      <label for="idx_a_light_1" onclick="">1</label>
       <input type="radio" id="idx_a_light_2" name="idx_a_light" value="1">
-      <label for="idx_a_light_2">2</label>
+      <label for="idx_a_light_2" onclick="">2</label>
       <input type="radio" id="idx_a_light_3" name="idx_a_light" value="2">
-      <label for="idx_a_light_3">3</label>
+      <label for="idx_a_light_3" onclick="">3</label>
       
         <input type="radio" id="idx_a_light_4" name="idx_a_light" value="3">
-        <label for="idx_a_light_4">4</label>
+        <label for="idx_a_light_4" onclick="">4</label>
       
       
     </div>
@@ -898,9 +897,9 @@ hr {
   const currentSentence = cardContent.querySelector('#current-sentence');
   const currentTranslation = cardContent.querySelector('#current-translation');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est mon livre.", "Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", ""].filter((a) => a !== "");
-  const translationList = ["It is my book.", "Where is my bag?", "Here is my car.", "It is my house.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
+  const translationList = ["It is my house.", "Here is my car.", "Where is my bag?", "It is my book.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -983,7 +982,7 @@ hr {
   if (radioContainer) {
     const radios = radioContainer.querySelectorAll('input[type="radio"]');
     radios.forEach(radio => {
-      radio.addEventListener('change', (e) => {
+      radio.addEventListener('click', (e) => {
         const val = parseInt(e.target.value);
         audio.src = audioList[val];
         currentSentence.innerText = sentenceList[val];
@@ -1040,7 +1039,7 @@ hr {
     <div class="sentence-block">
       <div class="sentence-row">
         <div class="sentence-text-container">
-          <span id="current-sentence">C'est mon livre.</span>
+          <span id="current-sentence">C'est ma maison.</span>
         </div>
         
         <button type="button" class="play-btn" id="play-btn">
@@ -1053,27 +1052,27 @@ hr {
         </button>
       </div>
     </div>
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_0.mp3"></audio>
+    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
   </section>
   
   <hr>
   
   <section class="back">
     <div class="translation-block">
-      <span id="current-translation">It is my book.</span>
+      <span id="current-translation">It is my house.</span>
     </div>
     
     <div class="selector-title">Alternate Examples</div>
     <div class="radio-container">
       <input type="radio" id="idx_a_dark_1" name="idx_a_dark" value="0">
-      <label for="idx_a_dark_1">1</label>
+      <label for="idx_a_dark_1" onclick="">1</label>
       <input type="radio" id="idx_a_dark_2" name="idx_a_dark" value="1">
-      <label for="idx_a_dark_2">2</label>
+      <label for="idx_a_dark_2" onclick="">2</label>
       <input type="radio" id="idx_a_dark_3" name="idx_a_dark" value="2">
-      <label for="idx_a_dark_3">3</label>
+      <label for="idx_a_dark_3" onclick="">3</label>
       
         <input type="radio" id="idx_a_dark_4" name="idx_a_dark" value="3">
-        <label for="idx_a_dark_4">4</label>
+        <label for="idx_a_dark_4" onclick="">4</label>
       
       
     </div>
@@ -1087,9 +1086,9 @@ hr {
   const currentSentence = cardContent.querySelector('#current-sentence');
   const currentTranslation = cardContent.querySelector('#current-translation');
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_0.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_3.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est mon livre.", "Où est mon sac ?", "Voici ma voiture.", "C'est ma maison.", ""].filter((a) => a !== "");
-  const translationList = ["It is my book.", "Where is my bag?", "Here is my car.", "It is my house.", ""].filter((a) => a !== "");
+  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
+  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
+  const translationList = ["It is my house.", "Here is my car.", "Where is my bag?", "It is my book.", ""].filter((a) => a !== "");
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -1172,7 +1171,7 @@ hr {
   if (radioContainer) {
     const radios = radioContainer.querySelectorAll('input[type="radio"]');
     radios.forEach(radio => {
-      radio.addEventListener('change', (e) => {
+      radio.addEventListener('click', (e) => {
         const val = parseInt(e.target.value);
         audio.src = audioList[val];
         currentSentence.innerText = sentenceList[val];

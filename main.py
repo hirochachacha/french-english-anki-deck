@@ -413,18 +413,18 @@ MODEL = genanki.Model(
                     <div class="selector-title">Alternate Examples</div>
                     <div class="radio-container">
                       <input type="radio" id="idx1" name="idx" value="0">
-                      <label for="idx1">1</label>
+                      <label for="idx1" onclick="">1</label>
                       <input type="radio" id="idx2" name="idx" value="1">
-                      <label for="idx2">2</label>
+                      <label for="idx2" onclick="">2</label>
                       <input type="radio" id="idx3" name="idx" value="2">
-                      <label for="idx3">3</label>
+                      <label for="idx3" onclick="">3</label>
                       {{#Sentence_4}}
                         <input type="radio" id="idx4" name="idx" value="3">
-                        <label for="idx4">4</label>
+                        <label for="idx4" onclick="">4</label>
                       {{/Sentence_4}}
                       {{#Sentence_5}}
                         <input type="radio" id="idx5" name="idx" value="4">
-                        <label for="idx5">5</label>
+                        <label for="idx5" onclick="">5</label>
                       {{/Sentence_5}}
                     </div>
                   </section>
@@ -522,7 +522,7 @@ MODEL = genanki.Model(
                   if (radioContainer) {
                     const radios = radioContainer.querySelectorAll('input[type="radio"]');
                     radios.forEach(radio => {
-                      radio.addEventListener('change', (e) => {
+                      radio.addEventListener('click', (e) => {
                         const val = parseInt(e.target.value);
                         audio.src = audioList[val];
                         currentSentence.innerText = sentenceList[val];
@@ -582,8 +582,6 @@ MODEL = genanki.Model(
           background: var(--bg-gradient);
           margin: 0;
           padding: 24px 16px;
-          min-height: 100vh;
-          display: flex;
           align-items: center;
           justify-content: center;
           box-sizing: border-box;
@@ -598,7 +596,6 @@ MODEL = genanki.Model(
           box-shadow: var(--shadow);
           padding: 32px 24px;
           width: 100%;
-          max-width: 460px;
           box-sizing: border-box;
           margin: auto;
           transition: transform 0.2s ease;
@@ -866,13 +863,15 @@ MODEL = genanki.Model(
         }
         
         .radio-container {
-          display: inline-flex;
+          display: flex;
           background: var(--badge-bg);
           border: 1px solid var(--badge-border);
           padding: 4px;
           border-radius: 14px;
           gap: 4px;
           margin-top: 8px;
+          justify-content: space-between;
+          width: 100%;
         }
         
         .radio-container input[type="radio"] {
@@ -885,7 +884,7 @@ MODEL = genanki.Model(
           justify-content: center;
           min-width: 38px;
           height: 34px;
-          font-size: 14px;
+          font-size: 24px;
           font-weight: 700;
           border-radius: 10px;
           cursor: pointer;
