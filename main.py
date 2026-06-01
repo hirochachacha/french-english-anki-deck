@@ -138,7 +138,7 @@ MODEL = genanki.Model(
         {
             "name": "Listening Randomizer",
             "qfmt": inspect.cleandoc("""
-                <main class="card-content">
+                <main class="card-content question">
                   <div class="card-meta">
                     <span class="rank-badge">Rank #{{Ranking}}</span>
                     <span class="pos-badge">{{POS}}</span>
@@ -326,7 +326,7 @@ MODEL = genanki.Model(
                 </main>
             """),
             "afmt": inspect.cleandoc("""
-                <main class="card-content">
+                <main class="card-content answer">
                   <div class="card-meta">
                     <span class="rank-badge">Rank #{{Ranking}}</span>
                     <span class="pos-badge">{{POS}}</span>
@@ -410,22 +410,24 @@ MODEL = genanki.Model(
                       <span id="current-translation">{{Translation_1}}</span>
                     </div>
                     
-                    <div class="selector-title">Alternate Examples</div>
-                    <div class="radio-container">
-                      <input type="radio" id="idx1" name="idx" value="0">
-                      <label for="idx1" onclick="">1</label>
-                      <input type="radio" id="idx2" name="idx" value="1">
-                      <label for="idx2" onclick="">2</label>
-                      <input type="radio" id="idx3" name="idx" value="2">
-                      <label for="idx3" onclick="">3</label>
-                      {{#Sentence_4}}
-                        <input type="radio" id="idx4" name="idx" value="3">
-                        <label for="idx4" onclick="">4</label>
-                      {{/Sentence_4}}
-                      {{#Sentence_5}}
-                        <input type="radio" id="idx5" name="idx" value="4">
-                        <label for="idx5" onclick="">5</label>
-                      {{/Sentence_5}}
+                    <div class="selector">
+                        <div class="selector-title">Alternate Examples</div>
+                        <div class="radio-container">
+                        <input type="radio" id="idx1" name="idx" value="0">
+                        <label for="idx1" onclick="">1</label>
+                        <input type="radio" id="idx2" name="idx" value="1">
+                        <label for="idx2" onclick="">2</label>
+                        <input type="radio" id="idx3" name="idx" value="2">
+                        <label for="idx3" onclick="">3</label>
+                        {{#Sentence_4}}
+                            <input type="radio" id="idx4" name="idx" value="3">
+                            <label for="idx4" onclick="">4</label>
+                        {{/Sentence_4}}
+                        {{#Sentence_5}}
+                            <input type="radio" id="idx5" name="idx" value="4">
+                            <label for="idx5" onclick="">5</label>
+                        {{/Sentence_5}}
+                        </div>
                     </div>
                   </section>
                 
@@ -581,10 +583,11 @@ MODEL = genanki.Model(
           color: var(--text-primary);
           background: var(--bg-gradient);
           margin: 0;
-          padding: 24px 16px;
+          padding: 16px;
           align-items: center;
           justify-content: center;
           box-sizing: border-box;
+          width: 100%;
         }
         
         .card-content {
@@ -594,11 +597,20 @@ MODEL = genanki.Model(
           border: 1px solid var(--card-border);
           border-radius: 24px;
           box-shadow: var(--shadow);
-          padding: 32px 24px;
+          padding: 24px;
           width: 100%;
           box-sizing: border-box;
           margin: auto;
           transition: transform 0.2s ease;
+        }
+
+        .card-content.answer {
+          height: calc(100vh - 24px);
+          position: relative;
+        }
+
+        .mobile .card-content.answer {
+          height: calc(100vh - 256px);
         }
         
         /* Meta info */
@@ -606,7 +618,6 @@ MODEL = genanki.Model(
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 24px;
         }
         
         .rank-badge {
@@ -633,14 +644,14 @@ MODEL = genanki.Model(
         
         /* Header / Word section */
         .word-header {
-          margin-bottom: 12px;
+          margin-top: 16px;
         }
         
         #word {
           font-size: 48px;
           font-weight: 800;
           letter-spacing: -0.03em;
-          margin: 0 0 8px 0;
+          margin-bottom: 16px;
           color: var(--text-primary);
           line-height: 1.1;
         }
@@ -667,8 +678,7 @@ MODEL = genanki.Model(
           align-items: flex-start;
           flex-wrap: wrap;
           gap: 16px;
-          margin-top: 10px;
-          margin-bottom: 24px;
+          margin-top: 16px;
         }
         
         .word-col {
@@ -762,11 +772,10 @@ MODEL = genanki.Model(
           border: 1px solid var(--badge-border);
           border-radius: 18px;
           padding: 16px;
-          margin-top: 10px;
-          margin-bottom: 12px;
           box-sizing: border-box;
           transition: all 0.2s ease;
           text-align: center;
+          margin-top: 40px;
         }
         
         .sentence-block:hover {
@@ -850,6 +859,13 @@ MODEL = genanki.Model(
           height: 1px;
           background: linear-gradient(to right, transparent, var(--divider), transparent);
           margin: 24px 0;
+        }
+
+        .selector {
+          position: absolute;
+          bottom: 24px;
+          left: 24px;
+          width: calc(100% - 48px);
         }
         
         /* Tabs / Segmented Control */
@@ -1342,6 +1358,7 @@ def render_anki_template(template_str, fields):
 
 
 def generate_preview(model, data):
+    import html
     import re
     qfmt = model.templates[0]["qfmt"]
     afmt = model.templates[0]["afmt"]
@@ -1380,11 +1397,43 @@ def generate_preview(model, data):
     a_light = afmt_rendered.replace('name="idx"', 'name="idx_a_light"').replace('id="idx', 'id="idx_a_light_').replace('for="idx', 'for="idx_a_light_')
     a_dark = afmt_rendered.replace('name="idx"', 'name="idx_a_dark"').replace('id="idx', 'id="idx_a_dark_').replace('for="idx', 'for="idx_a_dark_')
 
+    def build_card_document(card_html, night_mode=False):
+        mode_class = " night_mode" if night_mode else ""
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <style>
+    html,
+    body {{
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }}
+
+    {model.css}
+  </style>
+</head>
+<body>
+  <div class="card{mode_class}">
+    {card_html}
+  </div>
+</body>
+</html>
+"""
+
+    q_light_srcdoc = html.escape(build_card_document(q_light), quote=True)
+    q_dark_srcdoc = html.escape(build_card_document(q_dark, night_mode=True), quote=True)
+    a_light_srcdoc = html.escape(build_card_document(a_light), quote=True)
+    a_dark_srcdoc = html.escape(build_card_document(a_dark, night_mode=True), quote=True)
+
     preview_html_template = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Anki Card Redesign Preview</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -1398,11 +1447,20 @@ def generate_preview(model, data):
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }}
+    html {{
+      overflow-x: hidden;
+    }}
+    *, *::before, *::after {{
+      box-sizing: border-box;
     }}
     .header {{
       text-align: center;
       margin-bottom: 40px;
+      width: 100%;
+      max-width: 720px;
     }}
     .header h1 {{
       font-size: 36px;
@@ -1422,10 +1480,12 @@ def generate_preview(model, data):
     }}
     .grid {{
       display: grid;
-      grid-template-columns: repeat(2, auto);
+      grid-template-columns: repeat(2, minmax(0, 399px));
       gap: 40px;
       justify-content: center;
+      justify-items: center;
       margin-top: 20px;
+      width: 100%;
     }}
     .preview-card-container {{
       display: flex;
@@ -1441,40 +1501,124 @@ def generate_preview(model, data):
       letter-spacing: 0.05em;
     }}
     .device-frame {{
+      --device-scale: 1;
       width: 393px;
+      aspect-ratio: 393 / 852;
       border: 3px solid rgba(255, 255, 255, 0.12);
       border-radius: 44px;
       overflow: hidden;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
       background: #000;
+      position: relative;
+    }}
+    .device-viewport {{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 393px;
+      height: 852px;
+      transform: scale(var(--device-scale));
+      transform-origin: top left;
+      background: #000;
+    }}
+    .anki-header {{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 393px;
+      height: 96.67px;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      z-index: 5;
+    }}
+    .anki-header.light {{
+      background-image: url('assets/anki_header_light.png');
+    }}
+    .anki-header.dark {{
+      background-image: url('assets/anki_header_dark.png');
+    }}
+    .anki-footer {{
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 393px;
+      height: 82px;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      z-index: 5;
+    }}
+    .anki-footer.light {{
+      background-image: url('assets/anki_footer_light.png');
+    }}
+    .anki-footer.dark {{
+      background-image: url('assets/anki_footer_dark.png');
+    }}
+    .preview-card {{
+      position: absolute;
+      top: 96.67px;
+      left: 0;
+      display: block;
+      width: 393px;
+      height: 755.33px;
+      border: 0;
+      background: transparent;
+      z-index: 1;
     }}
     .device-notch {{
-      height: 34px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 30px;
+      background: #000;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      z-index: 10;
+      pointer-events: none;
       display: flex;
       justify-content: center;
-      align-items: flex-end;
-      background: #000;
-      padding-bottom: 4px;
+      align-items: center;
+      padding-bottom: 2px;
     }}
     .device-notch-pill {{
-      width: 120px;
-      height: 6px;
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.15);
+      width: 45px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.25);
     }}
-    
-    /* Dynamic stylesheet loaded directly from Model CSS */
-    {model.css}
-    
-    /* Frame styling for multi-card preview page */
-    .card {{
-      background: var(--bg-gradient);
-      padding: 30px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      min-height: auto;
+    @media (max-width: 900px) {{
+      body {{
+        padding: 24px 8px;
+      }}
+      .header {{
+        margin-bottom: 28px;
+        padding: 0 8px;
+        max-width: 100%;
+      }}
+      .header h1 {{
+        font-size: 24px;
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+      }}
+      .header p {{
+        overflow-wrap: anywhere;
+      }}
+      .grid {{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        overflow: hidden;
+      }}
+      .preview-card-container {{
+        width: 100%;
+        max-width: 393px;
+        overflow: hidden;
+      }}
+      .device-frame {{
+        width: min(393px, calc(100vw - 16px));
+        max-width: 100%;
+        border-width: 2px;
+      }}
     }}
   </style>
 </head>
@@ -1491,9 +1635,11 @@ def generate_preview(model, data):
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Light Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card">
-          {q_light}
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header light"></div>
+          <iframe class="preview-card" title="Question Card Light Mode" width="393" height="755" srcdoc="{q_light_srcdoc}"></iframe>
+          <div class="anki-footer light"></div>
         </div>
       </div>
     </div>
@@ -1502,9 +1648,11 @@ def generate_preview(model, data):
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Dark Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card night_mode">
-          {q_dark}
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header dark"></div>
+          <iframe class="preview-card" title="Question Card Dark Mode" width="393" height="755" srcdoc="{q_dark_srcdoc}"></iframe>
+          <div class="anki-footer dark"></div>
         </div>
       </div>
     </div>
@@ -1513,9 +1661,11 @@ def generate_preview(model, data):
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Light Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card">
-          {a_light}
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header light"></div>
+          <iframe class="preview-card" title="Answer Card Light Mode" width="393" height="755" srcdoc="{a_light_srcdoc}"></iframe>
+          <div class="anki-footer light"></div>
         </div>
       </div>
     </div>
@@ -1524,14 +1674,28 @@ def generate_preview(model, data):
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Dark Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card night_mode">
-          {a_dark}
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header dark"></div>
+          <iframe class="preview-card" title="Answer Card Dark Mode" width="393" height="755" srcdoc="{a_dark_srcdoc}"></iframe>
+          <div class="anki-footer dark"></div>
         </div>
       </div>
     </div>
 
   </div>
+  <script>
+    function syncDeviceScale() {{
+      document.querySelectorAll('.device-frame').forEach((frame) => {{
+        const viewport = frame.querySelector('.device-viewport');
+        if (!viewport) return;
+        frame.style.setProperty('--device-scale', String(frame.clientWidth / 393));
+      }});
+    }}
+
+    window.addEventListener('resize', syncDeviceScale);
+    syncDeviceScale();
+  </script>
 </body>
 </html>
 """

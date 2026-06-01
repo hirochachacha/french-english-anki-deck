@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Anki Card Redesign Preview</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -16,11 +16,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    html {
+      overflow-x: hidden;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
     .header {
       text-align: center;
       margin-bottom: 40px;
+      width: 100%;
+      max-width: 720px;
     }
     .header h1 {
       font-size: 36px;
@@ -40,10 +49,12 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, auto);
+      grid-template-columns: repeat(2, minmax(0, 399px));
       gap: 40px;
       justify-content: center;
+      justify-items: center;
       margin-top: 20px;
+      width: 100%;
     }
     .preview-card-container {
       display: flex;
@@ -59,30 +70,158 @@
       letter-spacing: 0.05em;
     }
     .device-frame {
+      --device-scale: 1;
       width: 393px;
+      aspect-ratio: 393 / 852;
       border: 3px solid rgba(255, 255, 255, 0.12);
       border-radius: 44px;
       overflow: hidden;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
       background: #000;
+      position: relative;
+    }
+    .device-viewport {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 393px;
+      height: 852px;
+      transform: scale(var(--device-scale));
+      transform-origin: top left;
+      background: #000;
+    }
+    .anki-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 393px;
+      height: 96.67px;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      z-index: 5;
+    }
+    .anki-header.light {
+      background-image: url('assets/anki_header_light.png');
+    }
+    .anki-header.dark {
+      background-image: url('assets/anki_header_dark.png');
+    }
+    .anki-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 393px;
+      height: 82px;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      z-index: 5;
+    }
+    .anki-footer.light {
+      background-image: url('assets/anki_footer_light.png');
+    }
+    .anki-footer.dark {
+      background-image: url('assets/anki_footer_dark.png');
+    }
+    .preview-card {
+      position: absolute;
+      top: 96.67px;
+      left: 0;
+      display: block;
+      width: 393px;
+      height: 755.33px;
+      border: 0;
+      background: transparent;
+      z-index: 1;
     }
     .device-notch {
-      height: 34px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 30px;
+      background: #000;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      z-index: 10;
+      pointer-events: none;
       display: flex;
       justify-content: center;
-      align-items: flex-end;
-      background: #000;
-      padding-bottom: 4px;
+      align-items: center;
+      padding-bottom: 2px;
     }
     .device-notch-pill {
-      width: 120px;
-      height: 6px;
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.15);
+      width: 45px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.25);
     }
+    @media (max-width: 900px) {
+      body {
+        padding: 24px 8px;
+      }
+      .header {
+        margin-bottom: 28px;
+        padding: 0 8px;
+        max-width: 100%;
+      }
+      .header h1 {
+        font-size: 24px;
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+      }
+      .header p {
+        overflow-wrap: anywhere;
+      }
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        overflow: hidden;
+      }
+      .preview-card-container {
+        width: 100%;
+        max-width: 393px;
+        overflow: hidden;
+      }
+      .device-frame {
+        width: min(393px, calc(100vw - 16px));
+        max-width: 100%;
+        border-width: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Anki Card Design Redesign Preview</h1>
+    <p>This preview is dynamically generated from the actual card templates and CSS defined in <code>main.py</code>. It uses <strong>mon</strong> as a sample card.</p>
+  </div>
+
+  <div class="grid">
     
-    /* Dynamic stylesheet loaded directly from Model CSS */
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    <!-- LIGHT THEME: QUESTION CARD -->
+    <div class="preview-card-container">
+      <div class="preview-label">Question Card (Light Mode)</div>
+      <div class="device-frame">
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header light"></div>
+          <iframe class="preview-card" title="Question Card Light Mode" width="393" height="755" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt;
+  &lt;style&gt;
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    @import url(&#x27;https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap&#x27;);
 
 :root {
   --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
@@ -119,16 +258,17 @@
 }
 
 .card {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: &#x27;Plus Jakarta Sans&#x27;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
   text-align: center;
   color: var(--text-primary);
   background: var(--bg-gradient);
   margin: 0;
-  padding: 24px 16px;
+  padding: 16px;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  width: 100%;
 }
 
 .card-content {
@@ -138,11 +278,20 @@
   border: 1px solid var(--card-border);
   border-radius: 24px;
   box-shadow: var(--shadow);
-  padding: 32px 24px;
+  padding: 24px;
   width: 100%;
   box-sizing: border-box;
   margin: auto;
   transition: transform 0.2s ease;
+}
+
+.card-content.answer {
+  height: calc(100vh - 24px);
+  position: relative;
+}
+
+.mobile .card-content.answer {
+  height: calc(100vh - 256px);
 }
 
 /* Meta info */
@@ -150,7 +299,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
 }
 
 .rank-badge {
@@ -177,14 +325,14 @@
 
 /* Header / Word section */
 .word-header {
-  margin-bottom: 12px;
+  margin-top: 16px;
 }
 
 #word {
   font-size: 48px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  margin: 0 0 8px 0;
+  margin-bottom: 16px;
   color: var(--text-primary);
   line-height: 1.1;
 }
@@ -194,7 +342,7 @@
 }
 
 #ipa {
-  font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
   font-size: 18px;
   color: var(--text-secondary);
   background: var(--badge-bg);
@@ -211,8 +359,7 @@
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 10px;
-  margin-bottom: 24px;
+  margin-top: 16px;
 }
 
 .word-col {
@@ -260,7 +407,7 @@
 }
 
 .word-col-ipa {
-  font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
   font-size: 11px;
   color: var(--text-secondary);
 }
@@ -306,11 +453,10 @@
   border: 1px solid var(--badge-border);
   border-radius: 18px;
   padding: 16px;
-  margin-top: 10px;
-  margin-bottom: 12px;
   box-sizing: border-box;
   transition: all 0.2s ease;
   text-align: center;
+  margin-top: 40px;
 }
 
 .sentence-block:hover {
@@ -396,6 +542,13 @@ hr {
   margin: 24px 0;
 }
 
+.selector {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: calc(100% - 48px);
+}
+
 /* Tabs / Segmented Control */
 .selector-title {
   font-size: 10px;
@@ -418,7 +571,7 @@ hr {
   width: 100%;
 }
 
-.radio-container input[type="radio"] {
+.radio-container input[type=&quot;radio&quot;] {
   display: none;
 }
 
@@ -437,7 +590,7 @@ hr {
   -webkit-tap-highlight-color: transparent;
 }
 
-.radio-container input[type="radio"]:checked + label {
+.radio-container input[type=&quot;radio&quot;]:checked + label {
   background: var(--card-bg);
   color: var(--accent-color);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
@@ -447,194 +600,175 @@ hr {
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.03);
 }
-    
-    /* Frame styling for multi-card preview page */
-    .card {
-      background: var(--bg-gradient);
-      padding: 30px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      min-height: auto;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="header">
-    <h1>Anki Card Design Redesign Preview</h1>
-    <p>This preview is dynamically generated from the actual card templates and CSS defined in <code>main.py</code>. It uses <strong>mon</strong> as a sample card.</p>
-  </div>
-
-  <div class="grid">
-    
-    <!-- LIGHT THEME: QUESTION CARD -->
-    <div class="preview-card-container">
-      <div class="preview-label">Question Card (Light Mode)</div>
-      <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card">
-          <main class="card-content">
-  <div class="card-meta">
-    <span class="rank-badge">Rank #30</span>
-    <span class="pos-badge">ADJ:pos</span>
-  </div>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;main class=&quot;card-content question&quot;&gt;
+  &lt;div class=&quot;card-meta&quot;&gt;
+    &lt;span class=&quot;rank-badge&quot;&gt;Rank #30&lt;/span&gt;
+    &lt;span class=&quot;pos-badge&quot;&gt;ADJ:pos&lt;/span&gt;
+  &lt;/div&gt;
   
-  <section class="front">
+  &lt;section class=&quot;front&quot;&gt;
     
-      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
-      <div class="words-inline-container">
-        <div class="word-col">
-          <span class="word-col-label">masc</span>
-          <span class="word-col-value">mon</span>
-          <span class="word-col-ipa">[mɔ̃]</span>
-        </div>
-        <div class="word-col">
-          <span class="word-col-label">fem</span>
-          <span class="word-col-value">ma</span>
-          <span class="word-col-ipa">[ma]</span>
-        </div>
+      &lt;!-- Compact horizontal layout (Masc + Fem + optional Plur) --&gt;
+      &lt;div class=&quot;words-inline-container&quot;&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;masc&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;mon&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[mɔ̃]&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;fem&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;ma&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[ma]&lt;/span&gt;
+        &lt;/div&gt;
         
-          <div class="word-col">
-            <span class="word-col-label">plur</span>
-            <span class="word-col-value">mes</span>
-            <span class="word-col-ipa">[mɛ]</span>
-          </div>
+          &lt;div class=&quot;word-col&quot;&gt;
+            &lt;span class=&quot;word-col-label&quot;&gt;plur&lt;/span&gt;
+            &lt;span class=&quot;word-col-value&quot;&gt;mes&lt;/span&gt;
+            &lt;span class=&quot;word-col-ipa&quot;&gt;[mɛ]&lt;/span&gt;
+          &lt;/div&gt;
         
-      </div>
+      &lt;/div&gt;
     
 
     
 
-    <div class="sentence-block">
-      <div class="sentence-row">
-        <div class="sentence-text-container">
-          <span id="current-sentence" class="hidden">C'est ma maison.</span>
-          <div class="sentence-hint" id="sentence-hint">
-            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <span>Reveal Sentence</span>
-          </div>
-        </div>
+    &lt;div class=&quot;sentence-block&quot;&gt;
+      &lt;div class=&quot;sentence-row&quot;&gt;
+        &lt;div class=&quot;sentence-text-container&quot;&gt;
+          &lt;span id=&quot;current-sentence&quot; class=&quot;hidden&quot;&gt;C&#x27;est ma maison.&lt;/span&gt;
+          &lt;div class=&quot;sentence-hint&quot; id=&quot;sentence-hint&quot;&gt;
+            &lt;svg class=&quot;eye-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+              &lt;path d=&quot;M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z&quot;&gt;&lt;/path&gt;
+              &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;&gt;&lt;/circle&gt;
+            &lt;/svg&gt;
+            &lt;span&gt;Reveal Sentence&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
         
-        <button type="button" class="play-btn" id="play-btn">
-          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
+        &lt;button type=&quot;button&quot; class=&quot;play-btn&quot; id=&quot;play-btn&quot;&gt;
+          &lt;svg class=&quot;play-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;
+            &lt;path d=&quot;M8 5v14l11-7z&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;svg class=&quot;pause-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; style=&quot;display:none;&quot;&gt;
+            &lt;path d=&quot;M6 19h4V5H6v14zm8-14v14h4V5h-4z&quot;/&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
-  </section>
+    &lt;audio id=&quot;current-audio&quot; src=&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;&gt;&lt;/audio&gt;
+  &lt;/section&gt;
 
-  <script>
+  &lt;script&gt;
 {
-  const cardContent = document.currentScript.closest('.card-content');
-  const audio = cardContent.querySelector('#current-audio');
-  const playBtn = cardContent.querySelector('#play-btn');
-  const currentSentence = cardContent.querySelector('#current-sentence');
+  const cardContent = document.currentScript.closest(&#x27;.card-content&#x27;);
+  const audio = cardContent.querySelector(&#x27;#current-audio&#x27;);
+  const playBtn = cardContent.querySelector(&#x27;#play-btn&#x27;);
+  const currentSentence = cardContent.querySelector(&#x27;#current-sentence&#x27;);
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
+  const audioList = [&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_2.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_0.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_1.mp3&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
+  const sentenceList = [&quot;C&#x27;est ma maison.&quot;, &quot;Où est mon sac ?&quot;, &quot;C&#x27;est mon livre.&quot;, &quot;Voici ma voiture.&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
   audio.src = audioList[randomIdx];
   currentSentence.innerText = sentenceList[randomIdx];
 
-  audio.play().catch(e => console.log("Autoplay prevented: ", e));
+  audio.play().catch(e =&gt; console.log(&quot;Autoplay prevented: &quot;, e));
   
-  const word = "mon";
-  const pos = "ADJ:pos";
-  const gender = "";
+  const word = &quot;mon&quot;;
+  const pos = &quot;ADJ:pos&quot;;
+  const gender = &quot;&quot;;
   
-  const wordCols = cardContent.querySelectorAll('.word-col');
-  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  const wordCols = cardContent.querySelectorAll(&#x27;.word-col&#x27;);
+  const vowels = [&#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;, &#x27;y&#x27;, &#x27;h&#x27;];
   
-  if (pos.indexOf('NOM') !== -1) {
-    if (wordCols.length > 0) {
-      wordCols.forEach(col => {
-        const labelEl = col.querySelector('.word-col-label');
-        const valueEl = col.querySelector('.word-col-value');
-        if (labelEl && valueEl) {
+  if (pos.indexOf(&#x27;NOM&#x27;) !== -1) {
+    if (wordCols.length &gt; 0) {
+      wordCols.forEach(col =&gt; {
+        const labelEl = col.querySelector(&#x27;.word-col-label&#x27;);
+        const valueEl = col.querySelector(&#x27;.word-col-value&#x27;);
+        if (labelEl &amp;&amp; valueEl) {
           const label = labelEl.innerText.trim();
           const val = valueEl.innerText.trim();
           let displayWord = val;
           
-          if (label === 'masc') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
-          } else if (label === 'fem') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
-          } else if (label === 'sing') {
-            const article = (gender === 'm' ? "le " : "la ");
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
-          } else if (label === 'plur') {
-            displayWord = "les " + val;
+          if (label === &#x27;masc&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;le &quot;) + val;
+          } else if (label === &#x27;fem&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;la &quot;) + val;
+          } else if (label === &#x27;sing&#x27;) {
+            const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
+          } else if (label === &#x27;plur&#x27;) {
+            displayWord = &quot;les &quot; + val;
           }
           valueEl.innerText = displayWord;
         }
       });
     } else {
-      const wordEl = cardContent.querySelector('#word');
+      const wordEl = cardContent.querySelector(&#x27;#word&#x27;);
       if (wordEl) {
         const val = wordEl.innerText.trim();
-        const article = (gender === 'm' ? "le " : "la ");
-        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
         wordEl.innerText = displayWord;
       }
     }
   }
 
   function updateUI() {
-    const playIcon = playBtn.querySelector('.play-icon');
-    const pauseIcon = playBtn.querySelector('.pause-icon');
+    const playIcon = playBtn.querySelector(&#x27;.play-icon&#x27;);
+    const pauseIcon = playBtn.querySelector(&#x27;.pause-icon&#x27;);
     if (audio.paused) {
-      playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
-      playBtn.classList.remove('playing');
+      playIcon.style.display = &#x27;block&#x27;;
+      pauseIcon.style.display = &#x27;none&#x27;;
+      playBtn.classList.remove(&#x27;playing&#x27;);
     } else {
-      playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
-      playBtn.classList.add('playing');
+      playIcon.style.display = &#x27;none&#x27;;
+      pauseIcon.style.display = &#x27;block&#x27;;
+      playBtn.classList.add(&#x27;playing&#x27;);
     }
   }
   
-  playBtn.addEventListener('click', (e) => {
+  playBtn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
     e.stopPropagation();
     if (audio.paused) {
-      audio.play().catch(err => console.log(err));
+      audio.play().catch(err =&gt; console.log(err));
     } else {
       audio.pause();
     }
   });
   
-  audio.addEventListener('play', updateUI);
-  audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', updateUI);
+  audio.addEventListener(&#x27;play&#x27;, updateUI);
+  audio.addEventListener(&#x27;pause&#x27;, updateUI);
+  audio.addEventListener(&#x27;ended&#x27;, updateUI);
   
-  const sentenceTextContainer = cardContent.querySelector('.sentence-text-container');
+  const sentenceTextContainer = cardContent.querySelector(&#x27;.sentence-text-container&#x27;);
   if (sentenceTextContainer) {
-    sentenceTextContainer.addEventListener('click', (e) => {
+    sentenceTextContainer.addEventListener(&#x27;click&#x27;, (e) =&gt; {
       e.stopPropagation();
-      currentSentence.classList.toggle("hidden");
-      const hint = cardContent.querySelector('#sentence-hint');
-      if (currentSentence.classList.contains("hidden")) {
-        if (hint) hint.style.opacity = '1';
+      currentSentence.classList.toggle(&quot;hidden&quot;);
+      const hint = cardContent.querySelector(&#x27;#sentence-hint&#x27;);
+      if (currentSentence.classList.contains(&quot;hidden&quot;)) {
+        if (hint) hint.style.opacity = &#x27;1&#x27;;
       } else {
-        if (hint) hint.style.opacity = '0';
+        if (hint) hint.style.opacity = &#x27;0&#x27;;
       }
     });
   }
   }
-  </script>
-</main>
+  &lt;/script&gt;
+&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+          <div class="anki-footer light"></div>
         </div>
       </div>
     </div>
@@ -643,168 +777,571 @@ hr {
     <div class="preview-card-container">
       <div class="preview-label">Question Card (Dark Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card night_mode">
-          <main class="card-content">
-  <div class="card-meta">
-    <span class="rank-badge">Rank #30</span>
-    <span class="pos-badge">ADJ:pos</span>
-  </div>
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header dark"></div>
+          <iframe class="preview-card" title="Question Card Dark Mode" width="393" height="755" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt;
+  &lt;style&gt;
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    @import url(&#x27;https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap&#x27;);
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent-color: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: rgba(99, 102, 241, 0.1);
+  --accent-glow: rgba(99, 102, 241, 0.2);
+  --divider: rgba(226, 232, 240, 0.8);
+  --badge-bg: #f1f5f9;
+  --badge-border: #e2e8f0;
+  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+}
+
+.night_mode, .nightMode {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --card-bg: rgba(30, 41, 59, 0.75);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --accent-color: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-light: rgba(129, 140, 248, 0.15);
+  --accent-glow: rgba(129, 140, 248, 0.3);
+  --divider: rgba(255, 255, 255, 0.08);
+  --badge-bg: rgba(255, 255, 255, 0.05);
+  --badge-border: rgba(255, 255, 255, 0.05);
+  --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+.card {
+  font-family: &#x27;Plus Jakarta Sans&#x27;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  margin: 0;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.card-content {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  transition: transform 0.2s ease;
+}
+
+.card-content.answer {
+  height: calc(100vh - 24px);
+  position: relative;
+}
+
+.mobile .card-content.answer {
+  height: calc(100vh - 256px);
+}
+
+/* Meta info */
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rank-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.03em;
+}
+
+.pos-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Header / Word section */
+.word-header {
+  margin-top: 16px;
+}
+
+#word {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.ipa-container {
+  display: inline-block;
+}
+
+#ipa {
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
+  font-size: 18px;
+  color: var(--text-secondary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Compact Horizontal Multi-word layout with top labels */
+.words-inline-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.word-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 8px 16px;
+  border-radius: 16px;
+  min-width: 90px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-sizing: border-box;
+}
+
+.night_mode .word-col, .nightMode .word-col {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.word-col:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.word-col-label {
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  min-width: 32px;
+  text-align: center;
+}
+
+.word-col-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.word-col-ipa {
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Audio Player Button */
+.play-btn {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px var(--accent-glow);
+  outline: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.play-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sentence Block Container */
+.sentence-block {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 18px;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.sentence-block:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.sentence-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sentence-text-container {
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#current-sentence {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+#current-sentence.hidden {
+  filter: blur(8px);
+  opacity: 0.15;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sentence-hint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-color);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.sentence-hint svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Translation Block Container */
+.translation-block {
+  background: var(--accent-light);
+  border: 1px dashed var(--accent-color);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#current-translation {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-color);
+  line-height: 1.4;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--divider), transparent);
+  margin: 24px 0;
+}
+
+.selector {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: calc(100% - 48px);
+}
+
+/* Tabs / Segmented Control */
+.selector-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.radio-container {
+  display: flex;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
+  margin-top: 8px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.radio-container input[type=&quot;radio&quot;] {
+  display: none;
+}
+
+.radio-container label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 34px;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio-container input[type=&quot;radio&quot;]:checked + label {
+  background: var(--card-bg);
+  color: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.radio-container label:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card night_mode&quot;&gt;
+    &lt;main class=&quot;card-content question&quot;&gt;
+  &lt;div class=&quot;card-meta&quot;&gt;
+    &lt;span class=&quot;rank-badge&quot;&gt;Rank #30&lt;/span&gt;
+    &lt;span class=&quot;pos-badge&quot;&gt;ADJ:pos&lt;/span&gt;
+  &lt;/div&gt;
   
-  <section class="front">
+  &lt;section class=&quot;front&quot;&gt;
     
-      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
-      <div class="words-inline-container">
-        <div class="word-col">
-          <span class="word-col-label">masc</span>
-          <span class="word-col-value">mon</span>
-          <span class="word-col-ipa">[mɔ̃]</span>
-        </div>
-        <div class="word-col">
-          <span class="word-col-label">fem</span>
-          <span class="word-col-value">ma</span>
-          <span class="word-col-ipa">[ma]</span>
-        </div>
+      &lt;!-- Compact horizontal layout (Masc + Fem + optional Plur) --&gt;
+      &lt;div class=&quot;words-inline-container&quot;&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;masc&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;mon&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[mɔ̃]&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;fem&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;ma&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[ma]&lt;/span&gt;
+        &lt;/div&gt;
         
-          <div class="word-col">
-            <span class="word-col-label">plur</span>
-            <span class="word-col-value">mes</span>
-            <span class="word-col-ipa">[mɛ]</span>
-          </div>
+          &lt;div class=&quot;word-col&quot;&gt;
+            &lt;span class=&quot;word-col-label&quot;&gt;plur&lt;/span&gt;
+            &lt;span class=&quot;word-col-value&quot;&gt;mes&lt;/span&gt;
+            &lt;span class=&quot;word-col-ipa&quot;&gt;[mɛ]&lt;/span&gt;
+          &lt;/div&gt;
         
-      </div>
+      &lt;/div&gt;
     
 
     
 
-    <div class="sentence-block">
-      <div class="sentence-row">
-        <div class="sentence-text-container">
-          <span id="current-sentence" class="hidden">C'est ma maison.</span>
-          <div class="sentence-hint" id="sentence-hint">
-            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <span>Reveal Sentence</span>
-          </div>
-        </div>
+    &lt;div class=&quot;sentence-block&quot;&gt;
+      &lt;div class=&quot;sentence-row&quot;&gt;
+        &lt;div class=&quot;sentence-text-container&quot;&gt;
+          &lt;span id=&quot;current-sentence&quot; class=&quot;hidden&quot;&gt;C&#x27;est ma maison.&lt;/span&gt;
+          &lt;div class=&quot;sentence-hint&quot; id=&quot;sentence-hint&quot;&gt;
+            &lt;svg class=&quot;eye-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+              &lt;path d=&quot;M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z&quot;&gt;&lt;/path&gt;
+              &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;&gt;&lt;/circle&gt;
+            &lt;/svg&gt;
+            &lt;span&gt;Reveal Sentence&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
         
-        <button type="button" class="play-btn" id="play-btn">
-          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
+        &lt;button type=&quot;button&quot; class=&quot;play-btn&quot; id=&quot;play-btn&quot;&gt;
+          &lt;svg class=&quot;play-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;
+            &lt;path d=&quot;M8 5v14l11-7z&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;svg class=&quot;pause-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; style=&quot;display:none;&quot;&gt;
+            &lt;path d=&quot;M6 19h4V5H6v14zm8-14v14h4V5h-4z&quot;/&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
     
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
-  </section>
+    &lt;audio id=&quot;current-audio&quot; src=&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;&gt;&lt;/audio&gt;
+  &lt;/section&gt;
 
-  <script>
+  &lt;script&gt;
 {
-  const cardContent = document.currentScript.closest('.card-content');
-  const audio = cardContent.querySelector('#current-audio');
-  const playBtn = cardContent.querySelector('#play-btn');
-  const currentSentence = cardContent.querySelector('#current-sentence');
+  const cardContent = document.currentScript.closest(&#x27;.card-content&#x27;);
+  const audio = cardContent.querySelector(&#x27;#current-audio&#x27;);
+  const playBtn = cardContent.querySelector(&#x27;#play-btn&#x27;);
+  const currentSentence = cardContent.querySelector(&#x27;#current-sentence&#x27;);
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
+  const audioList = [&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_2.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_0.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_1.mp3&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
+  const sentenceList = [&quot;C&#x27;est ma maison.&quot;, &quot;Où est mon sac ?&quot;, &quot;C&#x27;est mon livre.&quot;, &quot;Voici ma voiture.&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
   audio.src = audioList[randomIdx];
   currentSentence.innerText = sentenceList[randomIdx];
 
-  audio.play().catch(e => console.log("Autoplay prevented: ", e));
+  audio.play().catch(e =&gt; console.log(&quot;Autoplay prevented: &quot;, e));
   
-  const word = "mon";
-  const pos = "ADJ:pos";
-  const gender = "";
+  const word = &quot;mon&quot;;
+  const pos = &quot;ADJ:pos&quot;;
+  const gender = &quot;&quot;;
   
-  const wordCols = cardContent.querySelectorAll('.word-col');
-  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  const wordCols = cardContent.querySelectorAll(&#x27;.word-col&#x27;);
+  const vowels = [&#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;, &#x27;y&#x27;, &#x27;h&#x27;];
   
-  if (pos.indexOf('NOM') !== -1) {
-    if (wordCols.length > 0) {
-      wordCols.forEach(col => {
-        const labelEl = col.querySelector('.word-col-label');
-        const valueEl = col.querySelector('.word-col-value');
-        if (labelEl && valueEl) {
+  if (pos.indexOf(&#x27;NOM&#x27;) !== -1) {
+    if (wordCols.length &gt; 0) {
+      wordCols.forEach(col =&gt; {
+        const labelEl = col.querySelector(&#x27;.word-col-label&#x27;);
+        const valueEl = col.querySelector(&#x27;.word-col-value&#x27;);
+        if (labelEl &amp;&amp; valueEl) {
           const label = labelEl.innerText.trim();
           const val = valueEl.innerText.trim();
           let displayWord = val;
           
-          if (label === 'masc') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
-          } else if (label === 'fem') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
-          } else if (label === 'sing') {
-            const article = (gender === 'm' ? "le " : "la ");
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
-          } else if (label === 'plur') {
-            displayWord = "les " + val;
+          if (label === &#x27;masc&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;le &quot;) + val;
+          } else if (label === &#x27;fem&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;la &quot;) + val;
+          } else if (label === &#x27;sing&#x27;) {
+            const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
+          } else if (label === &#x27;plur&#x27;) {
+            displayWord = &quot;les &quot; + val;
           }
           valueEl.innerText = displayWord;
         }
       });
     } else {
-      const wordEl = cardContent.querySelector('#word');
+      const wordEl = cardContent.querySelector(&#x27;#word&#x27;);
       if (wordEl) {
         const val = wordEl.innerText.trim();
-        const article = (gender === 'm' ? "le " : "la ");
-        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
         wordEl.innerText = displayWord;
       }
     }
   }
 
   function updateUI() {
-    const playIcon = playBtn.querySelector('.play-icon');
-    const pauseIcon = playBtn.querySelector('.pause-icon');
+    const playIcon = playBtn.querySelector(&#x27;.play-icon&#x27;);
+    const pauseIcon = playBtn.querySelector(&#x27;.pause-icon&#x27;);
     if (audio.paused) {
-      playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
-      playBtn.classList.remove('playing');
+      playIcon.style.display = &#x27;block&#x27;;
+      pauseIcon.style.display = &#x27;none&#x27;;
+      playBtn.classList.remove(&#x27;playing&#x27;);
     } else {
-      playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
-      playBtn.classList.add('playing');
+      playIcon.style.display = &#x27;none&#x27;;
+      pauseIcon.style.display = &#x27;block&#x27;;
+      playBtn.classList.add(&#x27;playing&#x27;);
     }
   }
   
-  playBtn.addEventListener('click', (e) => {
+  playBtn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
     e.stopPropagation();
     if (audio.paused) {
-      audio.play().catch(err => console.log(err));
+      audio.play().catch(err =&gt; console.log(err));
     } else {
       audio.pause();
     }
   });
   
-  audio.addEventListener('play', updateUI);
-  audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', updateUI);
+  audio.addEventListener(&#x27;play&#x27;, updateUI);
+  audio.addEventListener(&#x27;pause&#x27;, updateUI);
+  audio.addEventListener(&#x27;ended&#x27;, updateUI);
   
-  const sentenceTextContainer = cardContent.querySelector('.sentence-text-container');
+  const sentenceTextContainer = cardContent.querySelector(&#x27;.sentence-text-container&#x27;);
   if (sentenceTextContainer) {
-    sentenceTextContainer.addEventListener('click', (e) => {
+    sentenceTextContainer.addEventListener(&#x27;click&#x27;, (e) =&gt; {
       e.stopPropagation();
-      currentSentence.classList.toggle("hidden");
-      const hint = cardContent.querySelector('#sentence-hint');
-      if (currentSentence.classList.contains("hidden")) {
-        if (hint) hint.style.opacity = '1';
+      currentSentence.classList.toggle(&quot;hidden&quot;);
+      const hint = cardContent.querySelector(&#x27;#sentence-hint&#x27;);
+      if (currentSentence.classList.contains(&quot;hidden&quot;)) {
+        if (hint) hint.style.opacity = &#x27;1&#x27;;
       } else {
-        if (hint) hint.style.opacity = '0';
+        if (hint) hint.style.opacity = &#x27;0&#x27;;
       }
     });
   }
   }
-  </script>
-</main>
+  &lt;/script&gt;
+&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+          <div class="anki-footer dark"></div>
         </div>
       </div>
     </div>
@@ -813,93 +1350,493 @@ hr {
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Light Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card">
-          <main class="card-content">
-  <div class="card-meta">
-    <span class="rank-badge">Rank #30</span>
-    <span class="pos-badge">ADJ:pos</span>
-  </div>
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header light"></div>
+          <iframe class="preview-card" title="Answer Card Light Mode" width="393" height="755" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt;
+  &lt;style&gt;
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    @import url(&#x27;https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap&#x27;);
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent-color: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: rgba(99, 102, 241, 0.1);
+  --accent-glow: rgba(99, 102, 241, 0.2);
+  --divider: rgba(226, 232, 240, 0.8);
+  --badge-bg: #f1f5f9;
+  --badge-border: #e2e8f0;
+  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+}
+
+.night_mode, .nightMode {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --card-bg: rgba(30, 41, 59, 0.75);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --accent-color: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-light: rgba(129, 140, 248, 0.15);
+  --accent-glow: rgba(129, 140, 248, 0.3);
+  --divider: rgba(255, 255, 255, 0.08);
+  --badge-bg: rgba(255, 255, 255, 0.05);
+  --badge-border: rgba(255, 255, 255, 0.05);
+  --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+.card {
+  font-family: &#x27;Plus Jakarta Sans&#x27;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  margin: 0;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.card-content {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  transition: transform 0.2s ease;
+}
+
+.card-content.answer {
+  height: calc(100vh - 24px);
+  position: relative;
+}
+
+.mobile .card-content.answer {
+  height: calc(100vh - 256px);
+}
+
+/* Meta info */
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rank-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.03em;
+}
+
+.pos-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Header / Word section */
+.word-header {
+  margin-top: 16px;
+}
+
+#word {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.ipa-container {
+  display: inline-block;
+}
+
+#ipa {
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
+  font-size: 18px;
+  color: var(--text-secondary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Compact Horizontal Multi-word layout with top labels */
+.words-inline-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.word-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 8px 16px;
+  border-radius: 16px;
+  min-width: 90px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-sizing: border-box;
+}
+
+.night_mode .word-col, .nightMode .word-col {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.word-col:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.word-col-label {
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  min-width: 32px;
+  text-align: center;
+}
+
+.word-col-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.word-col-ipa {
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Audio Player Button */
+.play-btn {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px var(--accent-glow);
+  outline: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.play-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sentence Block Container */
+.sentence-block {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 18px;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.sentence-block:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.sentence-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sentence-text-container {
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#current-sentence {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+#current-sentence.hidden {
+  filter: blur(8px);
+  opacity: 0.15;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sentence-hint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-color);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.sentence-hint svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Translation Block Container */
+.translation-block {
+  background: var(--accent-light);
+  border: 1px dashed var(--accent-color);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#current-translation {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-color);
+  line-height: 1.4;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--divider), transparent);
+  margin: 24px 0;
+}
+
+.selector {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: calc(100% - 48px);
+}
+
+/* Tabs / Segmented Control */
+.selector-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.radio-container {
+  display: flex;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
+  margin-top: 8px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.radio-container input[type=&quot;radio&quot;] {
+  display: none;
+}
+
+.radio-container label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 34px;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio-container input[type=&quot;radio&quot;]:checked + label {
+  background: var(--card-bg);
+  color: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.radio-container label:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;main class=&quot;card-content answer&quot;&gt;
+  &lt;div class=&quot;card-meta&quot;&gt;
+    &lt;span class=&quot;rank-badge&quot;&gt;Rank #30&lt;/span&gt;
+    &lt;span class=&quot;pos-badge&quot;&gt;ADJ:pos&lt;/span&gt;
+  &lt;/div&gt;
   
-  <section class="front">
+  &lt;section class=&quot;front&quot;&gt;
     
-      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
-      <div class="words-inline-container">
-        <div class="word-col">
-          <span class="word-col-label">masc</span>
-          <span class="word-col-value">mon</span>
-          <span class="word-col-ipa">[mɔ̃]</span>
-        </div>
-        <div class="word-col">
-          <span class="word-col-label">fem</span>
-          <span class="word-col-value">ma</span>
-          <span class="word-col-ipa">[ma]</span>
-        </div>
+      &lt;!-- Compact horizontal layout (Masc + Fem + optional Plur) --&gt;
+      &lt;div class=&quot;words-inline-container&quot;&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;masc&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;mon&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[mɔ̃]&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;fem&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;ma&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[ma]&lt;/span&gt;
+        &lt;/div&gt;
         
-          <div class="word-col">
-            <span class="word-col-label">plur</span>
-            <span class="word-col-value">mes</span>
-            <span class="word-col-ipa">[mɛ]</span>
-          </div>
+          &lt;div class=&quot;word-col&quot;&gt;
+            &lt;span class=&quot;word-col-label&quot;&gt;plur&lt;/span&gt;
+            &lt;span class=&quot;word-col-value&quot;&gt;mes&lt;/span&gt;
+            &lt;span class=&quot;word-col-ipa&quot;&gt;[mɛ]&lt;/span&gt;
+          &lt;/div&gt;
         
-      </div>
+      &lt;/div&gt;
     
 
     
 
-    <div class="sentence-block">
-      <div class="sentence-row">
-        <div class="sentence-text-container">
-          <span id="current-sentence">C'est ma maison.</span>
-        </div>
+    &lt;div class=&quot;sentence-block&quot;&gt;
+      &lt;div class=&quot;sentence-row&quot;&gt;
+        &lt;div class=&quot;sentence-text-container&quot;&gt;
+          &lt;span id=&quot;current-sentence&quot;&gt;C&#x27;est ma maison.&lt;/span&gt;
+        &lt;/div&gt;
         
-        <button type="button" class="play-btn" id="play-btn">
-          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
-  </section>
+        &lt;button type=&quot;button&quot; class=&quot;play-btn&quot; id=&quot;play-btn&quot;&gt;
+          &lt;svg class=&quot;play-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;
+            &lt;path d=&quot;M8 5v14l11-7z&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;svg class=&quot;pause-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; style=&quot;display:none;&quot;&gt;
+            &lt;path d=&quot;M6 19h4V5H6v14zm8-14v14h4V5h-4z&quot;/&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;audio id=&quot;current-audio&quot; src=&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;&gt;&lt;/audio&gt;
+  &lt;/section&gt;
   
-  <hr>
+  &lt;hr&gt;
   
-  <section class="back">
-    <div class="translation-block">
-      <span id="current-translation">It is my house.</span>
-    </div>
+  &lt;section class=&quot;back&quot;&gt;
+    &lt;div class=&quot;translation-block&quot;&gt;
+      &lt;span id=&quot;current-translation&quot;&gt;It is my house.&lt;/span&gt;
+    &lt;/div&gt;
     
-    <div class="selector-title">Alternate Examples</div>
-    <div class="radio-container">
-      <input type="radio" id="idx_a_light_1" name="idx_a_light" value="0">
-      <label for="idx_a_light_1" onclick="">1</label>
-      <input type="radio" id="idx_a_light_2" name="idx_a_light" value="1">
-      <label for="idx_a_light_2" onclick="">2</label>
-      <input type="radio" id="idx_a_light_3" name="idx_a_light" value="2">
-      <label for="idx_a_light_3" onclick="">3</label>
-      
-        <input type="radio" id="idx_a_light_4" name="idx_a_light" value="3">
-        <label for="idx_a_light_4" onclick="">4</label>
-      
-      
-    </div>
-  </section>
+    &lt;div class=&quot;selector&quot;&gt;
+        &lt;div class=&quot;selector-title&quot;&gt;Alternate Examples&lt;/div&gt;
+        &lt;div class=&quot;radio-container&quot;&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;idx_a_light_1&quot; name=&quot;idx_a_light&quot; value=&quot;0&quot;&gt;
+        &lt;label for=&quot;idx_a_light_1&quot; onclick=&quot;&quot;&gt;1&lt;/label&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;idx_a_light_2&quot; name=&quot;idx_a_light&quot; value=&quot;1&quot;&gt;
+        &lt;label for=&quot;idx_a_light_2&quot; onclick=&quot;&quot;&gt;2&lt;/label&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;idx_a_light_3&quot; name=&quot;idx_a_light&quot; value=&quot;2&quot;&gt;
+        &lt;label for=&quot;idx_a_light_3&quot; onclick=&quot;&quot;&gt;3&lt;/label&gt;
+        
+            &lt;input type=&quot;radio&quot; id=&quot;idx_a_light_4&quot; name=&quot;idx_a_light&quot; value=&quot;3&quot;&gt;
+            &lt;label for=&quot;idx_a_light_4&quot; onclick=&quot;&quot;&gt;4&lt;/label&gt;
+        
+        
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 
-  <script>
+  &lt;script&gt;
   {
-    const cardContent = document.currentScript.closest('.card-content');
-    const audio = cardContent.querySelector('#current-audio');
-  const playBtn = cardContent.querySelector('#play-btn');
-  const currentSentence = cardContent.querySelector('#current-sentence');
-  const currentTranslation = cardContent.querySelector('#current-translation');
+    const cardContent = document.currentScript.closest(&#x27;.card-content&#x27;);
+    const audio = cardContent.querySelector(&#x27;#current-audio&#x27;);
+  const playBtn = cardContent.querySelector(&#x27;#play-btn&#x27;);
+  const currentSentence = cardContent.querySelector(&#x27;#current-sentence&#x27;);
+  const currentTranslation = cardContent.querySelector(&#x27;#current-translation&#x27;);
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
-  const translationList = ["It is my house.", "Here is my car.", "Where is my bag?", "It is my book.", ""].filter((a) => a !== "");
+  const audioList = [&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_2.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_0.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_1.mp3&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
+  const sentenceList = [&quot;C&#x27;est ma maison.&quot;, &quot;Où est mon sac ?&quot;, &quot;C&#x27;est mon livre.&quot;, &quot;Voici ma voiture.&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
+  const translationList = [&quot;It is my house.&quot;, &quot;Where is my bag?&quot;, &quot;It is my book.&quot;, &quot;Here is my car.&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -907,93 +1844,98 @@ hr {
   currentSentence.innerText = sentenceList[randomIdx];
   currentTranslation.innerText = translationList[randomIdx];
   
-  const activeRadio = cardContent.querySelector(`input[value="${randomIdx}"]`);
+  const activeRadio = cardContent.querySelector(`input[value=&quot;${randomIdx}&quot;]`);
   if (activeRadio) activeRadio.checked = true;
   
-  const word = "mon";
-  const pos = "ADJ:pos";
-  const gender = "";
+  const word = &quot;mon&quot;;
+  const pos = &quot;ADJ:pos&quot;;
+  const gender = &quot;&quot;;
   
-  const wordCols = cardContent.querySelectorAll('.word-col');
-  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  const wordCols = cardContent.querySelectorAll(&#x27;.word-col&#x27;);
+  const vowels = [&#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;, &#x27;y&#x27;, &#x27;h&#x27;];
   
-  if (pos.indexOf('NOM') !== -1) {
-    if (wordCols.length > 0) {
-      wordCols.forEach(col => {
-        const labelEl = col.querySelector('.word-col-label');
-        const valueEl = col.querySelector('.word-col-value');
-        if (labelEl && valueEl) {
+  if (pos.indexOf(&#x27;NOM&#x27;) !== -1) {
+    if (wordCols.length &gt; 0) {
+      wordCols.forEach(col =&gt; {
+        const labelEl = col.querySelector(&#x27;.word-col-label&#x27;);
+        const valueEl = col.querySelector(&#x27;.word-col-value&#x27;);
+        if (labelEl &amp;&amp; valueEl) {
           const label = labelEl.innerText.trim();
           const val = valueEl.innerText.trim();
           let displayWord = val;
           
-          if (label === 'masc') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
-          } else if (label === 'fem') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
-          } else if (label === 'sing') {
-            const article = (gender === 'm' ? "le " : "la ");
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
-          } else if (label === 'plur') {
-            displayWord = "les " + val;
+          if (label === &#x27;masc&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;le &quot;) + val;
+          } else if (label === &#x27;fem&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;la &quot;) + val;
+          } else if (label === &#x27;sing&#x27;) {
+            const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
+          } else if (label === &#x27;plur&#x27;) {
+            displayWord = &quot;les &quot; + val;
           }
           valueEl.innerText = displayWord;
         }
       });
     } else {
-      const wordEl = cardContent.querySelector('#word');
+      const wordEl = cardContent.querySelector(&#x27;#word&#x27;);
       if (wordEl) {
         const val = wordEl.innerText.trim();
-        const article = (gender === 'm' ? "le " : "la ");
-        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
         wordEl.innerText = displayWord;
       }
     }
   }
   
   function updateUI() {
-    const playIcon = playBtn.querySelector('.play-icon');
-    const pauseIcon = playBtn.querySelector('.pause-icon');
+    const playIcon = playBtn.querySelector(&#x27;.play-icon&#x27;);
+    const pauseIcon = playBtn.querySelector(&#x27;.pause-icon&#x27;);
     if (audio.paused) {
-      playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
-      playBtn.classList.remove('playing');
+      playIcon.style.display = &#x27;block&#x27;;
+      pauseIcon.style.display = &#x27;none&#x27;;
+      playBtn.classList.remove(&#x27;playing&#x27;);
     } else {
-      playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
-      playBtn.classList.add('playing');
+      playIcon.style.display = &#x27;none&#x27;;
+      pauseIcon.style.display = &#x27;block&#x27;;
+      playBtn.classList.add(&#x27;playing&#x27;);
     }
   }
   
-  playBtn.addEventListener('click', (e) => {
+  playBtn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
     e.stopPropagation();
     if (audio.paused) {
-      audio.play().catch(err => console.log(err));
+      audio.play().catch(err =&gt; console.log(err));
     } else {
       audio.pause();
     }
   });
   
-  audio.addEventListener('play', updateUI);
-  audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', updateUI);
+  audio.addEventListener(&#x27;play&#x27;, updateUI);
+  audio.addEventListener(&#x27;pause&#x27;, updateUI);
+  audio.addEventListener(&#x27;ended&#x27;, updateUI);
   
-  const radioContainer = cardContent.querySelector('.radio-container');
+  const radioContainer = cardContent.querySelector(&#x27;.radio-container&#x27;);
   if (radioContainer) {
-    const radios = radioContainer.querySelectorAll('input[type="radio"]');
-    radios.forEach(radio => {
-      radio.addEventListener('click', (e) => {
+    const radios = radioContainer.querySelectorAll(&#x27;input[type=&quot;radio&quot;]&#x27;);
+    radios.forEach(radio =&gt; {
+      radio.addEventListener(&#x27;click&#x27;, (e) =&gt; {
         const val = parseInt(e.target.value);
         audio.src = audioList[val];
         currentSentence.innerText = sentenceList[val];
         currentTranslation.innerText = translationList[val];
-        audio.play().catch(err => console.log(err));
+        audio.play().catch(err =&gt; console.log(err));
       });
     });
   }
   }
-  </script>
-</main>
+  &lt;/script&gt;
+&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+          <div class="anki-footer light"></div>
         </div>
       </div>
     </div>
@@ -1002,93 +1944,493 @@ hr {
     <div class="preview-card-container">
       <div class="preview-label">Answer Card (Dark Mode)</div>
       <div class="device-frame">
-        <div class="device-notch"><div class="device-notch-pill"></div></div>
-        <div class="card night_mode">
-          <main class="card-content">
-  <div class="card-meta">
-    <span class="rank-badge">Rank #30</span>
-    <span class="pos-badge">ADJ:pos</span>
-  </div>
+        <div class="device-viewport">
+          <div class="device-notch"><div class="device-notch-pill"></div></div>
+          <div class="anki-header dark"></div>
+          <iframe class="preview-card" title="Answer Card Dark Mode" width="393" height="755" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt;
+  &lt;style&gt;
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    @import url(&#x27;https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap&#x27;);
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent-color: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: rgba(99, 102, 241, 0.1);
+  --accent-glow: rgba(99, 102, 241, 0.2);
+  --divider: rgba(226, 232, 240, 0.8);
+  --badge-bg: #f1f5f9;
+  --badge-border: #e2e8f0;
+  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+}
+
+.night_mode, .nightMode {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --card-bg: rgba(30, 41, 59, 0.75);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --accent-color: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-light: rgba(129, 140, 248, 0.15);
+  --accent-glow: rgba(129, 140, 248, 0.3);
+  --divider: rgba(255, 255, 255, 0.08);
+  --badge-bg: rgba(255, 255, 255, 0.05);
+  --badge-border: rgba(255, 255, 255, 0.05);
+  --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+.card {
+  font-family: &#x27;Plus Jakarta Sans&#x27;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  margin: 0;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.card-content {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  transition: transform 0.2s ease;
+}
+
+.card-content.answer {
+  height: calc(100vh - 24px);
+  position: relative;
+}
+
+.mobile .card-content.answer {
+  height: calc(100vh - 256px);
+}
+
+/* Meta info */
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rank-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.03em;
+}
+
+.pos-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Header / Word section */
+.word-header {
+  margin-top: 16px;
+}
+
+#word {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.ipa-container {
+  display: inline-block;
+}
+
+#ipa {
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
+  font-size: 18px;
+  color: var(--text-secondary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Compact Horizontal Multi-word layout with top labels */
+.words-inline-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.word-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 8px 16px;
+  border-radius: 16px;
+  min-width: 90px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-sizing: border-box;
+}
+
+.night_mode .word-col, .nightMode .word-col {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.word-col:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.word-col-label {
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  min-width: 32px;
+  text-align: center;
+}
+
+.word-col-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.word-col-ipa {
+  font-family: &quot;Lucida Sans Unicode&quot;, &quot;Arial Unicode MS&quot;, sans-serif;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Audio Player Button */
+.play-btn {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px var(--accent-glow);
+  outline: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.play-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sentence Block Container */
+.sentence-block {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 18px;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.sentence-block:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.sentence-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sentence-text-container {
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#current-sentence {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+#current-sentence.hidden {
+  filter: blur(8px);
+  opacity: 0.15;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sentence-hint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-color);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.sentence-hint svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Translation Block Container */
+.translation-block {
+  background: var(--accent-light);
+  border: 1px dashed var(--accent-color);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#current-translation {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-color);
+  line-height: 1.4;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--divider), transparent);
+  margin: 24px 0;
+}
+
+.selector {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: calc(100% - 48px);
+}
+
+/* Tabs / Segmented Control */
+.selector-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.radio-container {
+  display: flex;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
+  margin-top: 8px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.radio-container input[type=&quot;radio&quot;] {
+  display: none;
+}
+
+.radio-container label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 34px;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio-container input[type=&quot;radio&quot;]:checked + label {
+  background: var(--card-bg);
+  color: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.radio-container label:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card night_mode&quot;&gt;
+    &lt;main class=&quot;card-content answer&quot;&gt;
+  &lt;div class=&quot;card-meta&quot;&gt;
+    &lt;span class=&quot;rank-badge&quot;&gt;Rank #30&lt;/span&gt;
+    &lt;span class=&quot;pos-badge&quot;&gt;ADJ:pos&lt;/span&gt;
+  &lt;/div&gt;
   
-  <section class="front">
+  &lt;section class=&quot;front&quot;&gt;
     
-      <!-- Compact horizontal layout (Masc + Fem + optional Plur) -->
-      <div class="words-inline-container">
-        <div class="word-col">
-          <span class="word-col-label">masc</span>
-          <span class="word-col-value">mon</span>
-          <span class="word-col-ipa">[mɔ̃]</span>
-        </div>
-        <div class="word-col">
-          <span class="word-col-label">fem</span>
-          <span class="word-col-value">ma</span>
-          <span class="word-col-ipa">[ma]</span>
-        </div>
+      &lt;!-- Compact horizontal layout (Masc + Fem + optional Plur) --&gt;
+      &lt;div class=&quot;words-inline-container&quot;&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;masc&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;mon&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[mɔ̃]&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;word-col&quot;&gt;
+          &lt;span class=&quot;word-col-label&quot;&gt;fem&lt;/span&gt;
+          &lt;span class=&quot;word-col-value&quot;&gt;ma&lt;/span&gt;
+          &lt;span class=&quot;word-col-ipa&quot;&gt;[ma]&lt;/span&gt;
+        &lt;/div&gt;
         
-          <div class="word-col">
-            <span class="word-col-label">plur</span>
-            <span class="word-col-value">mes</span>
-            <span class="word-col-ipa">[mɛ]</span>
-          </div>
+          &lt;div class=&quot;word-col&quot;&gt;
+            &lt;span class=&quot;word-col-label&quot;&gt;plur&lt;/span&gt;
+            &lt;span class=&quot;word-col-value&quot;&gt;mes&lt;/span&gt;
+            &lt;span class=&quot;word-col-ipa&quot;&gt;[mɛ]&lt;/span&gt;
+          &lt;/div&gt;
         
-      </div>
+      &lt;/div&gt;
     
 
     
 
-    <div class="sentence-block">
-      <div class="sentence-row">
-        <div class="sentence-text-container">
-          <span id="current-sentence">C'est ma maison.</span>
-        </div>
+    &lt;div class=&quot;sentence-block&quot;&gt;
+      &lt;div class=&quot;sentence-row&quot;&gt;
+        &lt;div class=&quot;sentence-text-container&quot;&gt;
+          &lt;span id=&quot;current-sentence&quot;&gt;C&#x27;est ma maison.&lt;/span&gt;
+        &lt;/div&gt;
         
-        <button type="button" class="play-btn" id="play-btn">
-          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <audio id="current-audio" src=".media/2022191795_mon_ADJ_pos_3.mp3"></audio>
-  </section>
+        &lt;button type=&quot;button&quot; class=&quot;play-btn&quot; id=&quot;play-btn&quot;&gt;
+          &lt;svg class=&quot;play-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;
+            &lt;path d=&quot;M8 5v14l11-7z&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;svg class=&quot;pause-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; style=&quot;display:none;&quot;&gt;
+            &lt;path d=&quot;M6 19h4V5H6v14zm8-14v14h4V5h-4z&quot;/&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;audio id=&quot;current-audio&quot; src=&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;&gt;&lt;/audio&gt;
+  &lt;/section&gt;
   
-  <hr>
+  &lt;hr&gt;
   
-  <section class="back">
-    <div class="translation-block">
-      <span id="current-translation">It is my house.</span>
-    </div>
+  &lt;section class=&quot;back&quot;&gt;
+    &lt;div class=&quot;translation-block&quot;&gt;
+      &lt;span id=&quot;current-translation&quot;&gt;It is my house.&lt;/span&gt;
+    &lt;/div&gt;
     
-    <div class="selector-title">Alternate Examples</div>
-    <div class="radio-container">
-      <input type="radio" id="idx_a_dark_1" name="idx_a_dark" value="0">
-      <label for="idx_a_dark_1" onclick="">1</label>
-      <input type="radio" id="idx_a_dark_2" name="idx_a_dark" value="1">
-      <label for="idx_a_dark_2" onclick="">2</label>
-      <input type="radio" id="idx_a_dark_3" name="idx_a_dark" value="2">
-      <label for="idx_a_dark_3" onclick="">3</label>
-      
-        <input type="radio" id="idx_a_dark_4" name="idx_a_dark" value="3">
-        <label for="idx_a_dark_4" onclick="">4</label>
-      
-      
-    </div>
-  </section>
+    &lt;div class=&quot;selector&quot;&gt;
+        &lt;div class=&quot;selector-title&quot;&gt;Alternate Examples&lt;/div&gt;
+        &lt;div class=&quot;radio-container&quot;&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;idx_a_dark_1&quot; name=&quot;idx_a_dark&quot; value=&quot;0&quot;&gt;
+        &lt;label for=&quot;idx_a_dark_1&quot; onclick=&quot;&quot;&gt;1&lt;/label&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;idx_a_dark_2&quot; name=&quot;idx_a_dark&quot; value=&quot;1&quot;&gt;
+        &lt;label for=&quot;idx_a_dark_2&quot; onclick=&quot;&quot;&gt;2&lt;/label&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;idx_a_dark_3&quot; name=&quot;idx_a_dark&quot; value=&quot;2&quot;&gt;
+        &lt;label for=&quot;idx_a_dark_3&quot; onclick=&quot;&quot;&gt;3&lt;/label&gt;
+        
+            &lt;input type=&quot;radio&quot; id=&quot;idx_a_dark_4&quot; name=&quot;idx_a_dark&quot; value=&quot;3&quot;&gt;
+            &lt;label for=&quot;idx_a_dark_4&quot; onclick=&quot;&quot;&gt;4&lt;/label&gt;
+        
+        
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 
-  <script>
+  &lt;script&gt;
   {
-    const cardContent = document.currentScript.closest('.card-content');
-    const audio = cardContent.querySelector('#current-audio');
-  const playBtn = cardContent.querySelector('#play-btn');
-  const currentSentence = cardContent.querySelector('#current-sentence');
-  const currentTranslation = cardContent.querySelector('#current-translation');
+    const cardContent = document.currentScript.closest(&#x27;.card-content&#x27;);
+    const audio = cardContent.querySelector(&#x27;#current-audio&#x27;);
+  const playBtn = cardContent.querySelector(&#x27;#play-btn&#x27;);
+  const currentSentence = cardContent.querySelector(&#x27;#current-sentence&#x27;);
+  const currentTranslation = cardContent.querySelector(&#x27;#current-translation&#x27;);
   
-  const audioList = [".media/2022191795_mon_ADJ_pos_3.mp3", ".media/2022191795_mon_ADJ_pos_1.mp3", ".media/2022191795_mon_ADJ_pos_2.mp3", ".media/2022191795_mon_ADJ_pos_0.mp3", ""].filter((a) => a !== "");
-  const sentenceList = ["C'est ma maison.", "Voici ma voiture.", "Où est mon sac ?", "C'est mon livre.", ""].filter((a) => a !== "");
-  const translationList = ["It is my house.", "Here is my car.", "Where is my bag?", "It is my book.", ""].filter((a) => a !== "");
+  const audioList = [&quot;.media/2022191795_mon_ADJ_pos_3.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_2.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_0.mp3&quot;, &quot;.media/2022191795_mon_ADJ_pos_1.mp3&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
+  const sentenceList = [&quot;C&#x27;est ma maison.&quot;, &quot;Où est mon sac ?&quot;, &quot;C&#x27;est mon livre.&quot;, &quot;Voici ma voiture.&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
+  const translationList = [&quot;It is my house.&quot;, &quot;Where is my bag?&quot;, &quot;It is my book.&quot;, &quot;Here is my car.&quot;, &quot;&quot;].filter((a) =&gt; a !== &quot;&quot;);
   
   const randomIdx = Math.floor(Date.now()/86400000) % audioList.length;
   
@@ -1096,97 +2438,114 @@ hr {
   currentSentence.innerText = sentenceList[randomIdx];
   currentTranslation.innerText = translationList[randomIdx];
   
-  const activeRadio = cardContent.querySelector(`input[value="${randomIdx}"]`);
+  const activeRadio = cardContent.querySelector(`input[value=&quot;${randomIdx}&quot;]`);
   if (activeRadio) activeRadio.checked = true;
   
-  const word = "mon";
-  const pos = "ADJ:pos";
-  const gender = "";
+  const word = &quot;mon&quot;;
+  const pos = &quot;ADJ:pos&quot;;
+  const gender = &quot;&quot;;
   
-  const wordCols = cardContent.querySelectorAll('.word-col');
-  const vowels = ['a', 'e', 'i', 'o', 'u', 'y', 'h'];
+  const wordCols = cardContent.querySelectorAll(&#x27;.word-col&#x27;);
+  const vowels = [&#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;, &#x27;y&#x27;, &#x27;h&#x27;];
   
-  if (pos.indexOf('NOM') !== -1) {
-    if (wordCols.length > 0) {
-      wordCols.forEach(col => {
-        const labelEl = col.querySelector('.word-col-label');
-        const valueEl = col.querySelector('.word-col-value');
-        if (labelEl && valueEl) {
+  if (pos.indexOf(&#x27;NOM&#x27;) !== -1) {
+    if (wordCols.length &gt; 0) {
+      wordCols.forEach(col =&gt; {
+        const labelEl = col.querySelector(&#x27;.word-col-label&#x27;);
+        const valueEl = col.querySelector(&#x27;.word-col-value&#x27;);
+        if (labelEl &amp;&amp; valueEl) {
           const label = labelEl.innerText.trim();
           const val = valueEl.innerText.trim();
           let displayWord = val;
           
-          if (label === 'masc') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "le ") + val;
-          } else if (label === 'fem') {
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : "la ") + val;
-          } else if (label === 'sing') {
-            const article = (gender === 'm' ? "le " : "la ");
-            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
-          } else if (label === 'plur') {
-            displayWord = "les " + val;
+          if (label === &#x27;masc&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;le &quot;) + val;
+          } else if (label === &#x27;fem&#x27;) {
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : &quot;la &quot;) + val;
+          } else if (label === &#x27;sing&#x27;) {
+            const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+            displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
+          } else if (label === &#x27;plur&#x27;) {
+            displayWord = &quot;les &quot; + val;
           }
           valueEl.innerText = displayWord;
         }
       });
     } else {
-      const wordEl = cardContent.querySelector('#word');
+      const wordEl = cardContent.querySelector(&#x27;#word&#x27;);
       if (wordEl) {
         const val = wordEl.innerText.trim();
-        const article = (gender === 'm' ? "le " : "la ");
-        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? "l'" : article) + val;
+        const article = (gender === &#x27;m&#x27; ? &quot;le &quot; : &quot;la &quot;);
+        let displayWord = (vowels.indexOf(val.charAt(0).toLowerCase()) !== -1 ? &quot;l&#x27;&quot; : article) + val;
         wordEl.innerText = displayWord;
       }
     }
   }
   
   function updateUI() {
-    const playIcon = playBtn.querySelector('.play-icon');
-    const pauseIcon = playBtn.querySelector('.pause-icon');
+    const playIcon = playBtn.querySelector(&#x27;.play-icon&#x27;);
+    const pauseIcon = playBtn.querySelector(&#x27;.pause-icon&#x27;);
     if (audio.paused) {
-      playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
-      playBtn.classList.remove('playing');
+      playIcon.style.display = &#x27;block&#x27;;
+      pauseIcon.style.display = &#x27;none&#x27;;
+      playBtn.classList.remove(&#x27;playing&#x27;);
     } else {
-      playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
-      playBtn.classList.add('playing');
+      playIcon.style.display = &#x27;none&#x27;;
+      pauseIcon.style.display = &#x27;block&#x27;;
+      playBtn.classList.add(&#x27;playing&#x27;);
     }
   }
   
-  playBtn.addEventListener('click', (e) => {
+  playBtn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
     e.stopPropagation();
     if (audio.paused) {
-      audio.play().catch(err => console.log(err));
+      audio.play().catch(err =&gt; console.log(err));
     } else {
       audio.pause();
     }
   });
   
-  audio.addEventListener('play', updateUI);
-  audio.addEventListener('pause', updateUI);
-  audio.addEventListener('ended', updateUI);
+  audio.addEventListener(&#x27;play&#x27;, updateUI);
+  audio.addEventListener(&#x27;pause&#x27;, updateUI);
+  audio.addEventListener(&#x27;ended&#x27;, updateUI);
   
-  const radioContainer = cardContent.querySelector('.radio-container');
+  const radioContainer = cardContent.querySelector(&#x27;.radio-container&#x27;);
   if (radioContainer) {
-    const radios = radioContainer.querySelectorAll('input[type="radio"]');
-    radios.forEach(radio => {
-      radio.addEventListener('click', (e) => {
+    const radios = radioContainer.querySelectorAll(&#x27;input[type=&quot;radio&quot;]&#x27;);
+    radios.forEach(radio =&gt; {
+      radio.addEventListener(&#x27;click&#x27;, (e) =&gt; {
         const val = parseInt(e.target.value);
         audio.src = audioList[val];
         currentSentence.innerText = sentenceList[val];
         currentTranslation.innerText = translationList[val];
-        audio.play().catch(err => console.log(err));
+        audio.play().catch(err =&gt; console.log(err));
       });
     });
   }
   }
-  </script>
-</main>
+  &lt;/script&gt;
+&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+          <div class="anki-footer dark"></div>
         </div>
       </div>
     </div>
 
   </div>
+  <script>
+    function syncDeviceScale() {
+      document.querySelectorAll('.device-frame').forEach((frame) => {
+        const viewport = frame.querySelector('.device-viewport');
+        if (!viewport) return;
+        frame.style.setProperty('--device-scale', String(frame.clientWidth / 393));
+      });
+    }
+
+    window.addEventListener('resize', syncDeviceScale);
+    syncDeviceScale();
+  </script>
 </body>
 </html>
